@@ -25,8 +25,9 @@ next: false
 
 - [Pi Durable Assistant](https://github.com/xiaomoBoy/pi-durable-assistant)：基于 Pi Durable 做的可自托管个人 Agent，进程重启后能接着跑任务，带网页界面、子 Agent 和定时计划。读完 [Pi Durable 这一课](/guide/pi-durable) 后，可以拿它看一个组合好的完整应用。
 - [Pi Durable Edge](https://github.com/xiaomoBoy/pi-durable-edge)：上面这个 Agent 的 Cloudflare 版，不用买服务器，目前是实验版。
+- [传家宝 VPS 实时库存监控](https://www.legacyvps.com/scanidc/)：需要 24 小时云端自托管 Agent 时的海外 VPS 实时现货、线路筛选与优惠码速查，配套 [VPS 实测博客](https://www.legacyvps.com/)。
 - 写作与演示用的 Claude Code 工具等其他项目，见 [GitHub 主页](https://github.com/xiaomoBoy)。
 
 ## 继续交流
 
-[X · @xiaomovps](https://x.com/xiaomovps) · [GitHub · xiaomoBoy](https://github.com/xiaomoBoy) · [个人站](https://xiaomovps.com/) · [AI Spark](https://aisparkedu.com/)
+[X · @xiaomovps](https://x.com/xiaomovps) · [GitHub · xiaomoBoy](https://github.com/xiaomoBoy) · [个人站](https://xiaomovps.com/) · [AI Spark](https://aisparkedu.com/) · [传家宝 VPS](https://www.legacyvps.com/)
