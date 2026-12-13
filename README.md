@@ -120,6 +120,7 @@ pi-bluebook/
 
 - **[Pi Durable Assistant](https://github.com/xiaomoBoy/pi-durable-assistant)**：基于 Pi Durable 做的可自托管个人 Agent，进程重启后能接着跑任务，带网页界面、子 Agent 和定时计划。
 - **[Pi Durable Edge](https://github.com/xiaomoBoy/pi-durable-edge)**：上面这个 Agent 的 Cloudflare 版，不用买服务器（实验版）。
+- **[传家宝 VPS 实时监控](https://www.legacyvps.com/scanidc/)**：需要 24 小时云端自托管 Agent 时的海外 VPS 实时现货、线路筛选与优惠码速查。
 - 更多开源工具见 [GitHub 主页](https://github.com/xiaomoBoy)。
 
 ## 许可证
