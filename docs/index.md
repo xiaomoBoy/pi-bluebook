@@ -164,6 +164,11 @@ description: 面向中文初学者的 Pi Coding Agent 系统教程，从安装�
         </div>
       </article>
     </div>
+    <aside class="bluebook-notes-strip">
+      <span>NEWSLETTER</span>
+      <p><strong>小墨 AI 邮件周报</strong>每周最多 1 封，同步 Pi 最新插件排雷、Agent 省 Token 实操与长文精华，全免费防失联。</p>
+      <a href="https://xiaomovps.substack.com" target="_blank" rel="noopener noreferrer">免费订阅 →</a>
+    </aside>
   </section>
   <section class="bluebook-start">
     <div>

@@ -6,7 +6,7 @@
 
 <img src="docs/public/pi-bluebook-tour.gif" alt="Pi Coding Agent 中文學習藍皮書網站瀏覽示範" width="900">
 
-[線上閱讀](https://pi.xiaomovps.com/zh-TW/) · [直接開始操作](https://pi.xiaomovps.com/zh-TW/guide/start-here) · [系統閱讀](https://pi.xiaomovps.com/zh-TW/guide/introduction) · [回報問題](https://github.com/xiaomoBoy/pi-bluebook/issues) · [簡體中文版](README.md)
+[線上閱讀](https://pi.xiaomovps.com/zh-TW/) · [直接開始操作](https://pi.xiaomovps.com/zh-TW/guide/start-here) · [系統閱讀](https://pi.xiaomovps.com/zh-TW/guide/introduction) · [免費電子報](https://xiaomovps.substack.com) · [回報問題](https://github.com/xiaomoBoy/pi-bluebook/issues) · [簡體中文版](README.md)
 
 ## 這是什麼
 

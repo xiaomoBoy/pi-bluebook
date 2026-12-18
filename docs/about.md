@@ -30,4 +30,4 @@ next: false
 
 ## 继续交流
 
-[X · @xiaomovps](https://x.com/xiaomovps) · [GitHub · xiaomoBoy](https://github.com/xiaomoBoy) · [个人站](https://xiaomovps.com/) · [AI Spark](https://aisparkedu.com/) · [传家宝 VPS](https://www.legacyvps.com/)
+[X · @xiaomovps](https://x.com/xiaomovps) · [邮件周报 · Substack](https://xiaomovps.substack.com) · [GitHub · xiaomoBoy](https://github.com/xiaomoBoy) · [个人站](https://xiaomovps.com/) · [AI Spark](https://aisparkedu.com/) · [传家宝 VPS](https://www.legacyvps.com/)
