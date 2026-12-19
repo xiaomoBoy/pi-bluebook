@@ -4,9 +4,10 @@ import path from 'node:path'
 const projectRoot = process.cwd()
 const docsDir = path.join(projectRoot, 'docs')
 const publicDir = path.join(docsDir, 'public')
+const vitepressDir = path.join(docsDir, '.vitepress')
 const navigationFiles = [
-  path.join(docsDir, '.vitepress', 'config', 'navigation.mts'),
-  path.join(docsDir, '.vitepress', 'config', 'navigation.zh-tw.mts')
+  path.join(vitepressDir, 'config', 'navigation.mts'),
+  path.join(vitepressDir, 'config', 'navigation.zh-tw.mts')
 ]
 
 const contentFiles = [
@@ -14,7 +15,8 @@ const contentFiles = [
     filePath.endsWith('.md') &&
     !filePath.includes(`${path.sep}node_modules${path.sep}`) &&
     !filePath.includes(`${path.sep}.git${path.sep}`) &&
-    !filePath.startsWith(publicDir)
+    !filePath.startsWith(publicDir) &&
+    !filePath.startsWith(vitepressDir)
   ),
   ...navigationFiles
 ]

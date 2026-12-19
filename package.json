@@ -25,6 +25,7 @@
     "asciinema-player": "3.16.0",
     "minisearch": "7.2.0",
     "vitepress": "1.6.4",
+    "vitepress-plugin-llmstxt": "^0.5.4",
     "wrangler": "4.130.0"
   }
 }

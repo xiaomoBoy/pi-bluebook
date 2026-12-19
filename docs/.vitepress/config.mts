@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import llmstxtPlugin from 'vitepress-plugin-llmstxt'
 import { nav, sidebar } from './config/navigation.mjs'
 import { navTW, sidebarTW } from './config/navigation.zh-tw.mjs'
 import { miniSearch } from './config/search.mjs'
@@ -132,7 +133,87 @@ const footerTW = {
   copyright: '<span>© 2026 小墨同學</span><span>網站與原創內容採用 MIT License</span><span>Earendil 授權譯文採用 CC BY 4.0 · 第三方內容歸原作者所有</span>'
 }
 
+const llmsSectionOrder = [
+  'guide',
+  'cases',
+  'reference',
+  'plugins',
+  'releases',
+  'translations',
+  'journey',
+  'tweets',
+  'about'
+] as const
+
+function formatLlmsIndex(pages: Array<{ path: string; llmUrl: string; title: string; frontmatter?: Record<string, unknown> }>) {
+  const docPages = pages.filter((p) => !p.path.endsWith('.txt'))
+  const groups = new Map<string, typeof docPages>()
+  for (const key of llmsSectionOrder) groups.set(key, [])
+
+  for (const page of docPages) {
+    const clean = page.path.replace(/^\/+/, '').replace(/\.md$/, '')
+    const [section] = clean.split('/')
+    const bucket = groups.get(section) ?? groups.get('about')!
+    bucket.push(page)
+  }
+
+  const lines: string[] = [
+    `# ${localeContent.root.siteName}`,
+    '',
+    `> ${localeContent.root.siteDescription}`,
+    '',
+    `- 全站单文件合集：[llms-full.txt](${siteUrl}/llms-full.txt)`,
+    `- 网站主页：${siteUrl}/（繁体中文镜像：${siteUrl}/zh-TW/）`,
+    '- 开源仓库：https://github.com/xiaomoBoy/pi-bluebook',
+    ''
+  ]
+
+  for (const key of llmsSectionOrder) {
+    const items = groups.get(key)
+    if (!items || items.length === 0) continue
+    items.sort((a, b) => a.path.localeCompare(b.path))
+    lines.push(`## ${localeContent.root.sectionNames[key]}`)
+    lines.push('')
+    for (const item of items) {
+      const desc = typeof item.frontmatter?.description === 'string'
+        ? item.frontmatter.description.trim().replace(/\s+/g, ' ')
+        : ''
+      const title = item.title || item.path
+      lines.push(desc ? `- [${title}](${item.llmUrl}): ${desc}` : `- [${title}](${item.llmUrl})`)
+    }
+    lines.push('')
+  }
+
+  return `${lines.join('\n').trimEnd()}\n`
+}
+
 export default defineConfig({
+  vite: {
+    plugins: [
+      llmstxtPlugin({
+        hostname: siteUrl,
+        ignore: ['public/**/*.md', '**/404.md', 'zh-TW/**/*.md', 'index.md'],
+        llmsFile: { indexTOC: 'only-llms' },
+        llmsFullFile: true,
+        mdFiles: true,
+        transform: ({ page, pages }) => {
+          if (page.path === '/llms.txt') {
+            page.content = formatLlmsIndex(pages)
+          } else if (page.path === '/llms-full.txt') {
+            page.content = [
+              `# ${localeContent.root.siteName}（全站 Markdown 合集）`,
+              '',
+              `> ${localeContent.root.siteDescription}`,
+              `> 索引入口：${siteUrl}/llms.txt`,
+              '',
+              page.content
+            ].join('\n')
+          }
+          return page
+        }
+      })
+    ]
+  },
   lang: 'zh-CN',
   title: localeContent.root.siteName,
   description: localeContent.root.siteDescription,
@@ -318,9 +399,14 @@ export default defineConfig({
           ]
         }
 
+    const mdAlternateUrl = isHome
+      ? `${siteUrl}/llms.txt`
+      : `${siteUrl}/${(pagePath.endsWith('/') ? pagePath.slice(0, -1) : pagePath)}.md`
+
     pageData.frontmatter.head ??= []
     pageData.frontmatter.head.push(
       ['link', { rel: 'canonical', href: canonicalUrl }],
+      ['link', { rel: 'alternate', type: 'text/markdown', href: mdAlternateUrl }],
       ['link', { rel: 'alternate', hreflang: locale.lang, href: canonicalUrl }],
       ['link', { rel: 'alternate', hreflang: isTW ? 'zh-CN' : 'zh-Hant-TW', href: counterpartUrl }],
       ['link', { rel: 'alternate', hreflang: 'x-default', href: isTW ? counterpartUrl : canonicalUrl }],

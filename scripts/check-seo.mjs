@@ -10,7 +10,9 @@ const requiredAssets = [
   'icon-512.png',
   'og-image.png',
   'site.webmanifest',
-  'sitemap.xml'
+  'sitemap.xml',
+  'llms.txt',
+  'llms-full.txt'
 ]
 
 const htmlFiles = []
@@ -100,6 +102,17 @@ for (const filePath of htmlFiles) {
       : path.join(distDir, `${cleanPath}.html`)
     if (!fs.existsSync(targetFile)) {
       fail(`${normalizedPath} points to missing ${language} alternate ${cleanPath}`)
+    }
+  }
+
+  const mdAlternateMatch = html.match(/<link rel="alternate" type="text\/markdown" href="([^"]+)">/)
+  if (!mdAlternateMatch) {
+    fail(`${normalizedPath} is missing text/markdown alternate link`)
+  } else {
+    const mdTargetUrl = new URL(mdAlternateMatch[1])
+    const mdTargetPath = path.join(distDir, decodeURIComponent(mdTargetUrl.pathname))
+    if (!fs.existsSync(mdTargetPath)) {
+      fail(`${normalizedPath} points to missing markdown alternate ${mdTargetUrl.pathname}`)
     }
   }
 
