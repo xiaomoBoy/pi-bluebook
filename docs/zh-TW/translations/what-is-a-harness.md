@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-08-20
 > - **原文地址**　[earendil.com/posts/what-is-a-harness](https://earendil.com/posts/what-is-a-harness/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 **代理框架**——劍橋詞典釋義：
 
@@ -118,7 +118,7 @@ Earendil 正在把 Pi 建設成一箇中立的代理框架，為 Pi 使用者提
 我們無法透過忽視當今已有的技術實現這一目標，而要睜大眼睛、牢牢握住把手去駕馭它：確保是我們揮舞錘子，而不是錘子揮舞我們。
 
 ::: info 譯者說明
-本文為 Earendil Product 原文的完整中文譯文，原文配圖隨文章授權使用並保留攝影者署名。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/what-is-a-harness/)為準。
+本文為 Earendil Product 原文的完整中文譯文，原文配圖隨文章授權使用並保留攝影者署名。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/what-is-a-harness/)為準。
 :::
 
 ## 繼續閱讀

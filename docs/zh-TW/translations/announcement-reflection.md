@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-04-08
 > - **原文地址**　[earendil.com/posts/announcement-reflection](https://earendil.com/posts/announcement-reflection/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 不到一年前，在春日的維也納，Armin 和 Colin 相約在 *Vogel Kaffee* 寫作。那時，我們已經確定了一個名字——*Earendil*，但還沒有公司，也沒有辦公室。我們正站在起點，覺得最自然的開端，就是共同寫下公司應該為何存在。
 
@@ -65,7 +65,7 @@ Pi 身處 AI 最熾熱的中心，同時又是手工打磨軟體的傑出範例�
 - [Earendil 新聞稿](/zh-TW/translations/announcing-pi-and-lefos)
 
 ::: info 譯者說明
-本文為 Earendil 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/announcement-reflection/)為準。
+本文為 Earendil 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/announcement-reflection/)為準。
 :::
 
 ## 繼續閱讀

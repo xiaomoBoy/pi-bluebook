@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-09-29
 > - **原文地址**　[earendil.com/posts/you-said-no-mcp](https://earendil.com/posts/you-said-no-mcp/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 如果你以前存取過 pi.dev，就會看到一句頗為自豪的宣告：Pi 不支援 [MCP](https://en.wikipedia.org/wiki/Model_Context_Protocol)。如果你聽過我們談論 Pi 的播客，也會不止一次聽到我們對 MCP 不以為然的評價。Mario 甚至還[專門寫過一篇文章](https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/)。然而，如果你現在升級 Pi，就會發現它已經支援 MCP 了。這是怎麼回事？
 
@@ -172,11 +172,12 @@ return {
 關於 Jev 和 Codemode 等內容，我們以後還會繼續介紹。我們希望這篇文章能夠展示：隨著世界不斷變化，我們也會持續審慎地調整和更新 Pi。
 
 ::: info 譯者說明
-本文為 Earendil Engineering 原文的完整中文譯文。動態回放採用原文演示資料，保留英文介面；文字版中的程式碼與執行結果保留原文，對話說明譯為中文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；英文原文版權歸 Earendil 所有。如中文表述與原文存在歧義，請以[英文原文](https://earendil.com/posts/you-said-no-mcp/)為準。
+本文為 Earendil Engineering 原文的完整中文譯文。動態回放採用原文演示資料，保留英文介面；文字版中的程式碼與執行結果保留原文，對話說明譯為中文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；英文原文版權歸 Earendil 所有。如中文表述與原文存在歧義，請以[英文原文](https://earendil.com/posts/you-said-no-mcp/)為準。
 :::
 
 ## 繼續閱讀
 
+- [小墨同學札記：Pi 為什麼又接納了 MCP](/zh-TW/journey/pi-mcp-codemode)
 - [英文原文：“You Said No MCP!”](https://earendil.com/posts/you-said-no-mcp/)
 - [上一篇：衡量程式碼的粗糙程度](/zh-TW/translations/measuring-code-sloppiness)
 - [返回：官方授權譯文目錄](/zh-TW/translations/)

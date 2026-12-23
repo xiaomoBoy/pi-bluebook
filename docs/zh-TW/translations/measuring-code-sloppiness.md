@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-09-10
 > - **原文地址**　[earendil.com/posts/measuring-code-sloppiness](https://earendil.com/posts/measuring-code-sloppiness/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 LLM 在生成程式碼方面已經近乎完美，但事情並沒有就此結束。程式碼在形式上正確，並不意味著它不會引入不必要的抽象、製造重複，或從整體上作出糟糕的決定。這並不是什麼突破性的觀察：大多數用 vibe coding（憑感覺寫程式碼）的方式開發過專案的人都已經發現，每增加一項功能，有時都會讓程式碼行數（LOC）急劇膨脹。
 
@@ -81,7 +81,7 @@ LLM 的確能寫出**幾乎**完全正確的程式碼。這是因為程式碼具
 5. <span id="fn-5">尚未在 Fable 5.1 或 Astra 上測試；已經測試過 GPT 5.6 sol xhigh 等模型。</span> [返回正文](#fnref-5)
 
 ::: info 譯者說明
-本文為 Earendil 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/measuring-code-sloppiness/)為準。
+本文為 Earendil 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/measuring-code-sloppiness/)為準。
 :::
 
 ## 繼續閱讀

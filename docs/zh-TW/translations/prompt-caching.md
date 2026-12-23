@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-07-22
 > - **原文地址**　[earendil.com/posts/prompt-caching](https://earendil.com/posts/prompt-caching/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 人們常常把大語言模型想象成函式：傳送一些文字，接收一些文字。這是一個有用的抽象，但它忽略了執行程式設計 Agent 時最重要的事實之一：絕大部分輸入都與上一次相同。換句話說，我們通常只是在末尾追加內容。
 
@@ -250,7 +250,7 @@ Token
 8. **提供商路由與淘汰。** 即使提示完全一致，如果請求到達的位置已無法取得對應 KV 塊，快取仍會未命中。
 
 ::: info 譯者說明
-本文為 Earendil Engineering 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；英文原文版權歸 Earendil 所有。如中文表述與原文存在歧義，請以[英文原文](https://earendil.com/posts/prompt-caching/)為準。
+本文為 Earendil Engineering 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；英文原文版權歸 Earendil 所有。如中文表述與原文存在歧義，請以[英文原文](https://earendil.com/posts/prompt-caching/)為準。
 :::
 
 ## 繼續閱讀

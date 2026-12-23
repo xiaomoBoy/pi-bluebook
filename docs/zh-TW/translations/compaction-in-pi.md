@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-08-13
 > - **原文地址**　[earendil.com/posts/compaction-in-pi](https://earendil.com/posts/compaction-in-pi/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 如果你曾在 [Pi](https://pi.dev)、Claude Code 或 Codex 這類程式設計 Agent 中進行過一次很長的程式設計工作階段，那麼你一定觸發過壓縮。本文將解釋壓縮的工作原理，以及 Pi 會在什麼時候需要壓縮。
 
@@ -151,7 +151,7 @@ LLM 提供商使用[提示快取](./prompt-caching)來降低同一段對話中�
 Pi 具有很強的可擴充性和可塑性，因此你可以用自己的壓縮機制替換它原有的機制。如果想測試另一種壓縮機制，可以讓 Pi 建立一個帶有自定義壓縮提示的擴充功能（Extension）。
 
 ::: info 譯者說明
-本文為 Earendil Engineering 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；英文原文版權歸 Earendil 所有。如中文表述與原文存在歧義，請以[英文原文](https://earendil.com/posts/compaction-in-pi/)為準。
+本文為 Earendil Engineering 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；英文原文版權歸 Earendil 所有。如中文表述與原文存在歧義，請以[英文原文](https://earendil.com/posts/compaction-in-pi/)為準。
 :::
 
 ## 繼續閱讀

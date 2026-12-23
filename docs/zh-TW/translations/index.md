@@ -1,6 +1,6 @@
 ---
 title: Earendil 官方授權譯文
-description: 經 Earendil 正式授權釋出的十四篇 Pi、代理框架、MCP、程式碼品質與公司願景文章完整中文譯文。
+description: 經 Earendil 正式授權釋出的二十篇 Pi、代理框架、MCP、Pi 1.0、Pi Durable、Radius、Pi Roam 與公司願景文章完整中文譯文。
 prev:
   text: 參考手冊
   link: /zh-TW/reference/
@@ -13,17 +13,17 @@ next:
 
 # Earendil 官方授權譯文
 
-這裡收錄 Earendil 關於 Pi、代理框架（Agent Harness）、工作階段機制、MCP、程式碼品質與公司願景的十四篇文章中文譯文。十四篇譯文均已獲得 Earendil 正式授權，並按原文完整翻譯。
+這裡收錄 Earendil 關於 Pi、代理框架（Agent Harness）、工作階段機制、MCP、程式碼品質、Pi Durable、Radius、Pi Roam 與公司願景的二十篇文章中文譯文。二十篇譯文均已獲得 Earendil 正式授權，並按原文完整翻譯。
 
 每一頁都保留原文標題、作者、釋出日期和原文連結，並標明：
 
 > Adapted and translated with permission from Earendil.
 
-中文譯文及適配部分按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；英文原文版權歸 Earendil 所有。
+中文譯文及適配部分按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；英文原文版權歸 Earendil 所有。
 
 ## 建議閱讀順序
 
-前六篇最貼近 Pi 學習：先理解工作階段、壓縮和快取，再認識代理框架，並從非工程師和效能案例兩個角度理解 Pi。第七至十篇記錄 Pi 加入 Earendil 的背景，以及 Earendil 對可信、個性化軟體的長期願景。第十一篇進一步討論 AI 程式碼的品質評估。第十二篇說明 Pi 為什麼改為支援 MCP，以及 Codemode 如何讓模型用指令碼呼叫工具。第十三、十四篇介紹 Pi 1.0 與實驗性的 Pi Durable。
+前六篇最貼近 Pi 學習：先理解工作階段、壓縮和快取，再認識代理框架，並從非工程師和效能案例兩個角度理解 Pi。第七至十篇記錄 Pi 加入 Earendil 的背景，以及 Earendil 對可信、個性化軟體的長期願景。第十一篇進一步討論 AI 程式碼的品質評估。第十二篇說明 Pi 為什麼改為支援 MCP，以及 Codemode 如何讓模型用指令碼呼叫工具。第十三、十四篇介紹 Pi 1.0 與實驗性的 Pi Durable。第十五至二十篇延續 2026 年底的新演進：自適應終端機的 `system` 主題、Cloudflare Durable Objects 實戰、Radius 會員正式釋出，以及 Pi Roam 公開 Alpha 與年度回顧。
 
 | 你現在想弄清什麼 | 建議先讀 | 讀完回到哪裡 |
 | --- | --- | --- |
@@ -31,10 +31,12 @@ next:
 | 長對話為什麼會丟細節 | 工作階段可移植性、壓縮、提示快取三篇 | [模組三](/zh-TW/guide/context-and-compaction)、[壓縮實驗](/zh-TW/cases/compaction-before-after) |
 | Agent 能執行，程式碼就合格了嗎 | 《衡量程式碼的粗糙程度》《Pi：極簡而高效》 | [程式碼修復](/zh-TW/cases/code-repair)、[畢業專案](/zh-TW/cases/graduation-project) |
 | Pi 現在能不能用 MCP | 《“你說過不要 MCP！”》 | [技能（Skill）和 MCP 怎麼選](/zh-TW/reference/faq#skill-vs-mcp)、[版本檔案](/zh-TW/releases/) |
-| Pi 1.0 和 Durable 有什麼區別 | 《Pi 1.0》《Pi Durable》 | [更新要點](/zh-TW/releases/pi-1-0)、[Durable 專篇](/zh-TW/guide/pi-durable) |
-| 想了解作者與公司的背景 | 公告、反思、制高點、通訊邀請 | 作為選讀，不是安裝前置條件 |
+| Pi 1.0、Durable 與 Cloudflare 怎麼落 | 《Pi 1.0》《Pi Durable》《Cloudflare 上的 Pi Durable》 | [更新要點](/zh-TW/releases/pi-1-0)、[Durable 專篇](/zh-TW/guide/pi-durable)、[斷點恢復案例](/zh-TW/cases/durable-assistant) |
+| Pi Roam、Radius 與四產品家族怎麼選 | 《Pi 開始漫遊》《Radius》《釋出 Pi Roam 與種子輪融資》 | [Pi Family 定位](/zh-TW/reference/faq#pi-vs-pi-coding-agent)、[登入與模型設定](/zh-TW/guide/connect-model)、[1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) |
+| 終端機 `system` 主題怎麼做到自適應 | 《主題千千萬，這一個屬於你》 | [從練習目錄開始](/zh-TW/guide/ready-to-work)、[1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) |
+| 想了解作者與公司的長期思考 | 公告、反思、制高點、通訊邀請、《展望未來》 | 作為選讀，不是安裝前置條件 |
 
-如果想把工作階段、壓縮、快取和代理框架四個主題連起來讀，可以接著看[小墨同學的串讀文章：Pi 為什麼把工作階段與上下文留在你手裡](/zh-TW/journey/why-pi-keeps-context-editable)。這是一篇個人分析，不屬於下方十四篇授權譯文。
+如果想把工作階段、壓縮、快取和代理框架四個主題連起來讀，可以接著看[小墨同學的串讀文章：Pi 為什麼把工作階段與上下文留在你手裡](/zh-TW/journey/why-pi-keeps-context-editable)；想速覽 MCP 與 Codemode 轉向，可以看[《Pi 為什麼又接納了 MCP》](/zh-TW/journey/pi-mcp-codemode)。這兩篇屬於個人分析，不屬於下方二十篇授權譯文。
 
 ### 01 無法隨身帶走的工作階段
 
@@ -178,6 +180,66 @@ Pi 曾明確表示不內建 MCP，如今改為支援。文章解釋團隊為什�
 
 [閱讀中文譯文](/zh-TW/translations/pi-durable) · [檢視英文原文](https://earendil.com/posts/pi-durable/) · [初學者入門專篇](/zh-TW/guide/pi-durable)
 
+### 15 主題千千萬，這一個屬於你
+
+**原文標題**　*There are many themes, but this one is yours*
+
+**釋出日期**　2026-10-09
+
+解析 Pi 預設 `system` 主題背後的色彩工程：如何讀取使用者終端機的前景、背景與 ANSI 調色盤，在 OKLCH / OKHSL 空間中透過對比度曲線求解約 60 個介面角色，讓每個人的終端機主題都可讀且協調。
+
+[閱讀中文譯文](/zh-TW/translations/system-theme) · [檢視英文原文](https://earendil.com/posts/system-theme/)
+
+### 16 Cloudflare 上的 Pi Durable
+
+**原文標題**　*Pi Durable on Cloudflare*
+
+**釋出日期**　2026-10-16
+
+手把手講解如何把 Pi Durable 部署在 Cloudflare Durable Objects 上：一工作階段一例項、嵌入式 SQLite、休眠 WebSocket、Alarm 定時喚醒與跨工作階段搜尋子代理（Subagent）。
+
+[閱讀中文譯文](/zh-TW/translations/pi-durable-on-cloudflare) · [檢視英文原文](https://earendil.com/posts/pi-durable-on-cloudflare/) · [斷點恢復案例](/zh-TW/cases/durable-assistant)
+
+### 17 Radius
+
+**原文標題**　*Radius*
+
+**釋出日期**　2026-12-10
+
+宣佈 Radius 結束 Alpha 並推出會員計劃，闡明 Earendil 的商業模式：開源 Pi 保持完全中立，Radius 作為可選擴充提供推理、虛擬模型、上下文裁剪與 Radius MCP。
+
+[閱讀中文譯文](/zh-TW/translations/radius) · [檢視英文原文](https://earendil.com/posts/radius/) · [登入與模型設定](/zh-TW/guide/connect-model)
+
+### 18 釋出 Pi Roam 與種子輪融資
+
+**原文標題**　*Announcing Pi Roam & Our Seed Round*
+
+**釋出日期**　2026-12-21
+
+宣佈開源多人 Agent 作業系統 Pi Roam 進入公開 Alpha、推出免費公測的 Radius Roaming，並公佈 2,500 萬美元種子輪融資與一批企業及開源採用案例。
+
+[閱讀中文譯文](/zh-TW/translations/announcing-roam-and-seed) · [檢視英文原文](https://earendil.com/posts/announcing-roam-and-seed/)
+
+### 19 Pi 開始漫遊
+
+**原文標題**　*Pi Goes Roaming*
+
+**釋出日期**　2026-12-21
+
+深入介紹官方 Pi 四產品家族（Pi AI、Pi Durable、Pi CLI、Pi Roam），解釋為什麼 Pi Roam 選擇網頁優先與外掛程式化自構建架構、公開 Alpha 的邊界，並明確說明 Roam 不會替代 Pi CLI。
+
+[閱讀中文譯文](/zh-TW/translations/pi-roam) · [檢視英文原文](https://earendil.com/posts/pi-roam/) · [Pi 產品家族 FAQ](/zh-TW/reference/faq#pi-vs-pi-coding-agent)
+
+### 20 展望未來
+
+**原文標題**　*Looking Ahead*
+
+**釋出日期**　2026-12-21
+
+Colin Daymond Hanna 回顧 2026 年從收購 Pi、`pi-ai` 單月下載達 6,400 萬到釋出 Pi Durable、Radius 與 Pi Roam 的歷程，並展望 2027 年圍繞人類自主權打磨開放工具的目標。
+
+[閱讀中文譯文](/zh-TW/translations/looking-ahead) · [檢視英文原文](https://earendil.com/posts/looking-ahead/)
+
 ::: info 翻譯與許可說明
-十四篇英文原文的版權歸 Earendil 所有。中文譯文及適配部分經 Earendil 授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出。譯文力求忠實保留原文結構、觀點、示例、圖片和連結；如有歧義，請以對應的英文原文為準。原文配圖隨文章授權使用，並在譯文中保留攝影者、製圖方或專案來源署名。
+二十篇英文原文的版權歸 Earendil 所有。中文譯文及適配部分經 Earendil 授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出。譯文力求忠實保留原文結構、觀點、示例、圖片和連結；如有歧義，請以對應的英文原文為準。原文配圖隨文章授權使用，並在譯文中保留攝影者、製圖方或專案來源署名。
 :::

@@ -5,8 +5,8 @@ prev:
   text: Pi 1.0
   link: /zh-TW/translations/pi-1-0
 next:
-  text: 官方授權譯文目錄
-  link: /zh-TW/translations/
+  text: 主題千千萬，這一個屬於你
+  link: /zh-TW/translations/system-theme
 ---
 
 <span class="library-status">Earendil 官方授權中文譯文 · 14</span>
@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-10-01
 > - **原文地址**　[earendil.com/posts/pi-durable](https://earendil.com/posts/pi-durable/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 ::: tip 譯者說明
 本文按原文順序完整翻譯，保留全部程式碼示例及英文程式碼註釋，並附原文終端機錄屏與中文步驟說明。示例中的模型、路徑和外部服務沿用原文，不代表已在本書環境實測。Pi Durable 是實驗性框架，API 可能變化；入門導讀見[Pi Durable：讓 Agent 在中斷後繼續工作](/zh-TW/guide/pi-durable)。

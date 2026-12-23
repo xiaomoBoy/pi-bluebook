@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-04-08
 > - **原文地址**　[earendil.com/posts/announcing-pi-and-lefos](https://earendil.com/posts/announcing-pi-and-lefos/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 [Earendil Inc.](https://www.earendil.com) 是一家由 Armin Ronacher 和 Colin Daymond Hanna 於 2025 年創立的公益公司。Earendil 的使命，是透過打造軟體和開放協議，彌合分歧與無知，培養持久的喜悅與理解，從而增強人類的自主權。為了踐行這些目標，Earendil 今天很自豪地宣佈幾項訊息：
 
@@ -31,7 +31,7 @@ next:
 - Earendil 很自豪地公佈我們的早期支持者：Accel（Daniel Levine）、Balderton（Daniel Waterhouse），以及 n8n（Jan Oberhauser）、OpenClaw（Peter Steinberger）、Revolut（Vlad Yatsenko）、Sentry（David Cramer）和 Slack（Cal Henderson）的創始人等。感謝他們給予我們的信賴與支援。
 
 ::: info 譯者說明
-本文為 Earendil 官方公告的完整中文譯文。公告中的組織、產品與人物狀態對應原文釋出日期。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/announcing-pi-and-lefos/)為準。
+本文為 Earendil 官方公告的完整中文譯文。公告中的組織、產品與人物狀態對應原文釋出日期。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/announcing-pi-and-lefos/)為準。
 :::
 
 ## 繼續閱讀

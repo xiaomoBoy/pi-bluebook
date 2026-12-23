@@ -173,6 +173,7 @@ return {
 
 ## 继续阅读
 
+- [小墨同学札记：Pi 为什么又接纳了 MCP](/journey/pi-mcp-codemode)
 - [英文原文：“You Said No MCP!”](https://earendil.com/posts/you-said-no-mcp/)
 - [上一篇：衡量代码的粗糙程度](/translations/measuring-code-sloppiness)
 - [返回：官方授权译文目录](/translations/)

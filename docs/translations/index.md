@@ -1,6 +1,6 @@
 ---
 title: Earendil 官方授权译文
-description: 经 Earendil 正式授权发布的十四篇 Pi、Agent Harness、MCP、代码质量与公司愿景文章完整中文译文。
+description: 经 Earendil 正式授权发布的二十篇 Pi、Agent Harness、MCP、Pi 1.0、Pi Durable、Radius、Pi Roam 与公司愿景文章完整中文译文。
 prev:
   text: 参考手册
   link: /reference/
@@ -13,7 +13,7 @@ next:
 
 # Earendil 官方授权译文
 
-这里收录 Earendil 关于 Pi、Agent Harness、会话机制、MCP、代码质量与公司愿景的十四篇文章中文译文。十四篇译文均已获得 Earendil 正式授权，并按原文完整翻译。
+这里收录 Earendil 关于 Pi、Agent Harness、会话机制、MCP、代码质量、Pi Durable、Radius、Pi Roam 与公司愿景的二十篇文章中文译文。二十篇译文均已获得 Earendil 正式授权，并按原文完整翻译。
 
 每一页都保留原文标题、作者、发布日期和原文链接，并标明：
 
@@ -23,7 +23,7 @@ next:
 
 ## 建议阅读顺序
 
-前六篇最贴近 Pi 学习：先理解会话、压缩和缓存，再认识 Harness，并从非工程师和性能案例两个角度理解 Pi。第七至十篇记录 Pi 加入 Earendil 的背景，以及 Earendil 对可信、个性化软件的长期愿景。第十一篇进一步讨论 AI 代码的质量评估。第十二篇说明 Pi 为什么改为支持 MCP，以及 Codemode 如何让模型用脚本调用工具。第十三、十四篇介绍 Pi 1.0 与实验性的 Pi Durable。
+前六篇最贴近 Pi 学习：先理解会话、压缩和缓存，再认识 Harness，并从非工程师和性能案例两个角度理解 Pi。第七至十篇记录 Pi 加入 Earendil 的背景，以及 Earendil 对可信、个性化软件的长期愿景。第十一篇进一步讨论 AI 代码的质量评估。第十二篇说明 Pi 为什么改为支持 MCP，以及 Codemode 如何让模型用脚本调用工具。第十三、十四篇介绍 Pi 1.0 与实验性的 Pi Durable。第十五至二十篇延续 2026 年底的新演进：自适应终端的 `system` 主题、Cloudflare Durable Objects 实战、Radius 会员正式发布，以及 Pi Roam 公开 Alpha 与年度回顾。
 
 | 你现在想弄清什么 | 建议先读 | 读完回到哪里 |
 | --- | --- | --- |
@@ -31,10 +31,12 @@ next:
 | 长对话为什么会丢细节 | 会话可移植性、压缩、提示缓存三篇 | [模块三](/guide/context-and-compaction)、[压缩实验](/cases/compaction-before-after) |
 | Agent 能运行，代码就合格了吗 | 《衡量代码的粗糙程度》《Pi：极简而高效》 | [代码修复](/cases/code-repair)、[毕业项目](/cases/graduation-project) |
 | Pi 现在能不能用 MCP | 《“你说过不要 MCP！”》 | [Skill 和 MCP 怎么选](/reference/faq#skill-vs-mcp)、[版本档案](/releases/) |
-| Pi 1.0 和 Durable 有什么区别 | 《Pi 1.0》《Pi Durable》 | [更新要点](/releases/pi-1-0)、[Durable 专篇](/guide/pi-durable) |
-| 想了解作者与公司的背景 | 公告、反思、制高点、通信邀请 | 作为选读，不是安装前置条件 |
+| Pi 1.0、Durable 与 Cloudflare 怎么落 | 《Pi 1.0》《Pi Durable》《Cloudflare 上的 Pi Durable》 | [更新要点](/releases/pi-1-0)、[Durable 专篇](/guide/pi-durable)、[断点恢复案例](/cases/durable-assistant) |
+| Pi Roam、Radius 与四产品家族怎么选 | 《Pi 开始漫游》《Radius》《发布 Pi Roam 与种子轮融资》 | [Pi Family 定位](/reference/faq#pi-vs-pi-coding-agent)、[登录与模型设置](/guide/connect-model)、[1.5–1.11 更新要点](/releases/pi-1-11) |
+| 终端 `system` 主题怎么做到自适应 | 《主题千千万，这一个属于你》 | [从练习目录开始](/guide/ready-to-work)、[1.5–1.11 更新要点](/releases/pi-1-11) |
+| 想了解作者与公司的长期思考 | 公告、反思、制高点、通信邀请、《展望未来》 | 作为选读，不是安装前置条件 |
 
-如果想把会话、压缩、缓存和 Harness 四个主题连起来读，可以接着看[小墨同学的串读文章：Pi 为什么把会话与上下文留在你手里](/journey/why-pi-keeps-context-editable)。这是一篇个人分析，不属于下方十四篇授权译文。
+如果想把会话、压缩、缓存和 Harness 四个主题连起来读，可以接着看[小墨同学的串读文章：Pi 为什么把会话与上下文留在你手里](/journey/why-pi-keeps-context-editable)；想速览 MCP 与 Codemode 转向，可以看[《Pi 为什么又接纳了 MCP》](/journey/pi-mcp-codemode)。这两篇属于个人分析，不属于下方二十篇授权译文。
 
 ### 01 无法随身带走的会话
 
@@ -178,6 +180,66 @@ Pi 曾明确表示不内置 MCP，如今改为支持。文章解释团队为什�
 
 [阅读中文译文](/translations/pi-durable) · [查看英文原文](https://earendil.com/posts/pi-durable/) · [初学者入门专篇](/guide/pi-durable)
 
+### 15 主题千千万，这一个属于你
+
+**原文标题**　*There are many themes, but this one is yours*
+
+**发布日期**　2026-10-09
+
+解析 Pi 默认 `system` 主题背后的色彩工程：如何读取用户终端的前景、背景与 ANSI 调色板，在 OKLCH / OKHSL 空间中通过对比度曲线求解约 60 个界面角色，让每个人的终端主题都可读且协调。
+
+[阅读中文译文](/translations/system-theme) · [查看英文原文](https://earendil.com/posts/system-theme/)
+
+### 16 Cloudflare 上的 Pi Durable
+
+**原文标题**　*Pi Durable on Cloudflare*
+
+**发布日期**　2026-10-16
+
+手把手讲解如何把 Pi Durable 部署在 Cloudflare Durable Objects 上：一会话一实例、嵌入式 SQLite、休眠 WebSocket、Alarm 定时唤醒与跨会话搜索子 Agent。
+
+[阅读中文译文](/translations/pi-durable-on-cloudflare) · [查看英文原文](https://earendil.com/posts/pi-durable-on-cloudflare/) · [断点恢复案例](/cases/durable-assistant)
+
+### 17 Radius
+
+**原文标题**　*Radius*
+
+**发布日期**　2026-12-10
+
+宣布 Radius 结束 Alpha 并推出会员计划，阐明 Earendil 的商业模式：开源 Pi 保持完全中立，Radius 作为可选扩展提供推理、虚拟模型、上下文裁剪与 Radius MCP。
+
+[阅读中文译文](/translations/radius) · [查看英文原文](https://earendil.com/posts/radius/) · [登录与模型设置](/guide/connect-model)
+
+### 18 发布 Pi Roam 与种子轮融资
+
+**原文标题**　*Announcing Pi Roam & Our Seed Round*
+
+**发布日期**　2026-12-21
+
+宣布开源多人 Agent 操作系统 Pi Roam 进入公开 Alpha、推出免费公测的 Radius Roaming，并公布 2,500 万美元种子轮融资与一批企业及开源采用案例。
+
+[阅读中文译文](/translations/announcing-roam-and-seed) · [查看英文原文](https://earendil.com/posts/announcing-roam-and-seed/)
+
+### 19 Pi 开始漫游
+
+**原文标题**　*Pi Goes Roaming*
+
+**发布日期**　2026-12-21
+
+深入介绍官方 Pi 四产品家族（Pi AI、Pi Durable、Pi CLI、Pi Roam），解释为什么 Pi Roam 选择网页优先与插件化自构建架构、公开 Alpha 的边界，并明确说明 Roam 不会替代 Pi CLI。
+
+[阅读中文译文](/translations/pi-roam) · [查看英文原文](https://earendil.com/posts/pi-roam/) · [Pi 产品家族 FAQ](/reference/faq#pi-vs-pi-coding-agent)
+
+### 20 展望未来
+
+**原文标题**　*Looking Ahead*
+
+**发布日期**　2026-12-21
+
+Colin Daymond Hanna 回顾 2026 年从收购 Pi、`pi-ai` 单月下载达 6,400 万到发布 Pi Durable、Radius 与 Pi Roam 的历程，并展望 2027 年围绕人类自主权打磨开放工具的目标。
+
+[阅读中文译文](/translations/looking-ahead) · [查看英文原文](https://earendil.com/posts/looking-ahead/)
+
 ::: info 翻译与许可说明
-十四篇英文原文的版权归 Earendil 所有。中文译文及适配部分经 Earendil 授权按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 发布。译文力求忠实保留原文结构、观点、示例、图片和链接；如有歧义，请以对应的英文原文为准。原文配图随文章授权使用，并在译文中保留摄影者、制图方或项目来源署名。
+二十篇英文原文的版权归 Earendil 所有。中文译文及适配部分经 Earendil 授权按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 发布。译文力求忠实保留原文结构、观点、示例、图片和链接；如有歧义，请以对应的英文原文为准。原文配图随文章授权使用，并在译文中保留摄影者、制图方或项目来源署名。
 :::

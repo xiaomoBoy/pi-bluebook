@@ -5,8 +5,8 @@ prev:
   text: Pi 1.0
   link: /translations/pi-1-0
 next:
-  text: 官方授权译文目录
-  link: /translations/
+  text: 主题千千万，这一个属于你
+  link: /translations/system-theme
 ---
 
 <span class="library-status">Earendil 官方授权中文译文 · 14</span>

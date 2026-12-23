@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-08-04
 > - **原文地址**　[earendil.com/posts/pi-autoresearch-and-databricks](https://earendil.com/posts/pi-autoresearch-and-databricks/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 ## Pi 的優勢在於極簡
 
@@ -89,7 +89,7 @@ Pi 提供的正是這些：更少的提示開銷和重複上下文、更便宜�
 Pi 正在證明，它能夠同時做到：更便宜、更極簡，也更高效。
 
 ::: info 譯者說明
-本文為 Earendil 原文的完整中文譯文，原文案例圖隨文章授權使用並保留製圖方與專案來源。文中的版本、基準結果和專案狀態對應原文釋出日期。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/pi-autoresearch-and-databricks/)為準。
+本文為 Earendil 原文的完整中文譯文，原文案例圖隨文章授權使用並保留製圖方與專案來源。文中的版本、基準結果和專案狀態對應原文釋出日期。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/pi-autoresearch-and-databricks/)為準。
 :::
 
 ## 繼續閱讀

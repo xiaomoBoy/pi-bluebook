@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-07-30
 > - **原文地址**　[earendil.com/posts/session-portability](https://earendil.com/posts/session-portability/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 推理 API 最初的承諾簡單得令人愉快：傳送一些輸入，接收一些輸出。如果你同時儲存了兩者，就儲存了這段對話。你可以檢查、歸檔或重放它，也可以把它交給另一個模型。
 
@@ -259,7 +259,7 @@ Anthropic 使用機器人從公共網路收集資料用於模型開發，還以�
 我們不反對提供商構建更好的有狀態 API。我們反對的是把更好的效能與更少的使用者控制綁在一起。狀態儲存應當可選，託管工具應當可觀察，壓縮應當可讀，Agent 通訊應當可審計；理想情況下，不透明推理應該不再不透明，或者至少要有可移植的交接表示。蒸餾應該成為一條讓能力更普及的路徑，而不是用來築起更高圍牆的禁忌。
 
 ::: info 譯者說明
-本文為 Earendil Engineering 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；英文原文版權歸 Earendil 所有。如中文表述與原文存在歧義，請以[英文原文](https://earendil.com/posts/session-portability/)為準。
+本文為 Earendil Engineering 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；英文原文版權歸 Earendil 所有。如中文表述與原文存在歧義，請以[英文原文](https://earendil.com/posts/session-portability/)為準。
 :::
 
 ## 繼續閱讀

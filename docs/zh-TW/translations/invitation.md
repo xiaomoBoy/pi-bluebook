@@ -22,7 +22,7 @@ next:
 > - **釋出日期**　2026-01-18
 > - **原文地址**　[earendil.com/posts/invitation](https://earendil.com/posts/invitation/)
 > - **授權說明**　經 Earendil 授權改編與翻譯（*Adapted and translated with permission from Earendil.*）
-> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)
+> - **譯文許可**　[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)
 
 你好：
 
@@ -41,7 +41,7 @@ next:
 Armin 與 Colin
 
 ::: info 譯者說明
-本文為 Earendil 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/invitation/)為準。
+本文為 Earendil 原文的完整中文譯文。中文譯文及適配部分經授權按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant) 釋出；如有歧義，請以[英文原文](https://earendil.com/posts/invitation/)為準。
 :::
 
 ## 繼續閱讀
