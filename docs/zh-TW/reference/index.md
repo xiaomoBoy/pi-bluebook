@@ -49,6 +49,8 @@ FAQ、故障排查手冊與熱詞表會互相引用，並繼續連接主線課�
 | 選擇不同 Agent 路線 | [Pi、OMP 與 Selesai Code](/zh-TW/reference/pi-forks) | 區分原版 Pi 與兩個獨立分支，按任務決定是否換工具 |
 | 多工分工 | [子代理（Subagent）](/zh-TW/guide/subagents) | 分工之後仍需統一證據和最終驗收 |
 | 跨程序持久化恢復 | [Pi Durable 入門專篇](/zh-TW/guide/pi-durable) | 面向崩潰恢復與長期執行應用，不替代日常 Pi CLI |
+| 可選託管推理與擴充 | [Radius 推理、會員、BYOK 與 MCP](/zh-TW/guide/radius) | 可選會員/按量計費、零手續費 BYOK、虛擬模型與 Radius MCP，不用也能完整用 Pi |
+| 多人 Web 協作平台 | [Pi Roam 多人協作 Agent OS（Public Alpha）](/zh-TW/guide/pi-roam) | 基於 Pi Durable 與 Chord，資料留在本機，當前無內建沙箱且不替代 Pi CLI |
 | 安全地執行任務 | [權限、隔離與驗收](/zh-TW/guide/safety) | 成功返回不等於業務結果已經完成 |
 | 長時間執行 | [VPS 與長期任務](/zh-TW/guide/vps-and-long-running) | 先設計檢查點、恢復路徑和停止條件 |
 | 近期版本與升級遷移 | [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) | 速查 `1.5–1.11` 的 MCP、Codemode、主題與破壞性變化 |
@@ -72,7 +74,7 @@ FAQ、故障排查手冊與熱詞表會互相引用，並繼續連接主線課�
 | 普通終端機 | `pi --version` | 檢視當前安裝版本 |
 | 普通終端機 | `pi update` | 只更新 Pi 本體 |
 | 普通終端機 | `pi update --models` | 只重新整理模型目錄 |
-| 普通終端機 | `pi auth login` / `logout` / `check` | 在普通終端機登入、退出或檢查模型服務商憑據狀態 |
+| 普通終端機 | `pi auth login` / `logout` / `check` | 在普通終端機登入、退出或檢查模型服務商憑據狀態（`pi auth login radius` 同時接入 [Radius](/zh-TW/guide/radius) MCP） |
 | 普通終端機 | `pi mcp add` / `list` / `login` | 新增、檢視或認證 MCP 伺服器 |
 | 普通終端機 | `pi list` | 檢視設定中登記的包 |
 | 普通終端機 | `pi -c` | 繼續當前專案最近工作階段 |
@@ -91,7 +93,7 @@ FAQ、故障排查手冊與熱詞表會互相引用，並繼續連接主線課�
 | Pi 編輯區 | `/settings` | 開啟互動式設定選單（主題、全屏模式、啟動顯示等） |
 | Pi 編輯區 | `/mcp` | 檢視並管理當前 MCP 伺服器連接狀態 |
 | Pi 編輯區 | `/session` | 檢視當前工作階段檔案、ID、訊息數、Token 與估算費用 |
-| Pi 編輯區 | `/share` | 分享當前工作階段（按設定可選 Gist 或 Radius） |
+| Pi 編輯區 | `/share` | 分享當前工作階段（按設定可選 Gist 或 [Radius](/zh-TW/guide/radius)） |
 | Pi 編輯區 | `/name 名稱` | 設定工作階段顯示名 |
 | Pi 編輯區 | `/resume` | 瀏覽並切換工作階段 |
 | Pi 編輯區 | `/tree` | 在當前工作階段樹中選擇節點 |

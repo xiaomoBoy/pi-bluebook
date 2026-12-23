@@ -84,6 +84,7 @@ Radius 才剛剛起步，推理服務只是第一層。我們正在全力打造�
 
 ## 繼續閱讀
 
+- [選學專篇：Radius 推理、會員、BYOK 與 MCP](/zh-TW/guide/radius)
 - [英文原文：Radius](https://earendil.com/posts/radius/)
 - [上一篇：Cloudflare 上的 Pi Durable](/zh-TW/translations/pi-durable-on-cloudflare)
 - [下一篇：釋出 Pi Roam 與種子輪融資](/zh-TW/translations/announcing-roam-and-seed)

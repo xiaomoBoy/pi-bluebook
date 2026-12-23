@@ -42,8 +42,10 @@
 | 模块四 · 12 | [子 Agent 如何分工](docs/guide/subagents.md) | 拆分上下文、做独立审阅并对比社区子 Agent 扩展 |
 | Agent Loop 原理 | [从一条 Prompt 到完整 Agent Loop](docs/guide/how-pi-works.md) | 把会话、上下文、工具、技能、模型调用与压缩串成完整流程 |
 | 模块五 · 13 | [长时间任务与 VPS](docs/guide/vps-and-long-running.md) | 处理长时间任务，建立进度检查点与远程会话恢复 |
-| 选学 · Durable | [Pi Durable 入门专篇](docs/guide/pi-durable.md) | 理解进程崩溃恢复、Durable Codemode 与 Pi Roam 的底座定位 |
 | 模块五 · 14 | [权限、隔离与验收](docs/guide/safety.md) | 建立权限边界、工具白名单、容器/Gondolin 隔离与验收意识 |
+| 选学 · Radius | [Radius 推理、会员与 MCP](docs/guide/radius.md) | 理解可选推理网关、BYOK、计费护栏、自动 MCP 与 `/share` 脱敏边界 |
+| 选学 · Durable | [Pi Durable 入门专篇](docs/guide/pi-durable.md) | 理解进程崩溃恢复、Durable Codemode 与 Pi Roam 的底座定位 |
+| 选学 · Pi Roam | [Pi Roam 多人协作 OS](docs/guide/pi-roam.md) | 理解 Pi Durable + Chord 架构、环境门槛、公测期无沙箱红线与最小本地路径 |
 | 实操案例 | [案例库](docs/cases/index.md) | 7 个单项实验 + 2 个迁移练习 + 1 个毕业项目 + 1 个 [Pi Durable 断点恢复](docs/cases/durable-assistant.md) 选学案例 |
 | 参考手册 | [主题索引](docs/reference/index.md) | 按问题查找 FAQ、故障排查、热词表与 [Pi、OMP 与 Selesai 分支比较](docs/reference/pi-forks.md) |
 | 插件推荐 | [选择地图](docs/plugins/index.md) | 整理插件选型标尺、可核验来源与 Pi 1.x 兼容风险边界 |

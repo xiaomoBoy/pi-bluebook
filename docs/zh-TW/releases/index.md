@@ -15,13 +15,13 @@ lastUpdated: false
 
 ## 最新：Pi 1.11.0
 
-2026 年 12 月 21 日釋出的 Pi 1.11.0 已收錄到下方檔案。[Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)按主題合併整理了 1.5.0 至 1.11.0 十一個版本：CLI 日常工作流、Radius 會員與 Google AI Ultra 訂閱、快取與 MCP/Codemode 演進，以及升級前必查的 10 項破壞性變更。
+2026 年 12 月 21 日釋出的 Pi 1.11.0 已收錄到下方檔案。[Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)按主題合併整理了 1.5.0 至 1.11.0 十一個版本：CLI 日常工作流、[Radius](/zh-TW/guide/radius) 會員與 Google AI Ultra 訂閱、快取與 MCP/Codemode 演進，以及升級前必查的 10 項破壞性變更。
 
 如果從更早的 1.x 版本跨版升級，可依次對照[Pi 1.2–1.4 更新要點](/zh-TW/releases/pi-1-4)（設定 `$schema`、`before_agent_start` 與壓縮摘要變化）以及[Pi 1.1.0 更新要點](/zh-TW/releases/pi-1-1)（預設工具加減寫法與 Azure 改名）。
 
 ## Pi 1.0 專題
 
-2026 年 10 月 1 日釋出的 Pi 1.0.0 已收錄到下方完整檔案。可先讀[中文更新要點](/zh-TW/releases/pi-1-0)，再讀[官方釋出文章譯文](/zh-TW/translations/pi-1-0)。同期推出的實驗性框架另見[Pi Durable 入門專篇](/zh-TW/guide/pi-durable)。
+2026 年 10 月 1 日釋出的 Pi 1.0.0 已收錄到下方完整檔案。可先讀[中文更新要點](/zh-TW/releases/pi-1-0)，再讀[官方釋出文章譯文](/zh-TW/translations/pi-1-0)。同期及近期推出的生態專篇另見：[Pi Durable 入門專篇](/zh-TW/guide/pi-durable) · [Radius 選學專篇](/zh-TW/guide/radius) · [Pi Roam 選學專篇](/zh-TW/guide/pi-roam)。
 
 <PiReleaseExplorer />
 

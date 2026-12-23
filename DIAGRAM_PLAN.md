@@ -1,6 +1,6 @@
 # 蓝皮书图解放置清单
 
-`docs/diagrams/` 保存 Diagram Design 的自包含 HTML 源稿；网站引用的 SVG 位于 `docs/public/images/diagrams/`。全部 11 张图解均使用项目根目录 `.diagram-design` 指定的 `pi-bluebook` 样式（`960×600`，暖白背景 `#fbfaf6`，无外部字体导入，无阴影渐变）。
+`docs/diagrams/` 保存 Diagram Design 的自包含 HTML 源稿；网站引用的 SVG 位于 `docs/public/images/diagrams/`。全部 12 张图解均使用项目根目录 `.diagram-design` 指定的 `pi-bluebook` 样式（`960×600`，暖白背景 `#fbfaf6`，无外部字体导入，无阴影渐变）。
 
 | 图解 | 主要插入位置 | 复用位置 | 解决的问题 |
 | --- | --- | --- | --- |
@@ -15,5 +15,6 @@
 | `portable-context-policy` | 札记「为什么 Pi 要把上下文留给用户改」（`docs/journey/why-pi-keeps-context-editable.md`） | 暂不复用 | 说明本地可读 Session 与上下文策略可跨模型迁移，但厂商内部 KV 缓存不可迁移 |
 | `prefix-cache-compaction` | 札记「为什么 Pi 要把上下文留给用户改」（`docs/journey/why-pi-keeps-context-editable.md`） | 第 9 课「提示缓存入门」（`docs/guide/prompt-caching.md`） | 对比追加轮次复用相同前缀与 Compaction 改写前缀后重建缓存的边界 |
 | `pi-family-ecosystem` | 导论「为什么要读这本 Pi 蓝皮书」（`docs/guide/introduction.md`） | FAQ「Pi 产品家族与 Pi CLI 的位置」（`docs/reference/faq.md`） | 理清 Pi AI、Pi Durable、Pi CLI（蓝皮书 14 课主线）、Pi Roam（不替代 CLI）与可选 Radius 的关系 |
+| `pi-roam-radius-architecture` | 选学「Pi Roam：从终端走向多人协作的 Agent OS（Public Alpha）」（`docs/guide/pi-roam.md`） | 选学「Radius：Pi 原生推理、会员与 MCP 接入指南」（`docs/guide/radius.md`） | 展示 Pi Roam 本机数据主权与 Alpha 权限边界、可选且可替换的 Radius Roaming / Inference & MCP 层，以及开放 Web 多人协作入口 |
 
 参考手册首页已经通过表格完成导航与比较，不再插图，避免重复表达。

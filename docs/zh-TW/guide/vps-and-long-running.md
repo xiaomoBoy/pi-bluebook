@@ -86,7 +86,7 @@ Pi 官方當前建議 tmux 3.5 及以上啟用 `extended-keys` 和 `csi-u`，以
 | --- | --- | --- |
 | **`tmux` + VPS（本課）** | 在自己的遠端主機裡保持終端機工作階段，搭配 `progress.md` 手動檢查點 | 程序崩潰或主機重啟不會自動續跑；需自行負責隔離與權限 |
 | **[Pi Durable](/zh-TW/guide/pi-durable)** | 面向開發者的持久化執行時框架，每步自動存檔並在程序拉起後恢復未完成任務 | 需要開發或部署應用；同樣不替代宿主程序拉起與隔離 |
-| **[Pi Roam](/zh-TW/translations/pi-roam) + [Radius](/zh-TW/translations/radius) Roaming** | Earendil 的 Web 優先多人協作環境，支援從雲端或遠端裝置接入並跨端漫遊工作階段 | **2026-12 公開公測（public alpha）**，遠端執行環境預設**非沙箱**，定位為進階預覽而非本課前置；Pi Roam 不替代 Pi CLI |
+| **[Pi Roam](/zh-TW/guide/pi-roam) + [Radius Roaming](/zh-TW/guide/radius)** | Earendil 的 Web 優先多人協作環境，支援從雲端或遠端裝置接入並跨端漫遊工作階段 | **2026-12 公開公測（public alpha）**，遠端執行環境預設**非沙箱**，定位為進階選學而非本課前置；Pi Roam 不替代 Pi CLI |
 
 初學者先在本地把檢查點與獨立驗收跑穩，再決定是否上 VPS 或探索框架與公測產品。
 
@@ -185,6 +185,7 @@ tmux 設定、`PI_CLIPBOARD_OSC52` 與長任務路線邊界核驗於 **2026-12-2
 tmux 可以保留終端機工作階段，但不會在 VPS 重啟、程序崩潰或記憶體不足後自動恢復 Pi。關於 tmux 工作階段本身的命令與生命週期，另見 [tmux 官方手冊](https://github.com/tmux/tmux/wiki/Getting-Started)。
 
 
-## 選學：Pi Durable
+## 選學延伸：Pi Durable 與 Pi Roam
 
-如果你準備開發能在程序中斷後恢復任務的 Agent 應用，可繼續閱讀[Pi Durable：讓 Agent 在中斷後繼續工作](/zh-TW/guide/pi-durable)。它是實驗性框架，本書原有的進度檔案練習仍可獨立完成。
+- 如果你準備開發能在程序中斷後自動恢復任務的 Agent 應用，可繼續閱讀[Pi Durable：讓 Agent 在中斷後繼續工作](/zh-TW/guide/pi-durable)。它面向開發者，本書原有的進度檔案練習仍可獨立完成。
+- 如果你想了解 Earendil 在 Pi Durable 之上構建的多人協作 Agent 環境、環境門檻與公測期無沙箱安全紅線，可繼續閱讀[Pi Roam：從終端機走向多人協作的 Agent OS](/zh-TW/guide/pi-roam)。兩篇均為選學，不替代本課和下一課的 Pi CLI 工作流。

@@ -148,7 +148,6 @@ export const sidebar = {
           collapsed: true,
           items: [
             { text: '13. 长时间任务与 VPS', link: '/guide/vps-and-long-running' },
-            { text: '选学 · Pi Durable', link: '/guide/pi-durable' },
             { text: '14. 权限、隔离与验收', link: '/guide/safety' }
           ]
         },
@@ -158,6 +157,15 @@ export const sidebar = {
           items: [
             { text: 'CASE 08 · 毕业项目', link: '/cases/graduation-project' },
             { text: 'Pi 故障排查手册', link: '/reference/troubleshooting' }
+          ]
+        },
+        {
+          text: '选学专篇 · Pi 生态延伸',
+          collapsed: true,
+          items: [
+            { text: '选学 · Radius 推理、会员与 MCP', link: '/guide/radius' },
+            { text: '选学 · Pi Durable 持久化框架', link: '/guide/pi-durable' },
+            { text: '选学 · Pi Roam 多人协作 OS', link: '/guide/pi-roam' }
           ]
         }
       ],
@@ -296,7 +304,9 @@ export const sidebar = {
             { text: 'Pi 1.2–1.4 更新要点', link: '/releases/pi-1-4' },
             { text: 'Pi 1.1.0 更新要点', link: '/releases/pi-1-1' },
             { text: 'Pi 1.0.0 更新要点', link: '/releases/pi-1-0' },
+            { text: 'Radius 接入指南', link: '/guide/radius' },
             { text: 'Pi Durable 入门', link: '/guide/pi-durable' },
+            { text: 'Pi Roam 入门专篇', link: '/guide/pi-roam' },
             { text: '安全更新 Pi', link: '/guide/lifecycle-management' },
             { text: '故障排查手册', link: '/reference/troubleshooting' }
           ]
@@ -380,6 +390,9 @@ export const sidebar = {
           collapsed: true,
           items: [
             { text: '从 Prompt 到 Agent Loop', link: '/guide/how-pi-works' },
+            { text: '选学 · Radius 接入指南', link: '/guide/radius' },
+            { text: '选学 · Pi Durable 入门', link: '/guide/pi-durable' },
+            { text: '选学 · Pi Roam 入门', link: '/guide/pi-roam' },
             { text: '参考手册主题索引', link: '/reference/' }
           ]
         }

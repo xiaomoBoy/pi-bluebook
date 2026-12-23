@@ -86,7 +86,7 @@ Pi 官方当前建议 tmux 3.5 及以上启用 `extended-keys` 和 `csi-u`，以
 | --- | --- | --- |
 | **`tmux` + VPS（本课）** | 在自己的远程主机里保持终端会话，搭配 `progress.md` 手动检查点 | 进程崩溃或主机重启不会自动续跑；需自行负责隔离与权限 |
 | **[Pi Durable](/guide/pi-durable)** | 面向开发者的持久化运行时框架，每步自动存档并在进程拉起后恢复未完成任务 | 需要开发或部署应用；同样不替代宿主进程拉起与隔离 |
-| **[Pi Roam](/translations/pi-roam) + [Radius](/translations/radius) Roaming** | Earendil 的 Web 优先多人协作环境，支持从云端或远端设备接入并跨端漫游会话 | **2026-12 公开公测（public alpha）**，远程执行环境默认**非沙箱**，定位为进阶预览而非本课前置；Pi Roam 不替代 Pi CLI |
+| **[Pi Roam](/guide/pi-roam) + [Radius Roaming](/guide/radius)** | Earendil 的 Web 优先多人协作环境，支持从云端或远端设备接入并跨端漫游会话 | **2026-12 公开公测（public alpha）**，远程执行环境默认**非沙箱**，定位为进阶选学而非本课前置；Pi Roam 不替代 Pi CLI |
 
 初学者先在本地把检查点与独立验收跑稳，再决定是否上 VPS 或探索框架与公测产品。
 
@@ -185,6 +185,7 @@ tmux 设置、`PI_CLIPBOARD_OSC52` 与长任务路线边界核验于 **2026-12-2
 tmux 可以保留终端会话，但不会在 VPS 重启、进程崩溃或内存不足后自动恢复 Pi。关于 tmux 会话本身的命令与生命周期，另见 [tmux 官方手册](https://github.com/tmux/tmux/wiki/Getting-Started)。
 
 
-## 选学：Pi Durable
+## 选学延伸：Pi Durable 与 Pi Roam
 
-如果你准备开发能在进程中断后恢复任务的 Agent 应用，可继续阅读[Pi Durable：让 Agent 在中断后继续工作](/guide/pi-durable)。它是实验性框架，本书原有的进度文件练习仍可独立完成。
+- 如果你准备开发能在进程中断后自动恢复任务的 Agent 应用，可继续阅读[Pi Durable：让 Agent 在中断后继续工作](/guide/pi-durable)。它面向开发者，本书原有的进度文件练习仍可独立完成。
+- 如果你想了解 Earendil 在 Pi Durable 之上构建的多人协作 Agent 环境、环境门槛与公测期无沙箱安全红线，可继续阅读[Pi Roam：从终端走向多人协作的 Agent OS](/guide/pi-roam)。两篇均为选学，不替代本课和下一课的 Pi CLI 工作流。

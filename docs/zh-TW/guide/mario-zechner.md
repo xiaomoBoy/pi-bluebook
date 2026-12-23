@@ -105,7 +105,7 @@ Pi 被越來越多專案採用，其中包括建立在 Pi 之上的 OpenClaw。�
 
 專案倉庫隨後從 Mario 的個人帳戶遷入 Earendil 組織，軟體包名稱也調整為 `@earendil-works/pi-coding-agent`。截至 2026 年 12 月 23 日核驗時，Pi 核心仍使用 MIT License，官方站點是 `pi.dev`。
 
-2026 年 10 月起，Earendil 陸續釋出了 Pi `1.0` 與持久化 Agent 執行時 Pi Durable；到 **2026 年 12 月**，團隊進一步推出可選的商業推理閘道器與會員服務 **[Radius](/zh-TW/translations/radius)**，並開放構建在 Pi Durable 之上的 Web 優先多人協作環境 **[Pi Roam](/zh-TW/translations/pi-roam)** 公測（public alpha）。與此同時，Earendil 明確確認 Pi Roam 不會替代本地終端機裡的 **Pi CLI**，Pi CLI 繼續保持中立與 MIT 開源核心。
+2026 年 10 月起，Earendil 陸續釋出了 Pi `1.0` 與持久化 Agent 執行時 [Pi Durable](/zh-TW/guide/pi-durable)；到 **2026 年 12 月**，團隊進一步推出可選的商業推理閘道器與會員服務 **[Radius](/zh-TW/guide/radius)**（[授權譯文](/zh-TW/translations/radius)），並開放構建在 Pi Durable 之上的 Web 優先多人協作環境 **[Pi Roam](/zh-TW/guide/pi-roam)**（[授權譯文](/zh-TW/translations/pi-roam)）公測（public alpha）。與此同時，Earendil 明確確認 Pi Roam 不會替代本地終端機裡的 **Pi CLI**，Pi CLI 繼續保持中立與 MIT 開源核心。
 
 ![Pi 官方網站首頁](/images/mario-zechner/07-pi-homepage.webp)
 

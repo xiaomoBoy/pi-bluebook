@@ -54,7 +54,7 @@ Pi 从 `1.9.0` 起提供了独立的官方订阅指南（[`docs/subscriptions.md
 
 在 Pi `1.11.0` 中运行 `/login` 或 `/logout`，列表最上方会出现带 `✦` 标记的两项：**`✦ Radius`** 和 **`✦ OpenRouter`**，其余 Provider 按字母顺序列在下方。
 
-- **Radius** 是 Pi 开发团队 Earendil 提供的可选付费推理网关与会员服务（支持统一多模型路由、组织管控与会话分享；`Pi 1.11.0` 在未保存默认模型时会采用 Radius 推荐模型，底部状态栏会显示 `(sub)` 或 `(payg)` 计费标识，切换按量信用额度时会弹出提示；背景见[Radius 官方译文](/translations/radius)）。
+- **Radius** 是 Pi 开发团队 Earendil 提供的可选付费推理网关与会员服务（支持统一多模型路由、组织管控与会话分享）。执行 `pi auth login radius` 登录后会自动配置官方 Radius MCP 服务器；也支持自带密钥（BYOK，零额外加价）；`Pi 1.11.0` 在未保存默认模型时会采用 Radius 推荐模型，底部状态栏会显示 `(sub)` 或 `(payg)` 计费标识，切换按量信用额度时会弹出提示。完整接入步骤、计费护栏与中立边界见[选学 · Radius 接入指南](/guide/radius)（背景见[Radius 官方译文](/translations/radius)）。
 - **重要边界：Pi 本体依然完全中立，不绑定 Radius。** 你可以只用自己的 API Key、任何官方支持的订阅或自定义 Provider（如未内置的兼容套餐按 [Pi 自定义模型说明](https://pi.dev/docs/latest/models) 配置），完全不需要注册或购买 Radius。
 
 **怎么选：** 已有上述 10 类订阅之一且确认额度条款，直接用现有订阅最省事；只想按实际用量小额试用，先看按量计费的官方 API（如 DeepSeek、Anthropic、OpenAI 或 OpenRouter）；如果套餐未内置在 Pi 列表中，再看自定义 Provider。任何套餐的“额度空间”都**不等于无限调用**，开始前先确认限额与是否开启超额计费。
@@ -177,3 +177,7 @@ pi
 - **2026-12-23（Pi `1.11.0`）**：在独立沙箱目录中实测 `pi auth --help` 与 `pi auth check --provider openai --json`（未配置凭据时返回 `not_ready`，退出码 `1`），并对照本机安装的 Pi `1.11.0` 官方文档（`providers.md`、`subscriptions.md` 与 `CHANGELOG.md`）核验 10 类订阅清单、`✦ Radius` / `✦ OpenRouter` 排序与 `(sub)` / `(payg)` 状态栏标识、`OpenAI Codex` 名称恢复以及 `pi auth` 命令用法。
 - **2026-10-28（Pi `1.4.0`）**：在独立配置和练习目录中打开 `/login` 与 `/model` 菜单，用已有 DeepSeek 环境凭据提交本课测试句并收到「Pi 已连接」（无工具调用）。本次未重复执行真实 OAuth 授权或付费模型调用。
 :::
+
+## 选学：Radius
+
+如果你想了解 `✦ Radius` 的完整接入流程、BYOK 零加价规则、`(sub)` / `(payg)` 计费边界、自动配置的 Radius MCP 与会话分享，可继续阅读[Radius：推理、会员、MCP 与共享接入](/guide/radius)。它是完全可选的延伸内容，不会影响主线任何课程。

@@ -93,6 +93,12 @@ next:
 進入[參考手冊](/zh-TW/reference/)按主題查詢：[FAQ](/zh-TW/reference/faq)回答常見疑問，[故障排查手冊](/zh-TW/reference/troubleshooting)從已經發生的症狀開始定位，[熱詞表](/zh-TW/reference/glossary)解釋陌生概念。想比較 Pi 與它的分支，可以讀[OMP、Selesai Code 路線對照](/zh-TW/reference/pi-forks)。個人經歷、推文原文和認知變化單獨儲存在[小墨同學札記](/zh-TW/journey/)，不會混進課程結論。
 
 
-## 選學：Pi Durable
+## 選學專篇 · 走向 Pi 生態
 
-如果你準備開發能在程序中斷後恢復任務的 Agent 應用，可繼續閱讀[Pi Durable：讓 Agent 在中斷後繼續工作](/zh-TW/guide/pi-durable)。它是實驗性框架，本書原有的進度檔案練習仍可獨立完成。
+以下三篇專篇都屬於**可選延伸**，**都不是 14 課主線或 [CASE 08 · 畢業專案](/zh-TW/cases/graduation-project) 的前置條件**；不閱讀、不註冊、不安裝其中任何一項，依然可以完整學完並在本地終端機獨立使用 Pi CLI。
+
+| 選學專篇 | 適合何時閱讀 | 當前狀態（2026-12-23） | 核心邊界 |
+| --- | --- | --- | --- |
+| [Radius：推理、會員、MCP 與共享接入](/zh-TW/guide/radius) | 第 3 課選模型路線、第 7 課瞭解 `/share` 或第 10 課看內建 MCP 時 | 商業服務正式開放（可選） | Pi CLI 完全中立，不綁定 Radius；注意 `(sub)` / `(payg)` 計費切換與工作階段脫敏邊界 |
+| [Pi Durable：讓 Agent 在中斷後繼續工作](/zh-TW/guide/pi-durable) | 學完第 13 課後，準備開發崩潰可恢復的長期 Agent 應用時 | 開源框架（`1.5–1.11` 持續演進） | 面向應用開發者，不替代日常進度檔案練習、宿主程序拉起與系統隔離 |
+| [Pi Roam：從終端機走向多人協作的 Agent OS](/zh-TW/guide/pi-roam) | 學完模組五後，想了解 Earendil 的 Web 優先多人協作環境時 | 公開公測（public alpha） | 不替代 Pi CLI；公測期**預設無執行時沙箱**，Roles 只管 Roam 物件不管宿主 Shell |

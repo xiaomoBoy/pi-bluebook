@@ -54,7 +54,7 @@ Pi 從 `1.9.0` 起提供了獨立的官方訂閱指南（[`docs/subscriptions.md
 
 在 Pi `1.11.0` 中執行 `/login` 或 `/logout`，清單最上方會出現帶 `✦` 標記的兩項：**`✦ Radius`** 和 **`✦ OpenRouter`**，其餘模型服務商按字母順序列在下方。
 
-- **Radius** 是 Pi 開發團隊 Earendil 提供的可選付費推理閘道器與會員服務（支援統一多模型路由、組織管控與工作階段分享；`Pi 1.11.0` 在未儲存預設模型時會採用 Radius 推薦模型，底部狀態列會顯示 `(sub)` 或 `(payg)` 計費標識，切換按量信用額度時會彈出提示；背景見[Radius 官方譯文](/zh-TW/translations/radius)）。
+- **Radius** 是 Pi 開發團隊 Earendil 提供的可選付費推理閘道器與會員服務（支援統一多模型路由、組織管控與工作階段分享）。執行 `pi auth login radius` 登入後會自動設定官方 Radius MCP 伺服器；也支援自帶金鑰（BYOK，零額外加價）；`Pi 1.11.0` 在未儲存預設模型時會採用 Radius 推薦模型，底部狀態列會顯示 `(sub)` 或 `(payg)` 計費標識，切換按量信用額度時會彈出提示。完整接入步驟、計費護欄與中立邊界見[選學 · Radius 接入指南](/zh-TW/guide/radius)（背景見[Radius 官方譯文](/zh-TW/translations/radius)）。
 - **重要邊界：Pi 本體依然完全中立，不綁定 Radius。** 你可以只用自己的 API Key、任何官方支援的訂閱或自定義模型服務商（如未內建的相容方案按 [Pi 自定義模型說明](https://pi.dev/docs/latest/models) 設定），完全不需要註冊或購買 Radius。
 
 **怎麼選：** 已有上述 10 類訂閱之一且確認額度條款，直接用現有訂閱最省事；只想按實際用量小額試用，先看按量計費的官方 API（如 DeepSeek、Anthropic、OpenAI 或 OpenRouter）；如果方案未內建在 Pi 清單中，再看自定義模型服務商。任何方案的“額度空間”都**不等於無限呼叫**，開始前先確認限額與是否開啟超額計費。
@@ -177,3 +177,7 @@ pi
 - **2026-12-23（Pi `1.11.0`）**：在獨立沙箱目錄中實測 `pi auth --help` 與 `pi auth check --provider openai --json`（未設定憑據時返回 `not_ready`，退出碼 `1`），並對照本機安裝的 Pi `1.11.0` 官方文件（`providers.md`、`subscriptions.md` 與 `CHANGELOG.md`）核驗 10 類訂閱清單、`✦ Radius` / `✦ OpenRouter` 排序與 `(sub)` / `(payg)` 狀態列標識、`OpenAI Codex` 名稱恢復以及 `pi auth` 命令用法。
 - **2026-10-28（Pi `1.4.0`）**：在獨立設定和練習目錄中開啟 `/login` 與 `/model` 選單，用已有 DeepSeek 環境憑據提交本課測試句並收到「Pi 已連接」（無工具呼叫）。本次未重複執行真實 OAuth 授權或付費模型呼叫。
 :::
+
+## 選學：Radius
+
+如果你想了解 `✦ Radius` 的完整接入流程、BYOK 零加價規則、`(sub)` / `(payg)` 計費邊界、自動設定的 Radius MCP 與工作階段分享，可繼續閱讀[Radius：推理、會員、MCP 與共享接入](/zh-TW/guide/radius)。它是完全可選的延伸內容，不會影響主線任何課程。

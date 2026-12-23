@@ -34,6 +34,7 @@ Project Trust 还有明确例外：`AGENTS.override.md`、`AGENTS.md` 和 `CLAUD
 ::: info 工具收紧参数与官方隔离路线（Pi `1.11.0`）
 - **缩小模型可见工具面（不是系统沙箱）**：除了 `--tools read,grep,find,ls` 整组白名单，Pi 也支持在默认工具集上做增量增减（如 `pi --tools +codemode,-write`）或用黑名单直接禁用工具（如 `pi --exclude-tools write,edit`，同时覆盖内置、扩展与 MCP 工具）。它们能减少误操作，但**只要仍开放 `bash` 或运行在宿主用户权限下，就依然不是安全沙箱**。
 - **系统级隔离优先走容器或微虚拟机**：Pi 从 `1.5.0` 起已移除早期的原生 `sandbox/` 示例，官方当前在 [Pi Containerization](https://pi.dev/docs/latest/containerization) 中汇总了四类隔离方式——**Plain Docker**、**Docker Sandboxes**、**NVIDIA OpenShell**，以及把内置工具和 `!` 命令路由进本地 Linux 微虚拟机的 **[Gondolin](https://github.com/earendil-works/gondolin)** 扩展（需注意 Gondolin 子进程会继承宿主环境变量，敏感 Key 仍需单独管控）。
+- **Pi Roam 公测期同样没有运行时沙箱**：如果你尝试 Earendil 的 **Pi Roam Public Alpha**，它的角色（Roles）只约束 Roam 对象级操作，并不隔离宿主 Shell 或本地进程权限（详见[选学 · Pi Roam](/guide/pi-roam)）。
 :::
 
 ## 开始前的四问

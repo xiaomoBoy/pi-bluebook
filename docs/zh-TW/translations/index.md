@@ -32,7 +32,7 @@ next:
 | Agent 能執行，程式碼就合格了嗎 | 《衡量程式碼的粗糙程度》《Pi：極簡而高效》 | [程式碼修復](/zh-TW/cases/code-repair)、[畢業專案](/zh-TW/cases/graduation-project) |
 | Pi 現在能不能用 MCP | 《“你說過不要 MCP！”》 | [技能（Skill）和 MCP 怎麼選](/zh-TW/reference/faq#skill-vs-mcp)、[版本檔案](/zh-TW/releases/) |
 | Pi 1.0、Durable 與 Cloudflare 怎麼落 | 《Pi 1.0》《Pi Durable》《Cloudflare 上的 Pi Durable》 | [更新要點](/zh-TW/releases/pi-1-0)、[Durable 專篇](/zh-TW/guide/pi-durable)、[斷點恢復案例](/zh-TW/cases/durable-assistant) |
-| Pi Roam、Radius 與四產品家族怎麼選 | 《Pi 開始漫遊》《Radius》《釋出 Pi Roam 與種子輪融資》 | [Pi Family 定位](/zh-TW/reference/faq#pi-vs-pi-coding-agent)、[登入與模型設定](/zh-TW/guide/connect-model)、[1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) |
+| Pi Roam、Radius 與四產品家族怎麼選 | 《Pi 開始漫遊》《Radius》《釋出 Pi Roam 與種子輪融資》 | [Radius 選學專篇](/zh-TW/guide/radius)、[Pi Roam 選學專篇](/zh-TW/guide/pi-roam)、[Pi Family 定位](/zh-TW/reference/faq#pi-vs-pi-coding-agent)、[登入與模型設定](/zh-TW/guide/connect-model)、[1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) |
 | 終端機 `system` 主題怎麼做到自適應 | 《主題千千萬，這一個屬於你》 | [從練習目錄開始](/zh-TW/guide/ready-to-work)、[1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) |
 | 想了解作者與公司的長期思考 | 公告、反思、制高點、通訊邀請、《展望未來》 | 作為選讀，不是安裝前置條件 |
 
@@ -208,7 +208,7 @@ Pi 曾明確表示不內建 MCP，如今改為支援。文章解釋團隊為什�
 
 宣佈 Radius 結束 Alpha 並推出會員計劃，闡明 Earendil 的商業模式：開源 Pi 保持完全中立，Radius 作為可選擴充提供推理、虛擬模型、上下文裁剪與 Radius MCP。
 
-[閱讀中文譯文](/zh-TW/translations/radius) · [檢視英文原文](https://earendil.com/posts/radius/) · [登入與模型設定](/zh-TW/guide/connect-model)
+[閱讀中文譯文](/zh-TW/translations/radius) · [檢視英文原文](https://earendil.com/posts/radius/) · [Radius 選學專篇](/zh-TW/guide/radius) · [登入與模型設定](/zh-TW/guide/connect-model)
 
 ### 18 釋出 Pi Roam 與種子輪融資
 
@@ -218,7 +218,7 @@ Pi 曾明確表示不內建 MCP，如今改為支援。文章解釋團隊為什�
 
 宣佈開源多人 Agent 作業系統 Pi Roam 進入公開 Alpha、推出免費公測的 Radius Roaming，並公佈 2,500 萬美元種子輪融資與一批企業及開源採用案例。
 
-[閱讀中文譯文](/zh-TW/translations/announcing-roam-and-seed) · [檢視英文原文](https://earendil.com/posts/announcing-roam-and-seed/)
+[閱讀中文譯文](/zh-TW/translations/announcing-roam-and-seed) · [檢視英文原文](https://earendil.com/posts/announcing-roam-and-seed/) · [Pi Roam 選學專篇](/zh-TW/guide/pi-roam) · [Radius 選學專篇](/zh-TW/guide/radius)
 
 ### 19 Pi 開始漫遊
 
@@ -228,7 +228,7 @@ Pi 曾明確表示不內建 MCP，如今改為支援。文章解釋團隊為什�
 
 深入介紹官方 Pi 四產品家族（Pi AI、Pi Durable、Pi CLI、Pi Roam），解釋為什麼 Pi Roam 選擇網頁優先與外掛程式化自構建架構、公開 Alpha 的邊界，並明確說明 Roam 不會替代 Pi CLI。
 
-[閱讀中文譯文](/zh-TW/translations/pi-roam) · [檢視英文原文](https://earendil.com/posts/pi-roam/) · [Pi 產品家族 FAQ](/zh-TW/reference/faq#pi-vs-pi-coding-agent)
+[閱讀中文譯文](/zh-TW/translations/pi-roam) · [檢視英文原文](https://earendil.com/posts/pi-roam/) · [Pi Roam 選學專篇](/zh-TW/guide/pi-roam) · [Pi 產品家族 FAQ](/zh-TW/reference/faq#pi-vs-pi-coding-agent)
 
 ### 20 展望未來
 

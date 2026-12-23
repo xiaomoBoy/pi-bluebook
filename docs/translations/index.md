@@ -32,7 +32,7 @@ next:
 | Agent 能运行，代码就合格了吗 | 《衡量代码的粗糙程度》《Pi：极简而高效》 | [代码修复](/cases/code-repair)、[毕业项目](/cases/graduation-project) |
 | Pi 现在能不能用 MCP | 《“你说过不要 MCP！”》 | [Skill 和 MCP 怎么选](/reference/faq#skill-vs-mcp)、[版本档案](/releases/) |
 | Pi 1.0、Durable 与 Cloudflare 怎么落 | 《Pi 1.0》《Pi Durable》《Cloudflare 上的 Pi Durable》 | [更新要点](/releases/pi-1-0)、[Durable 专篇](/guide/pi-durable)、[断点恢复案例](/cases/durable-assistant) |
-| Pi Roam、Radius 与四产品家族怎么选 | 《Pi 开始漫游》《Radius》《发布 Pi Roam 与种子轮融资》 | [Pi Family 定位](/reference/faq#pi-vs-pi-coding-agent)、[登录与模型设置](/guide/connect-model)、[1.5–1.11 更新要点](/releases/pi-1-11) |
+| Pi Roam、Radius 与四产品家族怎么选 | 《Pi 开始漫游》《Radius》《发布 Pi Roam 与种子轮融资》 | [Radius 选学专篇](/guide/radius)、[Pi Roam 选学专篇](/guide/pi-roam)、[Pi Family 定位](/reference/faq#pi-vs-pi-coding-agent)、[登录与模型设置](/guide/connect-model)、[1.5–1.11 更新要点](/releases/pi-1-11) |
 | 终端 `system` 主题怎么做到自适应 | 《主题千千万，这一个属于你》 | [从练习目录开始](/guide/ready-to-work)、[1.5–1.11 更新要点](/releases/pi-1-11) |
 | 想了解作者与公司的长期思考 | 公告、反思、制高点、通信邀请、《展望未来》 | 作为选读，不是安装前置条件 |
 
@@ -208,7 +208,7 @@ Pi 曾明确表示不内置 MCP，如今改为支持。文章解释团队为什�
 
 宣布 Radius 结束 Alpha 并推出会员计划，阐明 Earendil 的商业模式：开源 Pi 保持完全中立，Radius 作为可选扩展提供推理、虚拟模型、上下文裁剪与 Radius MCP。
 
-[阅读中文译文](/translations/radius) · [查看英文原文](https://earendil.com/posts/radius/) · [登录与模型设置](/guide/connect-model)
+[阅读中文译文](/translations/radius) · [查看英文原文](https://earendil.com/posts/radius/) · [Radius 选学专篇](/guide/radius) · [登录与模型设置](/guide/connect-model)
 
 ### 18 发布 Pi Roam 与种子轮融资
 
@@ -218,7 +218,7 @@ Pi 曾明确表示不内置 MCP，如今改为支持。文章解释团队为什�
 
 宣布开源多人 Agent 操作系统 Pi Roam 进入公开 Alpha、推出免费公测的 Radius Roaming，并公布 2,500 万美元种子轮融资与一批企业及开源采用案例。
 
-[阅读中文译文](/translations/announcing-roam-and-seed) · [查看英文原文](https://earendil.com/posts/announcing-roam-and-seed/)
+[阅读中文译文](/translations/announcing-roam-and-seed) · [查看英文原文](https://earendil.com/posts/announcing-roam-and-seed/) · [Pi Roam 选学专篇](/guide/pi-roam) · [Radius 选学专篇](/guide/radius)
 
 ### 19 Pi 开始漫游
 
@@ -228,7 +228,7 @@ Pi 曾明确表示不内置 MCP，如今改为支持。文章解释团队为什�
 
 深入介绍官方 Pi 四产品家族（Pi AI、Pi Durable、Pi CLI、Pi Roam），解释为什么 Pi Roam 选择网页优先与插件化自构建架构、公开 Alpha 的边界，并明确说明 Roam 不会替代 Pi CLI。
 
-[阅读中文译文](/translations/pi-roam) · [查看英文原文](https://earendil.com/posts/pi-roam/) · [Pi 产品家族 FAQ](/reference/faq#pi-vs-pi-coding-agent)
+[阅读中文译文](/translations/pi-roam) · [查看英文原文](https://earendil.com/posts/pi-roam/) · [Pi Roam 选学专篇](/guide/pi-roam) · [Pi 产品家族 FAQ](/reference/faq#pi-vs-pi-coding-agent)
 
 ### 20 展望未来
 

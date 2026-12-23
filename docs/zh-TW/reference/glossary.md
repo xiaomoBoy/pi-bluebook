@@ -1,6 +1,6 @@
 ---
 title: AI 與 Agent 熱詞表
-description: 用人話解釋 Pi 學習中反覆出現的 30 個 AI、Agent 與 Pi 1.x 核心概念，並連接到對應課程和 FAQ。
+description: 用人話解釋 Pi 學習中反覆出現的 31 個 AI、Agent 與 Pi 1.x 核心概念，並連接到對應課程和 FAQ。
 prev:
   text: Pi 故障排查手冊
   link: /zh-TW/reference/troubleshooting
@@ -13,7 +13,7 @@ next:
 
 # AI 與 Agent 熱詞表
 
-這不是一份追求“大而全”的 AI 百科。本頁只解釋 Pi 藍皮書正文、Pi `1.x` 家族演進與學習記錄中反覆出現、會直接影響使用判斷的 30 個詞。
+這不是一份追求“大而全”的 AI 百科。本頁只解釋 Pi 藍皮書正文、Pi `1.x` 家族演進與學習記錄中反覆出現、會直接影響使用判斷的 31 個詞。
 
 每個詞先給一句人話解釋，再說明它在 Pi 裡意味著什麼。需要操作時，繼續進入對應課程；帶有版本和產品邊界的說明核驗於 **2026-12-23 · Pi 1.11.0**。
 
@@ -28,7 +28,7 @@ next:
 | [Agent Runtime](#agent-runtime) | [壓縮（Compaction）](#壓縮) | [Cache Hit](#cache-hit) | [技能（Skill）](#技能) |
 | [Pi Durable](#pi-durable) | [專案信賴（Project Trust）](#project-trust) | [模型服務商（Provider）](#模型服務商) | [擴充功能（Extension）](#擴充功能) |
 | [Pi Roam](#pi-roam) | [Gondolin](#gondolin) | [Virtual Model](#virtual-model) | [包（Package）](#包) |
-| | | [Radius](#radius) | [子代理（Subagent）](#子代理) |
+| [Chord](#chord) | | [Radius](#radius) | [子代理（Subagent）](#子代理) |
 
 ## Pi {#pi}
 
@@ -238,9 +238,9 @@ next:
 
 **人話解釋：** 給一個或多個底層真實模型起一個穩定的邏輯別名，讓個人或團隊在設定、指令碼和工作流裡引用這個名字，而不必把具體型號硬編碼到各處。
 
-**在 Pi 裡意味著什麼：** 個人或團隊可以在設定中自定義虛擬模型別名（例如定義團隊 `"default"` 別名指向當前主推模型，日後升級模型時只改一處對映）。需要特別注意：**Radius 早期提供的內建 `balanced` 虛擬模型已在 Pi `1.9.1` 中退役**，不要再照搬舊教學裡的 `balanced` 寫法，應直接選定具體模型或使用自己維護的別名。
+**在 Pi 裡意味著什麼：** 個人或團隊可以在設定或 Radius 控制檯中定義虛擬模型別名（例如定義團隊 `"default"` 別名指向當前主推模型，日後升級模型時只改一處對映），還可配合 **Routing（路由）與 Rewrite（上下文裁剪/改寫）規則** 按成本、條件或輸入規則動態分發請求。需要特別注意：**Radius 早期提供的內建 `balanced` 虛擬模型已在 Pi `1.9.1` 中退役**，不要再照搬舊教學裡的 `balanced` 寫法，應直接選定具體模型或使用自己維護的別名。
 
-**相關：** [模型服務商](#模型服務商) · [Radius](#radius) · [Pi 可以使用哪些模型？](/zh-TW/reference/faq#which-models) · [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
+**相關：** [模型服務商](#模型服務商) · [Radius](#radius) · [Radius 選學專篇](/zh-TW/guide/radius) · [Pi 可以使用哪些模型？](/zh-TW/reference/faq#which-models) · [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
 
 ## Tool Lazy Loading（工具延遲載入 / `tool_search`） {#tool-lazy-loading}
 
@@ -262,17 +262,25 @@ next:
 
 **人話解釋：** Earendil 基於 Pi Durable 和實時同步引擎 Chord 構建的開源、Web 優先、支援多人協作的 Agentic OS。
 
-**在 Pi 裡意味著什麼：** Pi Roam 於 2026 年 12 月 21 日開放 Public Alpha，主打瀏覽器存取、多人共同參與同一持久化工作階段與跨裝置接續，當前公測版**不自帶執行時沙箱**。Earendil 官方明確表示 **Pi Roam 不會替代 Pi CLI**；對希望在本地建立可控工作流的初學者，依然應從 Pi CLI 入手。
+**在 Pi 裡意味著什麼：** Pi Roam 於 2026 年 12 月 21 日開放 Public Alpha，主打瀏覽器存取、多人共同參與同一持久化工作階段、外掛程式自擴充與跨裝置接續，資料留在你掌控的機器上，當前公測版**不自帶宿主機執行時沙箱**。Earendil 官方明確表示 **Pi Roam 不會替代 Pi CLI**；對希望在本地建立可控工作流的初學者，依然應從 Pi CLI 入手。
 
-**相關：** [Pi Durable](#pi-durable) · [Pi Coding Agent](#pi-coding-agent) · [Pi CLI 和 Pi Roam 有什麼區別？](/zh-TW/reference/faq#pi-cli-vs-roam) · [Pi Roam 官方譯文](/zh-TW/translations/pi-roam)
+**相關：** [Pi Durable](#pi-durable) · [Chord](#chord) · [Pi Coding Agent](#pi-coding-agent) · [Pi Roam 選學專篇](/zh-TW/guide/pi-roam) · [Pi CLI 和 Pi Roam 有什麼區別？](/zh-TW/reference/faq#pi-cli-vs-roam) · [Pi Roam 官方譯文](/zh-TW/translations/pi-roam)
+
+## Chord {#chord}
+
+**人話解釋：** Earendil 打造的跨程序分散式物件執行時與實時同步底座（`@earendil-works/chord`），讓多個程序、客戶端與外掛程式在不損壞狀態的前提下共享並實時同步結構化物件。
+
+**在 Pi 裡意味著什麼：** Chord 同時支撐 **Pi Durable** 與 **Pi Roam** 的底層物件模型，核心機制包括：帶版本演進的 **Schema 契約**、事務式 **JSON Delta** 增量同步、持久化 **SQLite 儲存**、基於 **Principals 的細粒度存取控制清單（ACL）**，以及支援線上更新的**外掛程式熱過載**。正因底層有 Chord 託底，Pi Roam 才能允許 Agent 隨時編寫和修改上層外掛程式，同時保持多人併發讀寫的資料一致性與物件級權限邊界。
+
+**相關：** [Pi Roam](#pi-roam) · [Pi Durable](#pi-durable) · [Pi Roam 選學專篇](/zh-TW/guide/pi-roam) · [Pi Roam 官方譯文](/zh-TW/translations/pi-roam)
 
 ## Radius {#radius}
 
-**人話解釋：** Earendil 推出的可選付費服務，提供託管推理、會員額度、工作階段分享以及 Roaming / MCP 擴充能力。
+**人話解釋：** Earendil 推出的可選付費服務，提供託管推理、會員額度、零手續費 BYOK、工作階段分享以及 Roaming / MCP 擴充能力。
 
-**在 Pi 裡意味著什麼：** 在 `/login` 清單頂部可以看到 Radius 入口，登入後底部狀態列會顯示 `(sub)`（會員訂閱）或 `(payg)`（按量計費）以提示計費模式。**Radius 完全可選**：Pi 本體保持 MIT 開源與模型中立，不使用 Radius 同樣可以透過官方 API Key、本地模型或受支援的訂閱方案完整使用 Pi。
+**在 Pi 裡意味著什麼：** 在 `/login` 清單頂部可以看到 Radius 入口，也可在終端機執行 `pi auth login radius` 登入並自動設定 Radius MCP。登入後底部狀態列會顯示 `(sub)`（會員訂閱）或 `(payg)`（按量計費）以提示計費模式；除託管推理外，Radius 支援**零手續費 BYOK（自帶模型服務商 API Key）**，並可在控制檯設定**虛擬模型與 Routing / Rewrite 路由改寫規則**。**Radius 完全可選**：Pi 本體保持 MIT 開源與模型中立，不使用 Radius 同樣可以透過官方 API Key、本地模型或受支援的訂閱方案完整使用 Pi。
 
-**相關：** [模型服務商](#模型服務商) · [Virtual Model](#virtual-model) · [登入清單頂部的 Radius 是什麼？](/zh-TW/reference/faq#what-is-radius) · [Radius 官方譯文](/zh-TW/translations/radius)
+**相關：** [模型服務商](#模型服務商) · [Virtual Model](#virtual-model) · [Radius 選學專篇](/zh-TW/guide/radius) · [登入清單頂部的 Radius 是什麼？](/zh-TW/reference/faq#what-is-radius) · [Radius 官方譯文](/zh-TW/translations/radius)
 
 ## Gondolin {#gondolin}
 

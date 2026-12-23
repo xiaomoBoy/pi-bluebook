@@ -30,7 +30,9 @@ Pi 官方把它定义为一个极简、可扩展的 **[Agent Harness](https://pi
 | **Pi AI** | 底层统一多模型接口（`@earendil-works/pi-ai`），负责对接不同 Provider | 概念提及，不展开 SDK 编码 |
 | **Pi Durable** | 面向长期运行与崩溃恢复 Agent 应用的持久化运行时（`@earendil-works/pi-durable`） | [选学专篇](/guide/pi-durable) + [断点恢复案例](/cases/durable-assistant) |
 | **Pi CLI** | 本书主角：运行在你终端里的极简、可扩展 Coding Agent Harness（`pi` 命令） | **全部 14 课主线与 CASE 01–08 核心深写** |
-| **Pi Roam** | 2026 年 12 月公开公测（public alpha）的 Web 优先多人协作 Agent 环境，构建在 Pi Durable 之上 | 提供路标与[官方授权译文](/translations/pi-roam)，不追 Alpha 操作细节 |
+| **Pi Roam** | 2026 年 12 月公开公测（public alpha）的 Web 优先多人协作 Agent 环境，构建在 Pi Durable 之上 | [选学专篇](/guide/pi-roam)覆盖架构、门槛与安全边界 + [官方授权译文](/translations/pi-roam) |
+
+此外，Earendil 还提供可选的推理网关、会员与 MCP 服务 **[Radius](/guide/radius)**；Pi CLI 保持完全中立，不注册 Radius 也能正常使用。
 
 Earendil 官方已经明确说明：**Pi Roam 不会替代 Pi CLI**。无论你以后是否尝试云端或多人协作环境，在本地终端里亲手看清文件、上下文、工具权限与外部验收，仍然是掌握可控 Agent 工作流最干净的起点——这也是本蓝皮书坚持聚焦 **Pi CLI** 的原因。
 

@@ -153,15 +153,27 @@ description: 面向中文初学者的 Pi Coding Agent 系统教程，从安装�
       <article class="bluebook-module bluebook-module--wide">
         <div class="bluebook-module__number">05</div>
         <div class="bluebook-module__body">
-          <p class="bluebook-module__meta">MODULE FIVE · 2 LESSONS + ELECTIVE + CAPSTONE</p>
+          <p class="bluebook-module__meta">MODULE FIVE · 2 LESSONS + CAPSTONE</p>
           <h3>建立稳定工作流</h3>
           <ol>
             <li><a href="/guide/vps-and-long-running"><span>13</span>长时间任务与 VPS</a></li>
-            <li><a href="/guide/pi-durable"><span>选学</span>Pi Durable 持久化框架入门</a></li>
             <li><a href="/guide/safety"><span>14</span>权限、隔离与验收</a></li>
             <li><a href="/cases/graduation-project"><span>结课</span>CASE 08 · 毕业项目</a></li>
           </ol>
           <p class="bluebook-module__result"><span>完成标志</span>搭出能继续、能恢复、也能核对的工作方式。</p>
+        </div>
+      </article>
+      <article class="bluebook-module bluebook-module--wide">
+        <div class="bluebook-module__number">选学</div>
+        <div class="bluebook-module__body">
+          <p class="bluebook-module__meta">ELECTIVES · 3 DEEP-DIVES · 不打断 14 课主线</p>
+          <h3>Pi 生态选学专篇</h3>
+          <ol>
+            <li><a href="/guide/radius"><span>Radius</span>Radius：推理、会员、MCP 与共享接入</a></li>
+            <li><a href="/guide/pi-durable"><span>Durable</span>Pi Durable：中断后可恢复的 Agent 框架</a></li>
+            <li><a href="/guide/pi-roam"><span>Roam</span>Pi Roam：从终端走向多人协作的 Agent OS</a></li>
+          </ol>
+          <p class="bluebook-module__result"><span>阅读原则</span>全部可选，不改变 Pi CLI 中立性与 14 课核心路线。</p>
         </div>
       </article>
     </div>

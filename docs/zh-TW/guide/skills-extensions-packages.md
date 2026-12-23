@@ -160,7 +160,7 @@ pi --approve
 
 學完技能、擴充功能和包後，你可能會在文件裡看到 **MCP** 與 **Codemode**。它們不是初學者的第一站，只在你確實需要對接結構化的外部服務（如工單系統、知識庫、遠端 API）且現有 CLI 不夠順手時才需要考慮：
 
-- **設定與管理入口**：Pi 從 `0.99.0` 起以內建擴充功能形式提供 MCP 支援。在普通終端機可以用 `pi mcp add <server> ...`、`pi mcp list`、`pi mcp login` 管理伺服器；設定儲存在全域 `~/.pi/agent/mcp.json` 或受信賴專案的 `.pi/mcp.json` 中（Pi `1.8.0` 起支援透過 `"$schema": "https://pi.dev/schemas/mcp.schema.json"` 開啟欄位補全）。
+- **設定與管理入口**：Pi 從 `0.99.0` 起以內建擴充功能形式提供 MCP 支援。在普通終端機可以用 `pi mcp add <server> ...`、`pi mcp list`、`pi mcp login` 管理伺服器；設定儲存在全域 `~/.pi/agent/mcp.json` 或受信賴專案的 `.pi/mcp.json` 中（Pi `1.8.0` 起支援透過 `"$schema": "https://pi.dev/schemas/mcp.schema.json"` 開啟欄位補全）。如果你登入了可選的 [Radius](/zh-TW/guide/radius) 服務，Pi 還會自動設定官方的 Radius MCP 伺服器，無需手寫連接項。
 - **為什麼預設走 Codemode**：Pi 把 MCP 工具的預設暴露方式設為 `codemode`，而不是把幾十個工具定義直接塞進系統提示。從 Pi `1.9.0` 起，`codemode.inlineBudget` 預設降為 `0`，系統提示只列出名稱空間摘要，指令碼在需要時再透過 `api()` 按需查詢工具簽名，從而減少常駐上下文開銷。
 - **什麼時候先別用**：如果只需要一套重複的文字工作流或審查清單，優先寫 **技能**；如果已有清晰穩定的命令行工具，優先讓 Pi 直接讀幫助並呼叫 CLI。
 

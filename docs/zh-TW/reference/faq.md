@@ -89,11 +89,11 @@ next:
 
 **短答：要學。Pi CLI 是本地終端機裡的極簡代理框架，Pi Roam 是基於 Pi Durable 的多人 Web 工作空間；Earendil 官方已明確說明 Pi Roam 不會取代 Pi CLI。**
 
-Pi Roam 於 **2026 年 12 月 21 日**開放 Public Alpha，底層建立在 **Pi Durable** 與實時同步引擎 **Chord** 之上，面向瀏覽器存取、多人實時協作與持久化長工作階段場景；當前公測版**不自帶執行時沙箱**，API 與互動也仍在快速演進。
+Pi Roam 於 **2026 年 12 月 21 日**開放 Public Alpha，底層建立在 **Pi Durable** 與實時同步引擎 **Chord** 之上，面向瀏覽器存取、多人實時協作與持久化長工作階段場景。使用前需要留意幾點邊界：本地透過 npm 或原始碼執行需 **`Node >=26.15.1`**（或使用官方 `install.sh` 安裝），瀏覽器端依賴現代 **Navigation API**；資料與憑據始終留在你掌控的機器上，遠端存取既可選用公開 Alpha 期間免費的 **Radius Roaming**，也可自行部署反向代理；其內建的 **Roles 與 Ticks** 僅管控 Roam 內部物件，**不會沙箱隔離宿主機的 Shell 與檔案系統**，API 與互動也仍在快速演進。
 
 對大多數想掌握可控 Agent 工作流的初學者與開發者而言，**Pi CLI** 依然是成本最低、邊界最清晰的起點：目錄範圍、工具權限、工作階段樹、上下文壓縮與外部驗收都在本機透明可見。先在 Pi CLI 上把基本功跑穩，再根據需要了解 Pi Durable 和 Pi Roam 會順暢得多。
 
-**繼續閱讀：** [Pi Roam 官方譯文](/zh-TW/translations/pi-roam) · [Pi Durable 入門專篇](/zh-TW/guide/pi-durable) · [Pi Roam](/zh-TW/reference/glossary#pi-roam) · [凡例與本版範圍](/zh-TW/guide/edition-2026)
+**繼續閱讀：** [Pi Roam 選學專篇](/zh-TW/guide/pi-roam) · [Pi Roam 官方譯文](/zh-TW/translations/pi-roam) · [Pi Durable 入門專篇](/zh-TW/guide/pi-durable) · [Pi Roam](/zh-TW/reference/glossary#pi-roam) · [Chord](/zh-TW/reference/glossary#chord) · [凡例與本版範圍](/zh-TW/guide/edition-2026)
 
 ## Pi 和 Claude Code、Codex 有什麼區別？ {#pi-vs-other-agents}
 
@@ -157,9 +157,9 @@ Pi 負責組織 Agent 工作流，真正的推理由模型服務商提供的模�
 
 **短答：完全可以不用。Radius 是 Earendil 推出的可選付費託管推理、會員與 MCP/Roaming 擴充服務；Pi 本體保持 100% 開源（MIT）與模型中立。**
 
-在 `/login` 頂部看到 Radius，只是官方提供的一個便捷接入項。連接 Radius 後，底部狀態列會用 `(sub)`（會員訂閱額度）或 `(payg)`（按量計費）區分當前計費模式。如果你不使用 Radius，Pi 的全部核心功能仍然完全可用：你可以直接填寫各家官方 API Key、連接本地自託管模型，或接入官方 [`subscriptions.md`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/subscriptions.md) 列出的 10 種主流訂閱方案中的任意一種。選擇哪條路線完全取決於你已有的使用者帳戶、預算和合規要求。
+在 `/login` 頂部看到 Radius，只是官方提供的一個便捷接入項。如果選擇接入，幾個實作細節值得提前瞭解：在終端機執行 `pi auth login radius` 會自動把 **Radius MCP** 寫入 `~/.pi/agent/mcp.json`；除會員訂閱與按量計費外，Radius 也支援**零手續費 BYOK（自帶模型服務商 API Key）**；連接後底部狀態列會用 `(sub)`（會員訂閱額度）或 `(payg)`（按量計費）區分當前計費模式，當會員額度耗盡切到 `(payg)` 時會在流式回覆中途立即提示；此外，Radius 官方承諾**不會拿使用者的提示詞與工作階段內容用於模型訓練**。如果你不使用 Radius，Pi 的全部核心功能仍然完全可用：你可以直接填寫各家官方 API Key、連接本地自託管模型，或接入官方 [`subscriptions.md`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/subscriptions.md) 列出的 10 種主流訂閱方案中的任意一種。選擇哪條路線完全取決於你已有的使用者帳戶、預算和合規要求。
 
-**繼續閱讀：** [Radius 官方譯文](/zh-TW/translations/radius) · [登入與模型設定](/zh-TW/guide/connect-model) · [Radius](/zh-TW/reference/glossary#radius)
+**繼續閱讀：** [Radius 選學專篇](/zh-TW/guide/radius) · [Radius 官方譯文](/zh-TW/translations/radius) · [登入與模型設定](/zh-TW/guide/connect-model) · [Radius](/zh-TW/reference/glossary#radius)
 
 ## 本地 Agent 和本地模型是一回事嗎？ {#local-agent-vs-local-model}
 

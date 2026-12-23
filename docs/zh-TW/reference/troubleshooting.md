@@ -128,6 +128,8 @@ pi update --models
 | --- | --- |
 | 僅傳 `--provider` 未傳 `--model` 直接報錯 | Pi `1.0.0` 起不再靜默落回其他提供商預設模型；補齊 `--model <名稱>` 即可 |
 | Azure 模型消失或恢復舊工作階段切到其他模型 | Pi `1.0.3` 將 `azure-openai-responses` 改名為 `azure`；同步更新 `auth.json`（或重新登入）、`models.json` 與 `settings.json` |
+| Radius 的 `balanced` 虛擬模型報找不到 | `balanced` 已在 Pi `1.9.1` 退役；請改選具體物理模型，或切換到組織自定義的虛擬模型（見[Radius 選學專篇](/zh-TW/guide/radius)） |
+| 流式輸出中途提示從 `(sub)` 切到 `(payg)` | 當前 Radius 會員訂閱額度已耗盡並自動續接按量計費；可用 `/model` 配合 `Ctrl+S` 核對當前計費與模型狀態，或在 Radius 控制檯關閉 `Continue on pay-as-you-go`（見[Radius 選學專篇](/zh-TW/guide/radius)） |
 | `--list-models` 完全沒有目標模型服務商 | 模型目錄或自定義模型服務商設定 |
 | 清單有模型，但 `/model` 裡不可用 | 當前模型服務商、範圍過濾或認證狀態 |
 | 請求返回 401 / 403 | 憑據、訂閱或使用者帳戶權限；以模型服務商的原始錯誤為準 |
@@ -433,6 +435,7 @@ pi mcp login <伺服器名>
 - 啟動感覺被 MCP 拖慢：先確認 `pi --version` 已升級到 **Pi `1.10.0+`**——`1.10.0` 起 MCP 伺服器改為**非阻塞啟動**，慢速伺服器不會再卡住 Pi 開啟，只在真正呼叫對應名稱空間時等待。
 - 設定檔案報格式錯：在 `~/.pi/agent/mcp.json` 或 `.pi/mcp.json` 頂部加入 `"$schema": "https://pi.dev/schemas/mcp.schema.json"`（`1.8.0+`）檢查欄位拼寫；若為專案級 `.pi/mcp.json`，同時確認專案信賴是否已放行，以及是否不小心在專案設定裡停用了使用者級伺服器。
 - 工具太多或簽名沒自動展開：Pi `1.9.0+` 預設 `codemode.inlineBudget: 0`，Codemode 透過 `api()` 按需查詢簽名、延遲工具透過 `tool_search` 載入，這是正常的上下文瘦身機制，不是伺服器斷開。
+- 清單中自動出現了 Radius MCP：`pi auth login radius` 會自動把 Radius MCP（`https://radius.pi.dev/mcp`）寫入 `~/.pi/agent/mcp.json`。可用 `pi mcp list` 核對狀態、加 `--no-mcp` 臨時跳過；若不再使用 Radius，在執行 `pi auth logout radius` 後可在 `mcp.json` 中乾淨移除該項（詳見[Radius 選學專篇](/zh-TW/guide/radius)）。
 
 **什麼時候停止**
 
@@ -463,6 +466,13 @@ pi mcp login <伺服器名>
 **什麼時候停止**
 
 - 為了“修好終端機顯示”而準備修改系統登錄檔、替換系統終端機元件，或以管理員身份執行 Pi。
+
+### 附：Pi Roam（Public Alpha）兩條常見排查
+
+| 現象 | 原因與處理 |
+| --- | --- |
+| `pi-roam` 在 Node 22 啟動報錯，或舊版瀏覽器頁面打不開 | 透過 npm 或原始碼執行需 **`Node >=26.15.1`**（或使用官方 `install.sh` 安裝），瀏覽器需支援 **Navigation API**（Chrome 102+ / Safari 26.2+ / Firefox 147+）；詳見[Pi Roam 選學專篇](/zh-TW/guide/pi-roam) |
+| 關掉瀏覽器標籤頁後，Pi Roam 仍在後台執行 | 瀏覽器只是客戶端檢視，關閉標籤頁不會停止本地服務；請在終端機執行 `pi-roam stop` 並執行 `pi-roam status` 確認已停止（詳見[Pi Roam 選學專篇](/zh-TW/guide/pi-roam)） |
 
 ## 求助前整理一份最小證據包
 
@@ -508,4 +518,5 @@ Session 名稱或 ID（不要上傳整份私人 Session）：
 - [Pi 擴充功能：發現位置、權限與錯誤處理](https://pi.dev/docs/latest/extensions)
 - [Pi 包：檢視、篩選和停用資源](https://pi.dev/docs/latest/packages)
 - [Pi 1.2–1.4 更新要點](/zh-TW/releases/pi-1-4) · [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
+- [Radius 選學專篇](/zh-TW/guide/radius) · [Pi Roam 選學專篇](/zh-TW/guide/pi-roam)
 - [權限、隔離與驗收](/zh-TW/guide/safety)

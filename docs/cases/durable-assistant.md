@@ -164,3 +164,4 @@ curl -s -X POST http://127.0.0.1:3000/api/conversations/8/messages \
 - [Pi Durable v1.1.0 README](https://github.com/earendil-works/pi/blob/v1.1.0/packages/durable/README.md)
 - [Earendil 官方 `pi-durable-cloudflare` 仓库](https://github.com/earendil-works/pi-durable-cloudflare) 与[本书授权译文](/translations/pi-durable-on-cloudflare)
 - [Earendil：Pi Durable 发布文章](https://earendil.com/posts/pi-durable/) 及本书[授权译文](/translations/pi-durable)
+- [选学专篇：Pi Roam](/guide/pi-roam)：Earendil 基于 **Pi Durable + Chord** 构建的官方开源多人协作 Agent OS（公测期），适合继续观察 Durable 运行时的多用户落地形态

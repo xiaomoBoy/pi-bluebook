@@ -34,6 +34,7 @@ Pi 不只是一個聊天視窗。它可以讀寫檔案、執行命令，擴充�
 ::: info 工具收緊引數與官方隔離路線（Pi `1.11.0`）
 - **縮小模型可見工具面（不是系統沙箱）**：除了 `--tools read,grep,find,ls` 整組白名單，Pi 也支援在預設工具集上做增量增減（如 `pi --tools +codemode,-write`）或用黑名單直接停用工具（如 `pi --exclude-tools write,edit`，同時覆蓋內建、擴充與 MCP 工具）。它們能減少誤操作，但**只要仍開放 `bash` 或執行在宿主使用者權限下，就依然不是安全沙箱**。
 - **系統級隔離優先走容器或微虛擬機器**：Pi 從 `1.5.0` 起已移除早期的原生 `sandbox/` 示例，官方當前在 [Pi Containerization](https://pi.dev/docs/latest/containerization) 中彙總了四類隔離方式——**Plain Docker**、**Docker Sandboxes**、**NVIDIA OpenShell**，以及把內建工具和 `!` 命令路由進本地 Linux 微虛擬機器的 **[Gondolin](https://github.com/earendil-works/gondolin)** 擴充（需注意 Gondolin 子程序會繼承宿主環境變數，敏感 Key 仍需單獨管控）。
+- **Pi Roam 公測期同樣沒有執行時沙箱**：如果你嘗試 Earendil 的 **Pi Roam Public Alpha**，它的角色（Roles）只約束 Roam 物件級操作，並不隔離宿主 Shell 或本地程序權限（詳見[選學 · Pi Roam](/zh-TW/guide/pi-roam)）。
 :::
 
 ## 開始前的四問

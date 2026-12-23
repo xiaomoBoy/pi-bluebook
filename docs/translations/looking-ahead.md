@@ -60,6 +60,8 @@ Pi Roam 由我们称之为 Roaming 的 Radius 服务提供支持。目前，Roam
 
 ## 继续阅读
 
+- [选学专篇：Pi Roam 多人协作 Agent OS（Public Alpha）](/guide/pi-roam)
+- [选学专篇：Radius 推理、会员、BYOK 与 MCP](/guide/radius)
 - [英文原文：Looking Ahead](https://earendil.com/posts/looking-ahead/)
 - [上一篇：Pi 开始漫游](/translations/pi-roam)
 - [回到译文总览](/translations/)

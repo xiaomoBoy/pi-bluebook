@@ -2,11 +2,11 @@
 title: Pi Durable：让 Agent 在中断后继续工作
 description: 从官方旅行规划演示理解 Pi Durable 的持久化任务、崩溃恢复与并发会话，以及它和 Pi、tmux、进度文件的区别。
 prev:
-  text: 长时间任务与 VPS
-  link: /guide/vps-and-long-running
+  text: 选学 · Radius 推理、会员与 MCP
+  link: /guide/radius
 next:
-  text: Pi Durable 官方完整译文
-  link: /translations/pi-durable
+  text: 选学 · Pi Roam 多人协作 OS
+  link: /guide/pi-roam
 ---
 
 <span class="library-status">选学专篇 · PI DURABLE</span>
@@ -155,7 +155,7 @@ node packages/coding-agent/src/experimental/vacation/main.ts --continue
 - **Durable Code Mode Parking（`#12026`，`pi-durable@1.11.0` 已发布）**：此前设想的“让 Codemode 支持持久挂起与恢复”已不再处于未发布状态——运行中的 Codemode 脚本可以在等待外部工具或长操作时持久化挂起（park），重启后继续恢复执行。
 - **Signals、Gates 与 Parking Tools（`1.5–1.11`）**：新增信号（Signals）、闸门（Gates）与可挂起工具原语，方便把人工审批、外部回调和长时间等待建模为可持久恢复的步骤，同时 `admit()` 等提交与准入 API 也进行了迭代调整（升级时请直接核对目标版本的 Changelog 与类型定义）。
 - **无原生二进制依赖的图像处理（`pi-images` WASM）**：配合 Cloudflare Workers 等边缘运行时，图像缩放等能力迁向 WebAssembly，降低跨环境部署门槛。
-- **官方 Cloudflare 参考部署与生态应用**：Earendil 推出了官方的 [`pi-durable-cloudflare`](https://github.com/earendil-works/pi-durable-cloudflare)（在 Cloudflare Workers + Durable Objects 上运行 Pi Durable，背景见[授权译文：把 Pi Durable 跑在 Cloudflare 上](/translations/pi-durable-on-cloudflare)）；GitHub Next 也公开了基于相关方向的实验项目 `ace`；而 Earendil 自己在 2026 年 12 月开启公测的 Web 优先多人协作环境 **[Pi Roam](/translations/pi-roam)**，底层正是建立在 **Pi Durable + Chord** 之上。
+- **官方 Cloudflare 参考部署与生态应用**：Earendil 推出了官方的 [`pi-durable-cloudflare`](https://github.com/earendil-works/pi-durable-cloudflare)（在 Cloudflare Workers + Durable Objects 上运行 Pi Durable，背景见[授权译文：把 Pi Durable 跑在 Cloudflare 上](/translations/pi-durable-on-cloudflare)）；GitHub Next 也公开了基于相关方向的实验项目 `ace`；而 Earendil 自己在 2026 年 12 月开启公测的 Web 优先多人协作环境 **[Pi Roam](/guide/pi-roam)**（另见[官方授权译文](/translations/pi-roam)），底层正是建立在 **Pi Durable + Chord** 之上。
 
 以下早期社区动向保留原核验日期（**2026-10-11**，均非 Earendil 官方产品，本书未实际运行，不据此评价可用性）：
 
@@ -170,7 +170,7 @@ node packages/coding-agent/src/experimental/vacation/main.ts --continue
 
 - [Earendil：Pi Durable 发布文章](https://earendil.com/posts/pi-durable/)
 - [授权译文：把 Pi Durable 跑在 Cloudflare 上](/translations/pi-durable-on-cloudflare) · [官方仓库 `pi-durable-cloudflare`](https://github.com/earendil-works/pi-durable-cloudflare)
-- [授权译文：认识 Pi Roam（基于 Pi Durable + Chord）](/translations/pi-roam)
+- [选学专篇：Pi Roam 多人协作 OS（基于 Pi Durable + Chord）](/guide/pi-roam) · [官方授权译文](/translations/pi-roam)
 - [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
 - [Pi v1.0.0：Durable README](https://github.com/earendil-works/pi/blob/v1.0.0/packages/durable/README.md)
 - [旅行规划器 README：运行、恢复与会话目录](https://github.com/earendil-works/pi/blob/v1.0.0/packages/coding-agent/src/experimental/vacation/README.md)

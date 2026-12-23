@@ -148,7 +148,6 @@ export const sidebarTW = {
           collapsed: true,
           items: [
             { text: '13. 長時間任務與 VPS', link: '/zh-TW/guide/vps-and-long-running' },
-            { text: '選學 · Pi Durable', link: '/zh-TW/guide/pi-durable' },
             { text: '14. 權限、隔離與驗收', link: '/zh-TW/guide/safety' }
           ]
         },
@@ -158,6 +157,15 @@ export const sidebarTW = {
           items: [
             { text: 'CASE 08 · 畢業專案', link: '/zh-TW/cases/graduation-project' },
             { text: 'Pi 故障排查手冊', link: '/zh-TW/reference/troubleshooting' }
+          ]
+        },
+        {
+          text: '選學專篇 · Pi 生態延伸',
+          collapsed: true,
+          items: [
+            { text: '選學 · Radius 推理、會員與 MCP', link: '/zh-TW/guide/radius' },
+            { text: '選學 · Pi Durable 持久化框架', link: '/zh-TW/guide/pi-durable' },
+            { text: '選學 · Pi Roam 多人協作 OS', link: '/zh-TW/guide/pi-roam' }
           ]
         }
       ],
@@ -296,7 +304,9 @@ export const sidebarTW = {
             { text: 'Pi 1.2–1.4 更新要點', link: '/zh-TW/releases/pi-1-4' },
             { text: 'Pi 1.1.0 更新要點', link: '/zh-TW/releases/pi-1-1' },
             { text: 'Pi 1.0.0 更新要點', link: '/zh-TW/releases/pi-1-0' },
+            { text: 'Radius 接入指南', link: '/zh-TW/guide/radius' },
             { text: 'Pi Durable 入門', link: '/zh-TW/guide/pi-durable' },
+            { text: 'Pi Roam 入門專篇', link: '/zh-TW/guide/pi-roam' },
             { text: '安全更新 Pi', link: '/zh-TW/guide/lifecycle-management' },
             { text: '故障排查手冊', link: '/zh-TW/reference/troubleshooting' }
           ]
@@ -380,6 +390,9 @@ export const sidebarTW = {
           collapsed: true,
           items: [
             { text: '從 Prompt 到 Agent Loop', link: '/zh-TW/guide/how-pi-works' },
+            { text: '選學 · Radius 接入指南', link: '/zh-TW/guide/radius' },
+            { text: '選學 · Pi Durable 入門', link: '/zh-TW/guide/pi-durable' },
+            { text: '選學 · Pi Roam 入門', link: '/zh-TW/guide/pi-roam' },
             { text: '參考手冊主題索引', link: '/zh-TW/reference/' }
           ]
         }

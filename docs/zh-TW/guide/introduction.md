@@ -30,7 +30,9 @@ Pi 官方把它定義為一個極簡、可擴充的 **[代理框架（Agent Harn
 | **Pi AI** | 底層統一多模型介面（`@earendil-works/pi-ai`），負責對接不同模型服務商（Provider） | 概念提及，不展開 SDK 編碼 |
 | **Pi Durable** | 面向長期執行與崩潰恢復 Agent 應用的持久化執行時（`@earendil-works/pi-durable`） | [選學專篇](/zh-TW/guide/pi-durable) + [斷點恢復案例](/zh-TW/cases/durable-assistant) |
 | **Pi CLI** | 本書主角：執行在你終端機裡的極簡、可擴充 Coding 代理框架（`pi` 命令） | **全部 14 課主線與 CASE 01–08 核心深寫** |
-| **Pi Roam** | 2026 年 12 月公開公測（public alpha）的 Web 優先多人協作 Agent 環境，構建在 Pi Durable 之上 | 提供路標與[官方授權譯文](/zh-TW/translations/pi-roam)，不追 Alpha 操作細節 |
+| **Pi Roam** | 2026 年 12 月公開公測（public alpha）的 Web 優先多人協作 Agent 環境，構建在 Pi Durable 之上 | [選學專篇](/zh-TW/guide/pi-roam)覆蓋架構、門檻與安全邊界 + [官方授權譯文](/zh-TW/translations/pi-roam) |
+
+此外，Earendil 還提供可選的推理閘道器、會員與 MCP 服務 **[Radius](/zh-TW/guide/radius)**；Pi CLI 保持完全中立，不註冊 Radius 也能正常使用。
 
 Earendil 官方已經明確說明：**Pi Roam 不會替代 Pi CLI**。無論你以後是否嘗試雲端或多人協作環境，在本地終端機裡親手看清檔案、上下文、工具權限與外部驗收，仍然是掌握可控 Agent 工作流最乾淨的起點——這也是本藍皮書堅持聚焦 **Pi CLI** 的原因。
 

@@ -128,6 +128,8 @@ pi update --models
 | --- | --- |
 | 仅传 `--provider` 未传 `--model` 直接报错 | Pi `1.0.0` 起不再静默落回其他提供商默认模型；补齐 `--model <名称>` 即可 |
 | Azure 模型消失或恢复旧会话切到其他模型 | Pi `1.0.3` 将 `azure-openai-responses` 改名为 `azure`；同步更新 `auth.json`（或重新登录）、`models.json` 与 `settings.json` |
+| Radius 的 `balanced` 虚拟模型报找不到 | `balanced` 已在 Pi `1.9.1` 退役；请改选具体物理模型，或切换到组织自定义的虚拟模型（见[Radius 选学专篇](/guide/radius)） |
+| 流式输出中途提示从 `(sub)` 切到 `(payg)` | 当前 Radius 会员订阅额度已耗尽并自动续接按量计费；可用 `/model` 配合 `Ctrl+S` 核对当前计费与模型状态，或在 Radius 控制台关闭 `Continue on pay-as-you-go`（见[Radius 选学专篇](/guide/radius)） |
 | `--list-models` 完全没有目标 Provider | 模型目录或自定义 Provider 配置 |
 | 列表有模型，但 `/model` 里不可用 | 当前 Provider、范围过滤或认证状态 |
 | 请求返回 401 / 403 | 凭据、订阅或账号权限；以 Provider 的原始错误为准 |
@@ -433,6 +435,7 @@ pi mcp login <服务器名>
 - 启动感觉被 MCP 拖慢：先确认 `pi --version` 已升级到 **Pi `1.10.0+`**——`1.10.0` 起 MCP 服务器改为**非阻塞启动**，慢速服务器不会再卡住 Pi 打开，只在真正调用对应命名空间时等待。
 - 配置文件报格式错：在 `~/.pi/agent/mcp.json` 或 `.pi/mcp.json` 顶部加入 `"$schema": "https://pi.dev/schemas/mcp.schema.json"`（`1.8.0+`）检查字段拼写；若为项目级 `.pi/mcp.json`，同时确认 Project Trust 是否已放行，以及是否不小心在项目配置里停用了用户级服务器。
 - 工具太多或签名没自动展开：Pi `1.9.0+` 默认 `codemode.inlineBudget: 0`，Codemode 通过 `api()` 按需查询签名、延迟工具通过 `tool_search` 加载，这是正常的上下文瘦身机制，不是服务器断开。
+- 列表中自动出现了 Radius MCP：`pi auth login radius` 会自动把 Radius MCP（`https://radius.pi.dev/mcp`）写入 `~/.pi/agent/mcp.json`。可用 `pi mcp list` 核对状态、加 `--no-mcp` 临时跳过；若不再使用 Radius，在执行 `pi auth logout radius` 后可在 `mcp.json` 中干净移除该项（详见[Radius 选学专篇](/guide/radius)）。
 
 **什么时候停止**
 
@@ -463,6 +466,13 @@ pi mcp login <服务器名>
 **什么时候停止**
 
 - 为了“修好终端显示”而准备修改系统注册表、替换系统终端组件，或以管理员身份运行 Pi。
+
+### 附：Pi Roam（Public Alpha）两条常见排查
+
+| 现象 | 原因与处理 |
+| --- | --- |
+| `pi-roam` 在 Node 22 启动报错，或旧版浏览器页面打不开 | 通过 npm 或源码运行需 **`Node >=26.15.1`**（或使用官方 `install.sh` 安装），浏览器需支持 **Navigation API**（Chrome 102+ / Safari 26.2+ / Firefox 147+）；详见[Pi Roam 选学专篇](/guide/pi-roam) |
+| 关掉浏览器标签页后，Pi Roam 仍在后台运行 | 浏览器只是客户端视图，关闭标签页不会停止本地服务；请在终端执行 `pi-roam stop` 并运行 `pi-roam status` 确认已停止（详见[Pi Roam 选学专篇](/guide/pi-roam)） |
 
 ## 求助前整理一份最小证据包
 
@@ -508,4 +518,5 @@ Session 名称或 ID（不要上传整份私人 Session）：
 - [Pi Extensions：发现位置、权限与错误处理](https://pi.dev/docs/latest/extensions)
 - [Pi Packages：查看、筛选和停用资源](https://pi.dev/docs/latest/packages)
 - [Pi 1.2–1.4 更新要点](/releases/pi-1-4) · [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
+- [Radius 选学专篇](/guide/radius) · [Pi Roam 选学专篇](/guide/pi-roam)
 - [权限、隔离与验收](/guide/safety)

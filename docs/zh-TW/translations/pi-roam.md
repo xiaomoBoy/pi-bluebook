@@ -90,6 +90,8 @@ Roam 目前處於 Alpha 階段，我們也清楚還有不少功能尚未就緒�
 
 ## 繼續閱讀
 
+- [選學專篇：Pi Roam 多人協作 Agent OS（Public Alpha）](/zh-TW/guide/pi-roam)
+- [延伸專篇：Radius 推理、會員、BYOK 與 MCP](/zh-TW/guide/radius)
 - [英文原文：Pi Goes Roaming](https://earendil.com/posts/pi-roam/)
 - [上一篇：釋出 Pi Roam 與種子輪融資](/zh-TW/translations/announcing-roam-and-seed)
 - [下一篇：展望未來](/zh-TW/translations/looking-ahead)

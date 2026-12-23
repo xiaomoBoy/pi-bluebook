@@ -93,6 +93,12 @@ next:
 进入[参考手册](/reference/)按主题查询：[FAQ](/reference/faq)回答常见疑问，[故障排查手册](/reference/troubleshooting)从已经发生的症状开始定位，[热词表](/reference/glossary)解释陌生概念。想比较 Pi 与它的分支，可以读[OMP、Selesai Code 路线对照](/reference/pi-forks)。个人经历、推文原文和认知变化单独保存在[小墨同学札记](/journey/)，不会混进课程结论。
 
 
-## 选学：Pi Durable
+## 选学专篇 · 走向 Pi 生态
 
-如果你准备开发能在进程中断后恢复任务的 Agent 应用，可继续阅读[Pi Durable：让 Agent 在中断后继续工作](/guide/pi-durable)。它是实验性框架，本书原有的进度文件练习仍可独立完成。
+以下三篇专篇都属于**可选延伸**，**都不是 14 课主线或 [CASE 08 · 毕业项目](/cases/graduation-project) 的前置条件**；不阅读、不注册、不安装其中任何一项，依然可以完整学完并在本地终端独立使用 Pi CLI。
+
+| 选学专篇 | 适合何时阅读 | 当前状态（2026-12-23） | 核心边界 |
+| --- | --- | --- | --- |
+| [Radius：推理、会员、MCP 与共享接入](/guide/radius) | 第 3 课选模型路线、第 7 课了解 `/share` 或第 10 课看内置 MCP 时 | 商业服务正式开放（可选） | Pi CLI 完全中立，不绑定 Radius；注意 `(sub)` / `(payg)` 计费切换与会话脱敏边界 |
+| [Pi Durable：让 Agent 在中断后继续工作](/guide/pi-durable) | 学完第 13 课后，准备开发崩溃可恢复的长期 Agent 应用时 | 开源框架（`1.5–1.11` 持续演进） | 面向应用开发者，不替代日常进度文件练习、宿主进程拉起与系统隔离 |
+| [Pi Roam：从终端走向多人协作的 Agent OS](/guide/pi-roam) | 学完模块五后，想了解 Earendil 的 Web 优先多人协作环境时 | 公开公测（public alpha） | 不替代 Pi CLI；公测期**默认无运行时沙箱**，Roles 只管 Roam 对象不管宿主 Shell |

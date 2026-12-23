@@ -50,8 +50,10 @@
 | 模組四 · 12 | [子代理如何分工](docs/zh-TW/guide/subagents.md) | 拆分上下文、做獨立審閱並對比社群子代理擴充功能 |
 | Agent Loop 原理 | [從一條 Prompt 到完整 Agent Loop](docs/zh-TW/guide/how-pi-works.md) | 把工作階段、上下文、工具、技能、模型呼叫與壓縮串成完整流程 |
 | 模組五 · 13 | [長時間任務與 VPS](docs/zh-TW/guide/vps-and-long-running.md) | 處理長時間任務，建立進度檢查點與遠端工作階段恢復 |
-| 選學 · Durable | [Pi Durable 入門專篇](docs/zh-TW/guide/pi-durable.md) | 理解處理程序崩潰恢復、Durable Codemode 與 Pi Roam 的底座定位 |
 | 模組五 · 14 | [權限、隔離與驗收](docs/zh-TW/guide/safety.md) | 建立權限邊界、工具白名單、容器/Gondolin 隔離與驗收意識 |
+| 選學 · Radius | [Radius 推理、會員與 MCP](docs/zh-TW/guide/radius.md) | 理解可選推理閘道、BYOK、計費護欄、自動設定 MCP 與 `/share` 去識別化邊界 |
+| 選學 · Durable | [Pi Durable 入門專篇](docs/zh-TW/guide/pi-durable.md) | 理解處理程序崩潰恢復、Durable Codemode 與 Pi Roam 的底座定位 |
+| 選學 · Pi Roam | [Pi Roam 多人協作 OS](docs/zh-TW/guide/pi-roam.md) | 理解 Pi Durable + Chord 架構、環境門檻、公測期無沙箱紅線與最小本地路徑 |
 | 實作案例 | [案例庫](docs/zh-TW/cases/index.md) | 7 個單項實驗 + 2 個遷移練習 + 1 個畢業專案 + 1 個 [Pi Durable 斷點恢復](docs/zh-TW/cases/durable-assistant.md) 選學案例 |
 | 參考手冊 | [主題索引](docs/zh-TW/reference/index.md) | 按問題查詢 FAQ、故障排查、熱詞表與 [Pi、OMP 與 Selesai 分支比較](docs/zh-TW/reference/pi-forks.md) |
 | 外掛程式推薦 | [選擇地圖](docs/zh-TW/plugins/index.md) | 整理外掛程式選型標尺、可核驗來源與 Pi 1.x 相容風險邊界 |

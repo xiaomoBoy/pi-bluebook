@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pi-roam-radius-title pi-roam-radius-desc">
+      <title id="pi-roam-radius-title">Pi Roam 与 Radius：本地数据主权与可选连通层</title>
+      <desc id="pi-roam-radius-desc">三层架构图展示 Pi Roam 与 Radius 的边界：左侧为用户硬件上的 Pi Roam 运行节点（含 43 个内置插件与 Agent 自建 UI、Chord 分布式运行时、Pi Durable 与本地 Shell 及文件，以及 Alpha 尚无运行沙箱的权限边界）；中间为可选且可完全替换的 Radius 桥接层（Radius Roaming 出站 WebSocket 远程访问与 Radius Inference &amp; MCP 多模型推理）；右侧为开放 Web 多人协作入口（macOS 桌面应用、桌面与手机浏览器、链接受邀协作者）。</desc>
+      <defs>
+        <marker id="roam-arrow-end" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#65727d"/></marker>
+        <marker id="roam-arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#65727d"/></marker>
+        <marker id="roam-arrow-accent-end" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#276d89"/></marker>
+        <marker id="roam-arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#276d89"/></marker>
+      </defs>
+
+      <!-- Paper canvas -->
+      <rect width="960" height="600" fill="#fbfaf6"/>
+
+      <!-- Top framing subtitle -->
+      <text x="20" y="34" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">三层架构边界：本机节点持有数据与执行权限 · 中间服务按需接入且可替换 · 开放 Web 跨端协作</text>
+      <line x1="20" y1="50" x2="940" y2="50" stroke="#26313a" stroke-opacity="0.12" stroke-width="0.8"/>
+
+      <!-- Zone 1 Container: YOUR HARDWARE (blue-accented solid) -->
+      <rect x="20" y="74" width="326" height="444" rx="8" fill="#4f90aa" fill-opacity="0.06" stroke="#4f90aa" stroke-width="1.3"/>
+      <rect x="32" y="65" width="192" height="18" rx="2" fill="#fbfaf6"/>
+      <text x="38" y="77" fill="#276d89" font-size="10" font-family="PingFang SC, Microsoft YaHei, sans-serif"><tspan font-family="SFMono-Regular, Consolas, monospace" font-size="8" font-weight="600" letter-spacing="0.08em">YOUR HARDWARE</tspan> · 数据与执行留在本机</text>
+
+      <!-- Zone 2 Container: OPTIONAL BRIDGE -->
+      <rect x="420" y="74" width="272" height="444" rx="8" fill="#26313a" fill-opacity="0.015" stroke="#c9c7c0" stroke-width="0.9"/>
+      <rect x="432" y="65" width="214" height="18" rx="2" fill="#fbfaf6"/>
+      <text x="438" y="77" fill="#65727d" font-size="10" font-family="PingFang SC, Microsoft YaHei, sans-serif"><tspan font-family="SFMono-Regular, Consolas, monospace" font-size="8" font-weight="600" letter-spacing="0.08em">OPTIONAL BRIDGE</tspan> · 可选服务，可完全替换</text>
+
+      <!-- Zone 3 Container: OPEN WEB -->
+      <rect x="736" y="74" width="204" height="444" rx="8" fill="#26313a" fill-opacity="0.02" stroke="#c9c7c0" stroke-width="0.9"/>
+      <rect x="746" y="65" width="160" height="18" rx="2" fill="#fbfaf6"/>
+      <text x="752" y="77" fill="#65727d" font-size="10" font-family="PingFang SC, Microsoft YaHei, sans-serif"><tspan font-family="SFMono-Regular, Consolas, monospace" font-size="8" font-weight="600" letter-spacing="0.08em">OPEN WEB</tspan> · 开放 Web 多人协作</text>
+
+      <!-- Orthogonal Connectors (drawn before cards) -->
+      <!-- Left Pi Roam <-> Center Radius Roaming -->
+      <line x1="330" y1="193" x2="434" y2="193" stroke="#276d89" stroke-width="1.2" marker-start="url(#roam-arrow-accent-start)" marker-end="url(#roam-arrow-accent-end)"/>
+      <!-- Left Pi Roam <-> Center Radius Inference & MCP -->
+      <line x1="330" y1="390" x2="434" y2="390" stroke="#65727d" stroke-width="1.1" stroke-dasharray="4,3" marker-start="url(#roam-arrow-start)" marker-end="url(#roam-arrow-end)"/>
+      <!-- Center Radius Roaming <-> Right Open Web clients (orthogonal rounded bus) -->
+      <path d="M 678,193 H 706 Q 714,193 714,201 V 294 Q 714,302 722,302 H 750" fill="none" stroke="#276d89" stroke-width="1.2" marker-start="url(#roam-arrow-accent-start)" marker-end="url(#roam-arrow-accent-end)"/>
+      <path d="M 706,193 Q 714,193 714,185 V 168 Q 714,160 722,160 H 750" fill="none" stroke="#276d89" stroke-width="1.2" marker-end="url(#roam-arrow-accent-end)"/>
+      <path d="M 714,294 V 436 Q 714,444 722,444 H 750" fill="none" stroke="#276d89" stroke-width="1.2" marker-end="url(#roam-arrow-accent-end)"/>
+
+      <!-- Connector Labels with opaque paper masks -->
+      <rect x="352" y="154" width="62" height="32" rx="2" fill="#fbfaf6"/>
+      <text x="383" y="168" fill="#276d89" font-size="10" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">出站</text>
+      <text x="383" y="182" fill="#276d89" font-size="9" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle">WebSocket</text>
+
+      <rect x="351" y="366" width="64" height="16" rx="2" fill="#fbfaf6"/>
+      <text x="383" y="378" fill="#65727d" font-size="10" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">模型 / MCP</text>
+
+      <rect x="695" y="236" width="38" height="24" rx="2" fill="#fbfaf6"/>
+      <text x="714" y="246" fill="#276d89" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.04em">HTTPS</text>
+      <text x="714" y="257" fill="#276d89" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.04em">WSS</text>
+
+      <!-- ZONE 1 CONTENT: Pi Roam Node -->
+      <rect x="32" y="94" width="296" height="346" rx="7" fill="#ffffff" stroke="#4f90aa" stroke-width="1.2"/>
+      <rect x="44" y="103" width="66" height="14" rx="2" fill="none" stroke="#4f90aa" stroke-opacity="0.60" stroke-width="0.8"/>
+      <text x="77" y="113" fill="#276d89" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">LOCAL NODE</text>
+      <text x="180" y="132" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Pi Roam 运行节点</text>
+      <text x="180" y="149" fill="#276d89" font-size="9.5" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle">127.0.0.1:8799 · ~/.config/pi</text>
+      <line x1="44" y1="160" x2="316" y2="160" stroke="#4f90aa" stroke-opacity="0.22" stroke-width="0.8"/>
+
+      <!-- Inner Box 1: Plugins & Self-built UI -->
+      <rect x="44" y="170" width="272" height="80" rx="5" fill="#fbfaf6" stroke="#c9c7c0" stroke-width="0.9"/>
+      <rect x="54" y="178" width="122" height="14" rx="2" fill="none" stroke="#4f90aa" stroke-opacity="0.55" stroke-width="0.8"/>
+      <text x="115" y="188" fill="#276d89" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.05em">PLUGINS · HOT RELOAD</text>
+      <text x="180" y="216" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">43 个内置插件 + Agent 自建 UI</text>
+      <text x="180" y="237" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">编程 App、文档、白板、终端</text>
+
+      <!-- Inner Box 2: Chord Distributed Runtime -->
+      <rect x="44" y="260" width="272" height="80" rx="5" fill="#fbfaf6" stroke="#c9c7c0" stroke-width="0.9"/>
+      <rect x="54" y="268" width="132" height="14" rx="2" fill="none" stroke="#4f90aa" stroke-opacity="0.55" stroke-width="0.8"/>
+      <text x="120" y="278" fill="#276d89" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.05em">CHORD · THINGS &amp; ROLES</text>
+      <text x="180" y="306" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Chord 分布式运行时</text>
+      <text x="180" y="327" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">实时同步与对象级角色权限</text>
+
+      <!-- Inner Box 3: Pi Durable + Local Shell & Files -->
+      <rect x="44" y="350" width="272" height="80" rx="5" fill="#fbfaf6" stroke="#c9c7c0" stroke-width="0.9"/>
+      <rect x="54" y="358" width="112" height="14" rx="2" fill="none" stroke="#4f90aa" stroke-opacity="0.55" stroke-width="0.8"/>
+      <text x="110" y="368" fill="#276d89" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.05em">PERSISTENCE &amp; HOST</text>
+      <text x="180" y="396" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Pi Durable + 本地 Shell 与文件</text>
+      <text x="180" y="417" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">崩溃可恢复 · 凭据与代码留在本机</text>
+
+      <!-- Bottom Alpha Warning Strip inside Left Container -->
+      <rect x="32" y="450" width="296" height="56" rx="6" fill="#fbfaf6"/>
+      <rect x="32" y="450" width="296" height="56" rx="6" fill="#b85d38" fill-opacity="0.07" stroke="#b85d38" stroke-opacity="0.55" stroke-width="0.9"/>
+      <rect x="42" y="459" width="44" height="14" rx="2" fill="none" stroke="#b85d38" stroke-opacity="0.60" stroke-width="0.8"/>
+      <text x="64" y="469" fill="#994322" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">ALPHA</text>
+      <text x="94" y="470" fill="#994322" font-size="12" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif">边界：尚无运行沙箱</text>
+      <text x="42" y="493" fill="#7c3c24" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">角色仅管 Roam 对象，Shell 仍具本机权限</text>
+
+      <!-- ZONE 2 CONTENT: Optional Dashed Cards -->
+      <!-- Top Dashed Card: Radius Roaming -->
+      <rect x="436" y="98" width="240" height="190" rx="6" fill="#ffffff" stroke="#65727d" stroke-width="1.1" stroke-dasharray="4,3"/>
+      <rect x="448" y="110" width="144" height="15" rx="2" fill="none" stroke="#65727d" stroke-opacity="0.45" stroke-width="0.8"/>
+      <text x="520" y="120.5" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, PingFang SC, sans-serif" text-anchor="middle" letter-spacing="0.04em">OUTBOUND WS · ALPHA 免费</text>
+      <text x="556" y="156" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Radius Roaming</text>
+      <text x="556" y="185" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">免公网入站端口</text>
+      <text x="556" y="205" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">远程访问与链接邀请</text>
+      <line x1="454" y1="232" x2="658" y2="232" stroke="#26313a" stroke-opacity="0.10" stroke-width="0.8"/>
+      <text x="556" y="261" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle"><tspan fill="#276d89" font-weight="600">可替换：</tspan><tspan fill="#65727d">自建反向代理 / VPN</tspan></text>
+
+      <!-- Bottom Dashed Card: Radius Inference & MCP -->
+      <rect x="436" y="306" width="240" height="200" rx="6" fill="#ffffff" stroke="#65727d" stroke-width="1.1" stroke-dasharray="4,3"/>
+      <rect x="448" y="318" width="88" height="15" rx="2" fill="none" stroke="#65727d" stroke-opacity="0.45" stroke-width="0.8"/>
+      <text x="492" y="328.5" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">GA · OPTIONAL</text>
+      <text x="556" y="362" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Radius Inference &amp; MCP</text>
+      <text x="556" y="391" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">多模型推理、虚拟模型、重写/路由规则</text>
+      <text x="556" y="411" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">BYOK、Parallel 搜索与 Artifacts</text>
+      <line x1="454" y1="438" x2="658" y2="438" stroke="#26313a" stroke-opacity="0.10" stroke-width="0.8"/>
+      <text x="556" y="466" font-size="11" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle"><tspan fill="#276d89" font-weight="600">可替换：</tspan><tspan fill="#65727d">自有 API / 10 类订阅 / 本地模型</tspan></text>
+
+      <!-- ZONE 3 CONTENT: Open Web Cards -->
+      <!-- Card 1: Desktop App -->
+      <rect x="752" y="98" width="176" height="124" rx="6" fill="#ffffff" stroke="#26313a" stroke-width="1"/>
+      <rect x="762" y="108" width="76" height="14" rx="2" fill="none" stroke="#26313a" stroke-opacity="0.38" stroke-width="0.8"/>
+      <text x="800" y="118" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.05em">MACOS 26.2+</text>
+      <text x="840" y="154" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">桌面应用</text>
+      <text x="840" y="180" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">薄 Web 封装</text>
+      <text x="840" y="200" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">接入本机或远程 Pi</text>
+
+      <!-- Card 2: Desktop / Mobile Browsers -->
+      <rect x="752" y="240" width="176" height="124" rx="6" fill="#ffffff" stroke="#26313a" stroke-width="1"/>
+      <rect x="762" y="250" width="92" height="14" rx="2" fill="none" stroke="#26313a" stroke-opacity="0.38" stroke-width="0.8"/>
+      <text x="808" y="260" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.05em">NAVIGATION API</text>
+      <text x="840" y="296" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">桌面 / 手机浏览器</text>
+      <text x="840" y="328" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">万物皆有 URL，跨端一致</text>
+
+      <!-- Card 3: Invited Collaborators -->
+      <rect x="752" y="382" width="176" height="124" rx="6" fill="#ffffff" stroke="#26313a" stroke-width="1"/>
+      <rect x="762" y="392" width="76" height="14" rx="2" fill="none" stroke="#26313a" stroke-opacity="0.38" stroke-width="0.8"/>
+      <text x="800" y="402" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.05em">LINK INVITE</text>
+      <text x="840" y="438" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">受邀协作者</text>
+      <text x="840" y="464" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">点开链接可免账号加入</text>
+      <text x="840" y="484" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">各自独立视图</text>
+
+      <!-- Bottom Legend & Takeaway Strip -->
+      <line x1="20" y1="534" x2="940" y2="534" stroke="#26313a" stroke-opacity="0.12" stroke-width="0.8"/>
+      <text x="20" y="556" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" letter-spacing="0.14em">LEGEND</text>
+
+      <rect x="88" y="546" width="16" height="11" rx="2" fill="#4f90aa" fill-opacity="0.08" stroke="#4f90aa" stroke-width="1"/>
+      <text x="110" y="556" fill="#65727d" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">本机运行与数据主权</text>
+
+      <rect x="240" y="546" width="16" height="11" rx="2" fill="#ffffff" stroke="#65727d" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="262" y="556" fill="#65727d" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">可选服务（可替换 / 脱离）</text>
+
+      <rect x="420" y="546" width="16" height="11" rx="2" fill="#ffffff" stroke="#26313a" stroke-width="1"/>
+      <text x="442" y="556" fill="#65727d" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">开放 Web 入口</text>
+
+      <rect x="542" y="546" width="16" height="11" rx="2" fill="#b85d38" fill-opacity="0.07" stroke="#b85d38" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="564" y="556" fill="#7c3c24" font-size="11.5" font-family="PingFang SC, Microsoft YaHei, sans-serif">Alpha 权限边界</text>
+
+      <text x="940" y="584" fill="#65727d" font-size="12" font-family="Iowan Old Style, Songti SC, serif" font-style="italic" text-anchor="end">数据与执行留在你掌控的机器；Radius 提供可选推理与连通便利，Pi 始终保持中立且可脱离使用。</text>
+    </svg>

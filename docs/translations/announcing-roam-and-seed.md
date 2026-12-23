@@ -51,6 +51,8 @@ Earendil 是广受欢迎的开源 Agent Harness——[Pi](https://pi.dev) 的打
 
 ## 继续阅读
 
+- [选学专篇：Pi Roam 多人协作 Agent OS（Public Alpha）](/guide/pi-roam)
+- [选学专篇：Radius 推理、会员、BYOK 与 MCP](/guide/radius)
 - [英文原文：Announcing Pi Roam & Our Seed Round](https://earendil.com/posts/announcing-roam-and-seed/)
 - [上一篇：Radius](/translations/radius)
 - [下一篇：Pi 开始漫游](/translations/pi-roam)

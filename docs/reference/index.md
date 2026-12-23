@@ -49,6 +49,8 @@ FAQ、故障排查手册与热词表会互相引用，并继续连接主线课�
 | 选择不同 Agent 路线 | [Pi、OMP 与 Selesai Code](/reference/pi-forks) | 区分原版 Pi 与两个独立分支，按任务决定是否换工具 |
 | 多任务分工 | [子 Agent](/guide/subagents) | 分工之后仍需统一证据和最终验收 |
 | 跨进程持久化恢复 | [Pi Durable 入门专篇](/guide/pi-durable) | 面向崩溃恢复与长期运行应用，不替代日常 Pi CLI |
+| 可选托管推理与扩展 | [Radius 推理、会员、BYOK 与 MCP](/guide/radius) | 可选会员/按量计费、零手续费 BYOK、虚拟模型与 Radius MCP，不用也能完整用 Pi |
+| 多人 Web 协作平台 | [Pi Roam 多人协作 Agent OS（Public Alpha）](/guide/pi-roam) | 基于 Pi Durable 与 Chord，数据留在本机，当前无内置沙箱且不替代 Pi CLI |
 | 安全地执行任务 | [权限、隔离与验收](/guide/safety) | 成功返回不等于业务结果已经完成 |
 | 长时间运行 | [VPS 与长期任务](/guide/vps-and-long-running) | 先设计检查点、恢复路径和停止条件 |
 | 近期版本与升级迁移 | [Pi 1.5–1.11 更新要点](/releases/pi-1-11) | 速查 `1.5–1.11` 的 MCP、Codemode、主题与破坏性变化 |
@@ -72,7 +74,7 @@ FAQ、故障排查手册与热词表会互相引用，并继续连接主线课�
 | 普通终端 | `pi --version` | 查看当前安装版本 |
 | 普通终端 | `pi update` | 只更新 Pi 本体 |
 | 普通终端 | `pi update --models` | 只刷新模型目录 |
-| 普通终端 | `pi auth login` / `logout` / `check` | 在普通终端登录、退出或检查 Provider 凭据状态 |
+| 普通终端 | `pi auth login` / `logout` / `check` | 在普通终端登录、退出或检查 Provider 凭据状态（`pi auth login radius` 同时接入 [Radius](/guide/radius) MCP） |
 | 普通终端 | `pi mcp add` / `list` / `login` | 添加、查看或认证 MCP 服务器 |
 | 普通终端 | `pi list` | 查看设置中登记的 Package |
 | 普通终端 | `pi -c` | 继续当前项目最近会话 |
@@ -91,7 +93,7 @@ FAQ、故障排查手册与热词表会互相引用，并继续连接主线课�
 | Pi 编辑区 | `/settings` | 打开交互式设置菜单（主题、全屏模式、启动显示等） |
 | Pi 编辑区 | `/mcp` | 查看并管理当前 MCP 服务器连接状态 |
 | Pi 编辑区 | `/session` | 查看当前会话文件、ID、消息数、Token 与估算费用 |
-| Pi 编辑区 | `/share` | 分享当前会话（按设置可选 Gist 或 Radius） |
+| Pi 编辑区 | `/share` | 分享当前会话（按设置可选 Gist 或 [Radius](/guide/radius)） |
 | Pi 编辑区 | `/name 名称` | 设置会话显示名 |
 | Pi 编辑区 | `/resume` | 浏览并切换会话 |
 | Pi 编辑区 | `/tree` | 在当前会话树中选择节点 |

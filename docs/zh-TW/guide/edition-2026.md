@@ -22,7 +22,7 @@ next:
 | 版本名稱 | Pi 學習藍皮書 · 2026 開放學習版（Pi 1.11 校訂） |
 | 初版 / 當前基線 | 初版 2026-09-09；當前全站校訂基線 **Pi 1.11.0（2026-12-23）** |
 | 核心範圍 | 聚焦 **Pi CLI（Pi Coding Agent）** 終端機工作流；提供 Pi Family 四產品路標 |
-| 主線規模 | 5 個模組、14 課 + 1 篇原理串聯 + 1 篇選學專篇（Pi Durable）+ 11 個案例 |
+| 主線規模 | 5 個模組、14 課 + 1 篇原理串聯 + 3 篇選學專篇（Radius / Pi Durable / Pi Roam）+ 11 個案例 |
 | 主要平台 | macOS；Windows 透過獨立路徑接入同一主線（歡迎社群提交實機截圖） |
 | 釋出載體 | Web 優先持續版（不另出容易過期的靜態 PDF；Markdown 原始碼在 GitHub 公開，可離線閱讀或列印） |
 
@@ -31,8 +31,8 @@ next:
 隨著 Earendil 在 2026 年底確立四產品家族（**Pi AI** · **Pi Durable** · **Pi CLI** · **Pi Roam**）並推出可選的 **Radius** 會員，本書明確採用三環內容邊界：
 
 1. **核心深寫（逐課核驗）**：**Pi CLI（Pi Coding Agent）**——Earendil 官方已明確 Pi Roam 不替代 Pi CLI，終端機代理框架（Agent Harness）依然是建立可控 Agent 工作流的最佳起點。
-2. **清晰路標（概念與對比，不追 Alpha 細節）**：Pi Family 四產品關係、Radius 接入邊界、Pi Durable 概念與最小斷點恢復案例、OMP/Selesai 分支對照、Gondolin 容器隔離路標。
-3. **明確不覆蓋（直鏈官方文件）**：Pi Roam 公測 Alpha 操作教學、Pi AI / Pi Durable 生產級 SDK 程式設計、第三方外掛程式排行榜與實時模型價目表。
+2. **有邊界的選學專篇與上手橋樑**：Pi Family 四產品關係，以及三篇獨立的生態選學專篇——[Radius](/zh-TW/guide/radius)（接入、計費護欄與中立邊界）、[Pi Durable](/zh-TW/guide/pi-durable)（概念、鎖版實驗與最小斷點恢復案例）、[Pi Roam](/zh-TW/guide/pi-roam)（架構、環境門檻、無沙箱安全紅線與最小本地路徑）；同時覆蓋 OMP/Selesai 分支對照與 Gondolin 容器隔離路標。
+3. **明確不覆蓋（直鏈官方文件）**：Pi Roam 深度外掛程式開發與 Chord SDK 程式設計、生產級公網自託管運維、Pi AI / Pi Durable 生產級 SDK 程式設計、實時模型價目表與第三方外掛程式排行榜。
 
 “開放學習版”不是“所有頁面永遠不再變化”。它表示本版的讀者物件、學習順序、基本主張和內容邊界已經確定；釋出後的改動需要遵守下面的維護規則。
 
@@ -79,7 +79,7 @@ next:
 
 ## 本次維護記錄
 
-- **2026 年 12 月 23 日（Pi 1.11.0 校訂）**：同步官方版本檔案至 Pi `1.11.0`（共 301 個版本）併發布 `Pi 1.5–1.11` 更新要點；補齊 Earendil 全部 20 篇官方授權譯文（新增 `system` 主題、Pi Durable on Cloudflare、Radius、Pi Roam 與年度回顧 6 篇）；明確 Pi CLI 核心與 Pi Family 四產品邊界；重新整理第 6 課 `@` 純路徑補全、第 3 課 `pi auth`/訂閱/Radius 說明、Pi Durable 與全部參考手冊至 `1.11.0`；修復暗黑模式按鈕對比度、移動端圖解與版本檔案日期顯示、簡繁詞邊界與資源部署體積。
+- **2026 年 12 月 23 日（Pi 1.11.0 校訂）**：同步官方版本檔案至 Pi `1.11.0`（共 301 個版本）併發布 `Pi 1.5–1.11` 更新要點；補齊 Earendil 全部 20 篇官方授權譯文（新增 `system` 主題、Pi Durable on Cloudflare、Radius、Pi Roam 與年度回顧 6 篇）；形成獨立生態選學區並新增 [Radius](/zh-TW/guide/radius) 與 [Pi Roam](/zh-TW/guide/pi-roam) 選學專篇（與 [Pi Durable](/zh-TW/guide/pi-durable) 組成 3 篇生態選學專篇），明確 Pi CLI 核心與 Pi Family 四產品邊界；重新整理第 6 課 `@` 純路徑補全、第 3 課 `pi auth`/訂閱/Radius 說明、Pi Durable 與全部參考手冊至 `1.11.0`；修復暗黑模式按鈕對比度、移動端圖解與版本檔案日期顯示、簡繁詞邊界與資源部署體積。
 - **2026 年 10 月 28 日**：同步版本檔案至 Pi `1.4.0`，新增 `Pi 1.0`/`1.1`/`1.2–1.4` 更新要點、Pi Durable 專篇與斷點恢復選學案例、本地包（Package）實作及 4 款子代理（Subagent）擴充對比。
 - **2026 年 9 月 12 日**：補充直接實作入口、內容整理與程式碼修復遷移練習，修訂畢業專案雙語同步與只讀工具範圍；恢復站內搜尋，並增加頁面錨點與繁體生成一致性檢查。
 
@@ -89,7 +89,7 @@ next:
 2. 從 98 條推文留下的十條判斷
 3. 凡例與本版說明
 4. 序章：Mario Zechner 與 Pi 的來路
-5. 五個學習模組，共 14 課（含原理串聯與 Pi Durable 選學）
+5. 五個學習模組，共 14 課（含原理串聯 + Radius / Pi Durable / Pi Roam 三篇生態選學專篇）
 6. 配套案例（CASE 01–08 + 遷移練習 + Durable 選學）
 7. 外掛程式推薦與選擇地圖
 8. Pi 版本更新記錄
