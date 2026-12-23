@@ -4,7 +4,7 @@
 
 [![Quality checks](https://github.com/xiaomoBoy/pi-bluebook/actions/workflows/quality.yml/badge.svg)](https://github.com/xiaomoBoy/pi-bluebook/actions/workflows/quality.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-276d89.svg)](LICENSE)
 
-<img src="docs/public/pi-bluebook-tour.gif" alt="Pi Coding Agent 中文学习蓝皮书网站浏览演示" width="900">
+<img src=".github/assets/pi-bluebook-tour.gif" alt="Pi Coding Agent 中文学习蓝皮书网站浏览演示" width="900">
 
 [在线阅读](https://pi.xiaomovps.com) · [直接开始操作](https://pi.xiaomovps.com/guide/start-here) · [系统阅读](https://pi.xiaomovps.com/guide/introduction) · [免费邮件周报](https://xiaomovps.substack.com) · [反馈问题](https://github.com/xiaomoBoy/pi-bluebook/issues) · [繁體中文版](README_zh-TW.md)
 
@@ -13,42 +13,48 @@
 - **真实学习路线**：不从功能清单开始，而是先完成一件可以亲自检查结果的小任务，再逐步进入会话、上下文、扩展和长期工作流。
 - **面向中文初学者**：同时提供 macOS 与 Windows Git Bash 路径，命令、Pi 内部操作和任务文字分开说明。
 - **强调独立验收**：每一课按“场景 → 概念 → 实操 → 验收”展开，不把 Agent 自述“完成了”当作完成。
-- **持续核验更新**：版本、认证、模型和命令等易变化信息会标注核验日期，并以 [Pi 官方文档](https://pi.dev/docs/latest) 和 [官方源码](https://github.com/earendil-works/pi-mono) 为准。
+- **持续核验更新**：版本、认证、模型和命令等易变化信息会标注核验日期，并以 [Pi 官方文档](https://pi.dev/docs/latest) 和 [官方源码](https://github.com/earendil-works/pi) 为准。
 
 ## 当前内容与学习路径
 
-2026 开放学习版的读者对象、阅读顺序、基本主张和内容边界已经确定；网站仍会持续校订错字、失效命令、链接和核验日期。当前导论、序章、五个模块、14 课、1 篇原理串联和 8 个配套案例，已经形成从理解 Pi、完成第一次任务、管理会话与上下文，到扩展、分工、长任务和安全验收的完整学习路径。需要真实系统界面的进阶效果会明确标出，不用文字或伪图代替实测。
+2026 开放学习版的读者对象、阅读顺序、基本主张和内容边界已经确定；网站采用 **Web 优先持续更新**方式校订错字、失效命令、链接与核验日期（当前基线：**Pi 1.11.0**）。全书以 **Pi CLI（Pi Coding Agent）** 为核心，同时为 Pi Family 四产品家族（Pi AI / Pi Durable / Pi CLI / Pi Roam）提供清晰路标。
 
 | 顺序 | 章节 | 你会完成什么 |
 | --- | --- | --- |
-| 导论 | [为什么要读这本 Pi 蓝皮书](docs/guide/introduction.md) | 理解 Pi 的位置、中文初学者的真实门槛和本版主张 |
+| 导论 | [为什么要读这本 Pi 蓝皮书](docs/guide/introduction.md) | 理解 Pi 的位置、Pi Family 边界、中文初学者的真实门槛和本版主张 |
 | 长期判断 | [从 98 条推文留下的十条判断](docs/guide/lasting-principles.md) | 区分原始学习档案与截至本版仍然成立的判断 |
 | 凡例 | [2026 开放学习版说明](docs/guide/edition-2026.md) | 明确平台路径、核验截止、维护规则和版权边界 |
 | 序章 | [Pi 作者 Mario Zechner](docs/guide/mario-zechner.md) | 沿完整时间线理解 libGDX、RoboVM、Pi 与 Earendil 之间的联系 |
 | 模块一 · 1 | [安装前检查](docs/guide/before-install.md) | 打开终端，准备练习目录，检查 Node.js 和 npm |
 | 模块一 · 2 | [安装并启动 Pi](docs/guide/install-pi.md) | 安装 Pi，确认可用，并学会启动与退出 |
-| Windows 路径 | [Windows 中文安装路径](docs/guide/windows-setup.md) | 用 Git Bash 准备环境、安装 Pi，并接入第 3 课 |
-| 模块一 · 3 | [登录与模型设置](docs/guide/connect-model.md) | 连接可用服务，选择模型，收到一次真实回复 |
-| 模块一 · 4 | [从练习目录开始](docs/guide/ready-to-work.md) | 确认当前目录和基础设置，完成进入任务前的检查 |
+| Windows 路径 | [Windows 中文安装路径](docs/guide/windows-setup.md) | 用官方安装器或 Git Bash 准备环境、安装 Pi，并接入第 3 课 |
+| 模块一 · 3 | [登录与模型设置](docs/guide/connect-model.md) | 连接可用服务（含 `pi auth`、订阅计划与 Radius 说明），选择模型并收到真实回复 |
+| 模块一 · 4 | [从练习目录开始](docs/guide/ready-to-work.md) | 确认当前目录、`system` 主题和基础设置，完成进入任务前的检查 |
 | 安装后维护 | [更新、退出登录与卸载](docs/guide/lifecycle-management.md) | 管理 Pi 版本、认证、Package 和本地数据 |
-| 版本档案 | [Pi 版本更新记录](docs/releases/index.md) | 按版本号、年份、变更类型和主题检索完整官方 Changelog |
+| 版本档案 | [Pi 版本更新记录](docs/releases/index.md) | 按版本号、年份、变更类型和主题检索完整官方 Changelog（同步至 `1.11.0`） |
 | 模块二 · 5 | [第一次任务](docs/guide/first-task.md) | 把虚构会议记录整理成行动清单，独立核对输入与输出 |
-| 模块二 · 6至7 | [文件与会话](docs/guide/files-and-context.md) | 用工作目录和 `@文件` 建立清晰起点，学会会话命名、续写和分支 |
-| 模块三 · 8至9 | [上下文与压缩](docs/guide/context-and-compaction.md) | 理解长对话、压缩、提示缓存和可持续产物 |
-| 模块四 · 10至12 | [扩展自己的 Pi](docs/guide/skills-extensions-packages.md) | 区分 Skill、Extension 和 Package，理解 Extension 设计与子 Agent 分工 |
-| 模块五 · 13至14 | [稳定工作流](docs/guide/vps-and-long-running.md) | 处理长时间任务，建立权限、隔离、恢复和验收意识 |
+| 模块二 · 6 | [文件与工作目录](docs/guide/files-and-context.md) | 用工作目录与 `@` 路径补全建立清晰上下文起点 |
+| 模块二 · 7 | [会话的保存与续写](docs/guide/sessions.md) | 学会会话命名、续写、分支与目录变更恢复 |
+| 模块三 · 8 | [上下文与压缩](docs/guide/context-and-compaction.md) | 理解长对话、压缩摘要、压缩横幅与磁盘检查点 |
+| 模块三 · 9 | [提示缓存入门](docs/guide/prompt-caching.md) | 理解前缀复用、空闲预热与成本边界 |
+| 模块四 · 10 | [Skill、Extension 与 Package](docs/guide/skills-extensions-packages.md) | 区分三类扩展与本地 Package 实操，了解内置 MCP / Codemode 路标 |
+| 模块四 · 11 | [Extension 的需求与验收](docs/guide/first-extension.md) | 从真实痛点设计最小 Extension 并用确定性输出验收 |
+| 模块四 · 12 | [子 Agent 如何分工](docs/guide/subagents.md) | 拆分上下文、做独立审阅并对比社区子 Agent 扩展 |
 | Agent Loop 原理 | [从一条 Prompt 到完整 Agent Loop](docs/guide/how-pi-works.md) | 把会话、上下文、工具、技能、模型调用与压缩串成完整流程 |
-| 实操案例 | [案例库](docs/cases/index.md) | 用 7 个单项实验和 1 个毕业项目，依次练习文件任务、压缩、扩展、分工、恢复、安全与完整 Agent 工作流 |
-| 参考手册 | [主题索引](docs/reference/index.md) | 按问题查找核心机制、操作入口、能力边界与延伸阅读 |
-| 插件推荐 | [选择地图](docs/plugins/index.md) | 从推文实践中整理当前可核验的插件来源、适用场景和风险边界 |
-| 小墨同学札记 | [写在蓝皮书之外](docs/journey/index.md) | 单独保留个人感悟、踩坑记录与 98 条推文档案 |
-| Earendil 官方授权译文 | [译文专区](docs/translations/index.md) | 经 Earendil 授权发布的十四篇 Pi、Harness、会话机制、MCP、代码质量与公司愿景文章完整中文译文 |
+| 模块五 · 13 | [长时间任务与 VPS](docs/guide/vps-and-long-running.md) | 处理长时间任务，建立进度检查点与远程会话恢复 |
+| 选学 · Durable | [Pi Durable 入门专篇](docs/guide/pi-durable.md) | 理解进程崩溃恢复、Durable Codemode 与 Pi Roam 的底座定位 |
+| 模块五 · 14 | [权限、隔离与验收](docs/guide/safety.md) | 建立权限边界、工具白名单、容器/Gondolin 隔离与验收意识 |
+| 实操案例 | [案例库](docs/cases/index.md) | 7 个单项实验 + 2 个迁移练习 + 1 个毕业项目 + 1 个 [Pi Durable 断点恢复](docs/cases/durable-assistant.md) 选学案例 |
+| 参考手册 | [主题索引](docs/reference/index.md) | 按问题查找 FAQ、故障排查、热词表与 [Pi、OMP 与 Selesai 分支比较](docs/reference/pi-forks.md) |
+| 插件推荐 | [选择地图](docs/plugins/index.md) | 整理插件选型标尺、可核验来源与 Pi 1.x 兼容风险边界 |
+| 小墨同学札记 | [写在蓝皮书之外](docs/journey/index.md) | 保留个人串读、MCP/Codemode 导读与已定稿的 98 条推文档案 |
+| Earendil 官方授权译文 | [译文专区](docs/translations/index.md) | 经 Earendil 授权发布的二十篇 Pi、Harness、MCP、Pi 1.0、Durable、Radius 与 Pi Roam 完整中文译文 |
 
 另有[内容整理](docs/cases/content-workflow.md)和[小型代码修复](docs/cases/code-repair.md)两项迁移练习，帮助读者把验收方法用到不同任务。
 
-已经能够启动 Pi 并获得回复的读者，可以先检查第 4 课的前置条件，再进入第一次任务。主线以 macOS 为基础，Windows 用户可通过独立中文路径完成安装，再使用 Git Bash 继续后续课程。
+已经能够启动 Pi 并获得回复的读者，可以先检查第 4 课的前置条件，再进入第一次任务。主线以 macOS 为基础，Windows 用户可通过独立中文路径完成安装，再使用 Windows Terminal + Git Bash 继续后续课程。
 
-当前仍未验收的是 Windows 真实界面截图，以及 Extension 桌面通知的完整系统证据；取得对应实机后再补入，不用模拟图或终端文字代替。新的个人实践只有在来源和操作重新核验后才会进入本版。
+主线验收聚焦于确定性的终端与文件输出；Windows 实机界面截图欢迎通过社区 Issue 补充。新的个人实践只有在来源和操作重新核验后才会进入本版。
 
 ## 本地运行网站
 
@@ -129,7 +135,7 @@ pi-bluebook/
 你可以使用、修改和分发，也可以用于商业用途；分发本项目的全部或重要部分时，需要
 保留原版权声明和许可证。具体说明见[内容许可](LICENSE-CONTENT.md)。
 
-- `docs/translations/` 中十四篇 Earendil 官方授权译文及适配部分采用 [CC BY 4.0](LICENSE-CONTENT.md)，英文原文版权归 Earendil 所有。
+- `docs/translations/` 中二十篇 Earendil 官方授权译文及适配部分采用 [CC BY 4.0](LICENSE-CONTENT.md)，英文原文版权归 Earendil 所有。
 - 第三方商标、截图、引用和其他第三方素材不自动包含在原创内容许可中，其权利归各自权利人所有；素材旁的单独说明优先。
 
 具体权利和条件以许可文件为准。

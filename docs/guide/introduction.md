@@ -17,6 +17,23 @@ next:
 
 Pi 官方把它定义为一个极简、可扩展的 **[Agent Harness](https://pi.dev/)**。模型负责理解和生成，Harness 则把模型、工具、Session、上下文和你的工作目录连接起来。它可以读取文件、修改内容、运行命令，也可以通过 Skill 和 Extension 适应你的工作方式。因此，Pi 不是“又一个聊天窗口”，而是一个可以由你掌握和改造的 Agent 底座。
 
+## Pi 四产品家族与本书的位置
+
+到 2026 年底，Earendil 围绕 Pi 形成了层次清晰的四产品家族。在正式安装前看一眼它们的关系，可以避免把终端工具、服务端框架和 Web 协作产品混在一起：
+
+<div class="concept-diagram"><img src="/images/diagrams/pi-family-ecosystem.svg" alt="Pi 四产品家族：Pi AI、Pi Durable、Pi CLI 与 Pi Roam 的层次与蓝皮书主线位置" loading="lazy"></div>
+
+*图解：手机阅读时可左右滑动图片，或[打开原图](/images/diagrams/pi-family-ecosystem.svg)放大查看。*
+
+| 产品 | 所在层与定位 | 本书怎么覆盖 |
+| --- | --- | --- |
+| **Pi AI** | 底层统一多模型接口（`@earendil-works/pi-ai`），负责对接不同 Provider | 概念提及，不展开 SDK 编码 |
+| **Pi Durable** | 面向长期运行与崩溃恢复 Agent 应用的持久化运行时（`@earendil-works/pi-durable`） | [选学专篇](/guide/pi-durable) + [断点恢复案例](/cases/durable-assistant) |
+| **Pi CLI** | 本书主角：运行在你终端里的极简、可扩展 Coding Agent Harness（`pi` 命令） | **全部 14 课主线与 CASE 01–08 核心深写** |
+| **Pi Roam** | 2026 年 12 月公开公测（public alpha）的 Web 优先多人协作 Agent 环境，构建在 Pi Durable 之上 | 提供路标与[官方授权译文](/translations/pi-roam)，不追 Alpha 操作细节 |
+
+Earendil 官方已经明确说明：**Pi Roam 不会替代 Pi CLI**。无论你以后是否尝试云端或多人协作环境，在本地终端里亲手看清文件、上下文、工具权限与外部验收，仍然是掌握可控 Agent 工作流最干净的起点——这也是本蓝皮书坚持聚焦 **Pi CLI** 的原因。
+
 ## 它和 Claude Code、Codex 在什么位置
 
 Claude Code、Codex 和 Pi 都能把模型带进真实工作，但产品取舍不同。学习 Pi 不是为了证明它是一个“更强的程序员角色”，也不是为了把别的工具全部替换掉。

@@ -1,6 +1,6 @@
 ---
 title: AI 與 Agent 熱詞表
-description: 用人話解釋 Pi 學習中反覆出現的 20 個 AI 與 Agent 核心概念，並連接到對應課程和 FAQ。
+description: 用人話解釋 Pi 學習中反覆出現的 30 個 AI、Agent 與 Pi 1.x 核心概念，並連接到對應課程和 FAQ。
 prev:
   text: Pi 故障排查手冊
   link: /zh-TW/reference/troubleshooting
@@ -13,33 +13,36 @@ next:
 
 # AI 與 Agent 熱詞表
 
-這不是一份追求“大而全”的 AI 百科。第一版只解釋 Pi 藍皮書正文和 98 條學習記錄中反覆出現、會直接影響使用判斷的 20 個詞。
+這不是一份追求“大而全”的 AI 百科。本頁只解釋 Pi 藍皮書正文、Pi `1.x` 家族演進與學習記錄中反覆出現、會直接影響使用判斷的 30 個詞。
 
-每個詞先給一句人話解釋，再說明它在 Pi 裡意味著什麼。需要操作時，繼續進入對應課程；帶有版本和產品邊界的說明核驗於 **2026-09-11**。
+每個詞先給一句人話解釋，再說明它在 Pi 裡意味著什麼。需要操作時，繼續進入對應課程；帶有版本和產品邊界的說明核驗於 **2026-12-23 · Pi 1.11.0**。
 
 ## 快速查詢
 
-| 認識 Pi | 理解工作階段 | 看懂執行過程 | 擴充 Pi |
+| 認識 Pi 與家族 | 理解工作階段與安全 | 模型、計費與執行 | 工具與擴充 |
 | --- | --- | --- | --- |
 | [Pi](#pi) | [上下文（Context）](#上下文) | [Agent Loop](#agent-loop) | [Tool / Tool Call](#tool-tool-call) |
-| [Pi Coding Agent](#pi-coding-agent) | [上下文 Window](#context-window) | [System Prompt](#system-prompt) | [技能（Skill）](#技能) |
-| [Coding Agent](#coding-agent) | [工作階段（Session）](#工作階段) | [Token](#token) | [擴充功能（Extension）](#擴充功能) |
-| [代理框架（Agent Harness）](#agent-harness) | [工作階段 Tree](#session-tree) | [Prompt Cache](#prompt-cache) | [包（Package）](#包) |
-| [Agent Runtime](#agent-runtime) | [壓縮（Compaction）](#壓縮) | [Cache Hit](#cache-hit) | [子代理（Subagent）](#子代理) |
+| [Pi Coding Agent](#pi-coding-agent) | [上下文 Window](#context-window) | [System Prompt](#system-prompt) | [Tool Lazy Loading](#tool-lazy-loading) |
+| [Coding Agent](#coding-agent) | [工作階段（Session）](#工作階段) | [Token](#token) | [MCP](#mcp) |
+| [代理框架（Agent Harness）](#agent-harness) | [工作階段 Tree](#session-tree) | [Prompt Cache](#prompt-cache) | [Codemode](#codemode) |
+| [Agent Runtime](#agent-runtime) | [壓縮（Compaction）](#壓縮) | [Cache Hit](#cache-hit) | [技能（Skill）](#技能) |
+| [Pi Durable](#pi-durable) | [專案信賴（Project Trust）](#project-trust) | [模型服務商（Provider）](#模型服務商) | [擴充功能（Extension）](#擴充功能) |
+| [Pi Roam](#pi-roam) | [Gondolin](#gondolin) | [Virtual Model](#virtual-model) | [包（Package）](#包) |
+| | | [Radius](#radius) | [子代理（Subagent）](#子代理) |
 
 ## Pi {#pi}
 
-**人話解釋：** Pi 是極簡代理框架專案的名字。普通使用者接觸到的 Pi Coding Agent 是它的終端機應用，把模型、工具、工作階段和工作目錄連接起來，讓模型能處理真實任務。
+**人話解釋：** Pi 是極簡代理框架專案與四產品家族的總稱。普通使用者日常開啟的 Pi CLI（Pi Coding Agent）是它的終端機應用，把模型、工具、工作階段和工作目錄連接起來，讓模型能處理真實任務。
 
-**在 Pi 裡意味著什麼：** Pi 既是整個開源專案的名字，也是日常對終端機產品的簡稱。說“開啟 Pi”“讓 Pi 改檔案”時，通常是執行 `pi` 命令使用 Pi Coding Agent；說到底層 `pi-agent-core` 時，指的是被應用呼叫的 Agent 執行庫。Pi 不是模型，也不自帶模型額度；它需要連接模型服務商（Provider）提供的模型。
+**在 Pi 裡意味著什麼：** Pi 既是包含 Pi AI、Pi Durable、Pi CLI 與 Pi Roam 的整個官方生態名字，也是日常對終端機產品的簡稱。說“開啟 Pi”“讓 Pi 改檔案”時，通常是執行 `pi` 命令使用 Pi CLI（Pi Coding Agent）；說到底層 `pi-agent-core` 時，指的是被應用呼叫的 Agent 執行庫。Pi 不是模型，也不自帶模型額度；它需要連接模型服務商提供的模型。
 
 **相關：** [Pi Coding Agent](#pi-coding-agent) · [代理框架](#agent-harness) · [Pi 到底是什麼？](/zh-TW/reference/faq#what-is-pi)
 
 ## Pi Coding Agent {#pi-coding-agent}
 
-**人話解釋：** Pi Coding Agent 是建立在 Pi 底層元件之上的完整終端機應用，也是本書讓你安裝和啟動的那一層。
+**人話解釋：** Pi Coding Agent（在官方四產品家族中也稱 **Pi CLI**）是建立在 Pi 底層元件之上的完整終端機應用，也是本書讓你安裝和啟動的那一層。
 
-**在 Pi 裡意味著什麼：** npm 包 `@earendil-works/pi-coding-agent` 提供 `pi` 命令；它依賴 `pi-agent-core` 等元件，並帶有內建工具、工作階段和擴充載入能力。平時大家會簡稱它為“Pi”，但不能把這個可安裝的應用與單獨的 Agent Core 包畫等號；可選的技能、擴充功能也不是應用本體。它仍然是代理框架，不是負責推理的模型。[官方包清單](https://github.com/earendil-works/pi#all-packages)
+**在 Pi 裡意味著什麼：** npm 包 `@earendil-works/pi-coding-agent` 與官方安裝器提供 `pi` 命令；它依賴 `pi-agent-core`、`pi-ai`、`pi-tui` 等底層元件，並帶有內建工具、工作階段、MCP/Codemode 與擴充載入能力。平時大家會簡稱它為“Pi”或“Pi CLI”，但不能把這個可安裝的應用與單獨的 Agent Core 包畫等號；可選的技能、擴充功能也不是應用本體。它仍然是代理框架，不是負責推理的模型。[官方包清單](https://github.com/earendil-works/pi#all-packages)
 
 **相關：** [Pi](#pi) · [Coding Agent](#coding-agent) · [Pi 和 Pi Coding Agent 有什麼區別？](/zh-TW/reference/faq#pi-vs-pi-coding-agent)
 
@@ -57,9 +60,9 @@ next:
 
 **在 Pi 裡意味著什麼：** 模型決定“下一步想做什麼”，代理框架決定模型能看到什麼工具、工具怎樣執行、結果如何送回，以及對話怎樣儲存。同一個模型放進不同代理框架，可能因為系統提示、工具設計和上下文組織不同而表現不同。Pi 的核心定位正是一個可由使用者改造的極簡代理框架。
 
-![Pi 作為代理框架，連接使用者目標、模型、工具、專案檔案和工作階段。](/images/diagrams/pi-harness-overview.svg)
+<div class="concept-diagram"><img src="/images/diagrams/pi-harness-overview.svg" alt="Pi 作為代理框架，連接使用者目標、模型、工具、專案檔案和工作階段。" loading="lazy"></div>
 
-*圖解：代理框架是模型外面負責組織工作的那一層。*
+*圖解：代理框架是模型外面負責組織工作的那一層。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/pi-harness-overview.svg)放大檢視。*
 
 **相關：** [Agent Loop](#agent-loop) · [System Prompt](#system-prompt) · [什麼是代理框架？](/zh-TW/translations/what-is-a-harness)
 
@@ -85,7 +88,7 @@ next:
 
 **在 Pi 裡意味著什麼：** Pi 刻意保持預設 System Prompt 較短，並允許透過設定和擴充功能調整。專案裡的 `AGENTS.md`、`CLAUDE.md` 等上下文檔案會繼續補充專案要求，但它們不是作業系統權限。System Prompt 變長或頻繁變化，也會增加上下文佔用並影響提示快取字首。
 
-**相關：** [上下文](#上下文) · [Prompt Cache](#prompt-cache) · [專案信賴（Project Trust）不是沙箱](/zh-TW/guide/safety)
+**相關：** [上下文](#上下文) · [Prompt Cache](#prompt-cache) · [專案信賴不是沙箱](/zh-TW/guide/safety)
 
 ## Token {#token}
 
@@ -109,9 +112,9 @@ next:
 
 **在 Pi 裡意味著什麼：** 長任務不斷加入網頁、日誌和檔案後，會越來越接近視窗上限。視窗大不代表可以無限堆材料；無關內容仍會增加處理時間並干擾判斷。接近上限時，Pi 可以進行壓縮，但真正不能丟的目標、決定和進度應先寫入檔案。
 
-![工作階段、專案檔案與壓縮摘要被 Pi 組裝成當前上下文，再傳送給模型。](/images/diagrams/context-session-compaction.svg)
+<div class="concept-diagram"><img src="/images/diagrams/context-session-compaction.svg" alt="工作階段、專案檔案與壓縮摘要被 Pi 組裝成當前上下文，再傳送給模型。" loading="lazy"></div>
 
-*圖解：磁碟上儲存的歷史，不等於這一輪模型收到的全部輸入。*
+*圖解：磁碟上儲存的歷史，不等於這一輪模型收到的全部輸入。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/context-session-compaction.svg)放大檢視。*
 
 **相關：** [上下文](#上下文) · [壓縮](#壓縮) · [上下文 Window 滿了會怎樣？](/zh-TW/reference/faq#context-window-full)
 
@@ -185,9 +188,9 @@ next:
 
 **在 Pi 裡意味著什麼：** 包解決的是“怎樣配送一組資源”，不是新的能力層級，也不是安全容器。安裝一個包後，實際載入的可能是可執行擴充功能，也可能是會影響 Agent 行為的技能。新手應先確認真實需求、檢查來源與包含內容，再一次只啟用一個最接近問題的資源。
 
-![技能負責方法，擴充功能負責執行能力，包負責打包和分發。](/images/diagrams/skill-extension-package.svg)
+<div class="concept-diagram"><img src="/images/diagrams/skill-extension-package.svg" alt="技能負責方法，擴充功能負責執行能力，包負責打包和分發。" loading="lazy"></div>
 
-*圖解：三者不是能力等級，包也不是安全容器。*
+*圖解：三者不是能力等級，包也不是安全容器。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/skill-extension-package.svg)放大檢視。*
 
 **相關：** [技能](#技能) · [擴充功能](#擴充功能) · [外掛程式推薦](/zh-TW/plugins/)
 
@@ -199,6 +202,86 @@ next:
 
 **相關：** [上下文](#上下文) · [Agent Loop](#agent-loop) · [子代理如何分工](/zh-TW/guide/subagents)
 
+## 模型服務商（模型服務商） {#模型服務商}
+
+**人話解釋：** 實際提供大模型推理介面、認證和計費的服務商，例如 Anthropic、OpenAI、DeepSeek、Google、OpenRouter，或執行在你本機硬體上的 `llama.cpp` 介面。
+
+**在 Pi 裡意味著什麼：** Pi 本體是開源代理框架，不自帶模型也不送額度；必須透過 `/login`、`pi auth login`、環境變數或 `models.json` 接入至少一個模型服務商才能正常對話。不同模型服務商的計費方式、上下文上限、提示快取和速率限制互不相同，遇到認證失敗或 401/429 時要回到對應模型服務商帳戶核對。
+
+**相關：** [Pi](#pi) · [Radius](#radius) · [登入與模型設定](/zh-TW/guide/connect-model) · [Pi 自帶模型嗎？](/zh-TW/reference/faq#does-pi-include-models)
+
+## 專案信賴（專案信賴） {#project-trust}
+
+**人話解釋：** Pi 進入某個專案目錄時，向你確認“是否信賴該專案並允許自動載入其中的專案級設定與擴充”的機制。
+
+**在 Pi 裡意味著什麼：** 同意信賴後，Pi 才會載入當前專案 `.pi/` 目錄下的設定、擴充功能、技能、包與 `.pi/mcp.json`。**專案信賴不是沙箱**：拒絕信賴只決定不載入專案級資源，不會限制 Pi 內建工具的檔案與命令權限，也不預設阻止讀取 `AGENTS.md` / `CLAUDE.md`（需另加 `--no-context-files`）。處理不可信程式碼庫應使用容器或微虛擬機器隔離。
+
+**相關：** [擴充功能](#擴充功能) · [Gondolin](#gondolin) · [專案信賴是不是沙箱？](/zh-TW/reference/faq#is-project-trust-a-sandbox) · [權限、隔離與驗收](/zh-TW/guide/safety)
+
+## MCP（Model 上下文 Protocol） {#mcp}
+
+**人話解釋：** 一套讓 Agent 用統一協議接入外部工具、介面與資料來源的開放標準。
+
+**在 Pi 裡意味著什麼：** Pi 從 `0.99.0` 起內建支援 MCP，可透過 `pi mcp add` / `pi mcp list` / `pi mcp login` 和 `/mcp` 管理 `~/.pi/agent/mcp.json` 與 `.pi/mcp.json`。Pi `1.8.0` 提供 `mcp.schema.json` 校驗並自動協商 MCP `2026-07-28` 無狀態協議；`1.10.0` 起改為非阻塞啟動，慢速伺服器不再拖慢 Pi 開啟。即便支援已相當順手，仍建議先看技能或現有 CLI 能否解決，確需外部結構化介面時再接入。
+
+**相關：** [Codemode](#codemode) · [Tool Lazy Loading](#tool-lazy-loading) · [技能和 MCP 應該怎麼選？](/zh-TW/reference/faq#skill-vs-mcp) · [“你說過不要 MCP！”](/zh-TW/translations/you-said-no-mcp)
+
+## Codemode {#codemode}
+
+**人話解釋：** 讓模型在輕量 JavaScript/WASM 沙箱裡寫一小段指令碼來編排多次工具呼叫，把迴圈、篩選和並行組合留在沙箱內部完成，不把大量中間資料灌進對話上下文。
+
+**在 Pi 裡意味著什麼：** Codemode 執行在 **代理框架側**（QuickJS WASM 沙箱），狀態隨工作階段儲存而非散落在專案目錄中。設定 MCP 後自動載入，也可用 `--tools +codemode` 手動開啟。Pi `1.9.0` 起將 `codemode.inlineBudget` 預設設為 **`0`**，不再預先把大段工具簽名塞入提示詞，指令碼改用 `api()` 按需發現介面；`1.11.0` 還允許在 `models.json` 中為任意模型服務商宣告 `classifier` 與 `image` 型別模型供指令碼呼叫。
+
+**相關：** [MCP](#mcp) · [Tool Lazy Loading](#tool-lazy-loading) · [Pi 為什麼又接納了 MCP](/zh-TW/journey/pi-mcp-codemode) · [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
+
+## Virtual Model（虛擬模型） {#virtual-model}
+
+**人話解釋：** 給一個或多個底層真實模型起一個穩定的邏輯別名，讓個人或團隊在設定、指令碼和工作流裡引用這個名字，而不必把具體型號硬編碼到各處。
+
+**在 Pi 裡意味著什麼：** 個人或團隊可以在設定中自定義虛擬模型別名（例如定義團隊 `"default"` 別名指向當前主推模型，日後升級模型時只改一處對映）。需要特別注意：**Radius 早期提供的內建 `balanced` 虛擬模型已在 Pi `1.9.1` 中退役**，不要再照搬舊教學裡的 `balanced` 寫法，應直接選定具體模型或使用自己維護的別名。
+
+**相關：** [模型服務商](#模型服務商) · [Radius](#radius) · [Pi 可以使用哪些模型？](/zh-TW/reference/faq#which-models) · [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
+
+## Tool Lazy Loading（工具延遲載入 / `tool_search`） {#tool-lazy-loading}
+
+**人話解釋：** 不在開場就把幾十上百個工具的完整說明一次性塞進提示詞，而是等任務真正需要時，讓模型透過 `tool_search` 搜尋並按需載入對應工具。
+
+**在 Pi 裡意味著什麼：** 接入多個 MCP 伺服器或大量擴充工具時，全量工具定義會迅速擠佔上下文 Window 並破壞提示快取字首。Pi 允許將工具設定為延遲載入，只向模型暴露輕量搜尋入口 `tool_search`，找到後再載入具體工具，且在 `/resume` 和 `/reload` 後保持已載入狀態。它與 Codemode 的 `api()` 動態發現共同支撐了 Pi“小預設上下文 + 按需擴充”的設計。
+
+**相關：** [Tool / Tool Call](#tool-tool-call) · [MCP](#mcp) · [Codemode](#codemode) · [Pi 為什麼保持少量核心工具？](/zh-TW/reference/faq#why-few-tools)
+
+## Pi Durable {#pi-durable}
+
+**人話解釋：** 面向開發者的持久化 Agent 執行框架，把對話、工具呼叫和任務檢查點持續寫入儲存，程序崩潰或重啟後可以從斷點恢復。
+
+**在 Pi 裡意味著什麼：** Pi Durable（`@earendil-works/pi-durable`）是官方四產品家族中的持久化執行層，支援記憶體、SQLite、JSONL 等後端及 Cloudflare 等雲端持久化部署；Pi `1.11.0` 新增的 **Durable Codemode Parking** 還支援讓等待外部呼叫的 Codemode 指令碼掛起並在恢復後繼續。它面向長期執行的 Agent 應用開發，也是 Pi Roam 的底座，**不替代終端機裡的 Pi CLI**。
+
+**相關：** [Pi](#pi) · [Pi Roam](#pi-roam) · [Agent Runtime](#agent-runtime) · [Pi Durable 入門專篇](/zh-TW/guide/pi-durable)
+
+## Pi Roam {#pi-roam}
+
+**人話解釋：** Earendil 基於 Pi Durable 和實時同步引擎 Chord 構建的開源、Web 優先、支援多人協作的 Agentic OS。
+
+**在 Pi 裡意味著什麼：** Pi Roam 於 2026 年 12 月 21 日開放 Public Alpha，主打瀏覽器存取、多人共同參與同一持久化工作階段與跨裝置接續，當前公測版**不自帶執行時沙箱**。Earendil 官方明確表示 **Pi Roam 不會替代 Pi CLI**；對希望在本地建立可控工作流的初學者，依然應從 Pi CLI 入手。
+
+**相關：** [Pi Durable](#pi-durable) · [Pi Coding Agent](#pi-coding-agent) · [Pi CLI 和 Pi Roam 有什麼區別？](/zh-TW/reference/faq#pi-cli-vs-roam) · [Pi Roam 官方譯文](/zh-TW/translations/pi-roam)
+
+## Radius {#radius}
+
+**人話解釋：** Earendil 推出的可選付費服務，提供託管推理、會員額度、工作階段分享以及 Roaming / MCP 擴充能力。
+
+**在 Pi 裡意味著什麼：** 在 `/login` 清單頂部可以看到 Radius 入口，登入後底部狀態列會顯示 `(sub)`（會員訂閱）或 `(payg)`（按量計費）以提示計費模式。**Radius 完全可選**：Pi 本體保持 MIT 開源與模型中立，不使用 Radius 同樣可以透過官方 API Key、本地模型或受支援的訂閱方案完整使用 Pi。
+
+**相關：** [模型服務商](#模型服務商) · [Virtual Model](#virtual-model) · [登入清單頂部的 Radius 是什麼？](/zh-TW/reference/faq#what-is-radius) · [Radius 官方譯文](/zh-TW/translations/radius)
+
+## Gondolin {#gondolin}
+
+**人話解釋：** 基於 Linux 微虛擬機器（microVM）的輕量級沙箱環境，用來把 Agent 的命令執行與檔案存取真正限制在獨立作業系統邊界內。
+
+**在 Pi 裡意味著什麼：** Pi 在 `1.5.0` 移除了早期倉庫自帶的原生 `sandbox/` 示例，官方改推薦結合 **Gondolin** 等真正的系統級沙箱完成隔離。與只管“是否載入專案資源”的專案信賴或同程序權限外掛程式不同，Gondolin 為執行不可信專案、自動化指令碼和無人值守任務提供了作業系統層的硬隔離。
+
+**相關：** [專案信賴](#project-trust) · [專案信賴是不是沙箱？](/zh-TW/reference/faq#is-project-trust-a-sandbox) · [權限、隔離與驗收](/zh-TW/guide/safety) · [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
+
 ## 本頁依據與維護邊界
 
 - [Pi 官方網站](https://pi.dev/)
@@ -209,7 +292,8 @@ next:
 - [Pi 擴充功能](https://pi.dev/docs/latest/extensions)
 - [Pi 包](https://pi.dev/docs/latest/packages)
 - [Pi Security](https://pi.dev/docs/latest/security)
-- [什麼是代理框架？](/zh-TW/translations/what-is-a-harness)
+- [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
+- [什麼是代理框架？](/zh-TW/translations/what-is-a-harness) · [Radius 官方譯文](/zh-TW/translations/radius) · [Pi Roam 官方譯文](/zh-TW/translations/pi-roam)
 - [98 條推文學習目錄](/zh-TW/tweets/)
 
-本頁不維護模型清單、價格或短期外掛程式狀態。正文出現新概念時，先判斷它是否會反覆影響理解，再決定是否加入；第一版之外的候選詞不會為了湊齊 AI 百科而提前擴張。
+本頁不維護模型清單、價格或短期外掛程式狀態。正文與版本演進出現新概念時，先判斷它是否會反覆影響理解，再決定是否加入，不為了湊齊 AI 百科而盲目擴張。

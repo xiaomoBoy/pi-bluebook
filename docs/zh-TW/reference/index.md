@@ -43,12 +43,15 @@ FAQ、故障排查手冊與熱詞表會互相引用，並繼續連接主線課�
 
 | 能力 | 主題入口 | 先記住的一句話 |
 | --- | --- | --- |
+| Pi 四產品家族定位 | [Pi 家族與 CLI / Roam 區別](/zh-TW/reference/faq#pi-vs-pi-coding-agent) | Pi AI、Pi Durable、Pi CLI 與 Pi Roam 各有定位，[Roam 不替代 Pi CLI](/zh-TW/reference/faq#pi-cli-vs-roam) |
 | 固化方法與新增能力 | [技能（Skill）、擴充功能（Extension）與包（Package）](/zh-TW/guide/skills-extensions-packages) | 技能教它怎麼做，擴充功能給它新的執行能力 |
 | 選擇第三方擴充 | [外掛程式推薦](/zh-TW/plugins/) | 先確認需求和來源，只試一個最接近問題的外掛程式 |
 | 選擇不同 Agent 路線 | [Pi、OMP 與 Selesai Code](/zh-TW/reference/pi-forks) | 區分原版 Pi 與兩個獨立分支，按任務決定是否換工具 |
 | 多工分工 | [子代理（Subagent）](/zh-TW/guide/subagents) | 分工之後仍需統一證據和最終驗收 |
+| 跨程序持久化恢復 | [Pi Durable 入門專篇](/zh-TW/guide/pi-durable) | 面向崩潰恢復與長期執行應用，不替代日常 Pi CLI |
 | 安全地執行任務 | [權限、隔離與驗收](/zh-TW/guide/safety) | 成功返回不等於業務結果已經完成 |
 | 長時間執行 | [VPS 與長期任務](/zh-TW/guide/vps-and-long-running) | 先設計檢查點、恢復路徑和停止條件 |
+| 近期版本與升級遷移 | [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) | 速查 `1.5–1.11` 的 MCP、Codemode、主題與破壞性變化 |
 
 ## 操作入口
 
@@ -61,22 +64,34 @@ FAQ、故障排查手冊與熱詞表會互相引用，並繼續連接主線課�
 
 ## 常用命令速查
 
-下面只列主線實際使用的入口。普通終端機命令與 Pi 內部命令不要混輸。
+下面只列主線與日常排障實際使用的入口。普通終端機命令與 Pi 內部命令不要混輸。
 
 | 在哪裡輸入 | 命令 | 用途 |
 | --- | --- | --- |
-| 普通終端機 | `pi` | 在當前目錄啟動互動介面 |
+| 普通終端機 | `pi` | 在當前目錄啟動互動介面（Pi `1.0.0+` 預設全屏 TUI） |
 | 普通終端機 | `pi --version` | 檢視當前安裝版本 |
 | 普通終端機 | `pi update` | 只更新 Pi 本體 |
 | 普通終端機 | `pi update --models` | 只重新整理模型目錄 |
+| 普通終端機 | `pi auth login` / `logout` / `check` | 在普通終端機登入、退出或檢查模型服務商憑據狀態 |
+| 普通終端機 | `pi mcp add` / `list` / `login` | 新增、檢視或認證 MCP 伺服器 |
 | 普通終端機 | `pi list` | 檢視設定中登記的包 |
 | 普通終端機 | `pi -c` | 繼續當前專案最近工作階段 |
 | 普通終端機 | `pi -r` | 開啟當前專案工作階段選擇器 |
+| 普通終端機 | `pi --tui-mode regular` | 退出全屏模式，回到傳統終端機滾動輸出 |
+| 普通終端機 | `pi --tools +name,-name` | 在預設工具集上增減工具（如 `--tools +codemode,-write`） |
+| 普通終端機 | `pi --exclude-tools <模式>` | 按名稱或通配排除指定工具（如 `--exclude-tools 'mcp__*'`） |
+| 普通終端機 | `pi --no-mcp` | 本次執行不連接任何 MCP 伺服器 |
+| 普通終端機 | `pi --agent-dir <目錄>` | 指定獨立使用者設定與認證目錄，便於隔離實驗 |
+| 普通終端機 | `pi --approve` | 啟動時直接信賴當前專案的專案級資源（需先審查專案） |
 | 普通終端機 | `pi --no-extensions -e ./file.ts` | 忽略自動發現的擴充功能，只顯式載入一個檔案 |
 | 普通終端機 | `pi --no-skills --skill ./SKILL.md` | 忽略自動發現的技能，只顯式載入一個檔案 |
-| Pi 編輯區 | `/login` | 管理模型服務認證 |
+| Pi 編輯區 | `/login` | 管理模型服務認證（訂閱、API Key 及可選 Radius） |
 | Pi 編輯區 | `/logout` | 清除選定模型服務商的本地憑據 |
 | Pi 編輯區 | `/model` | 選擇當前模型 |
+| Pi 編輯區 | `/settings` | 開啟互動式設定選單（主題、全屏模式、啟動顯示等） |
+| Pi 編輯區 | `/mcp` | 檢視並管理當前 MCP 伺服器連接狀態 |
+| Pi 編輯區 | `/session` | 檢視當前工作階段檔案、ID、訊息數、Token 與估算費用 |
+| Pi 編輯區 | `/share` | 分享當前工作階段（按設定可選 Gist 或 Radius） |
 | Pi 編輯區 | `/name 名稱` | 設定工作階段顯示名 |
 | Pi 編輯區 | `/resume` | 瀏覽並切換工作階段 |
 | Pi 編輯區 | `/tree` | 在當前工作階段樹中選擇節點 |
@@ -87,17 +102,26 @@ FAQ、故障排查手冊與熱詞表會互相引用，並繼續連接主線課�
 
 包管理命令輸入在普通終端機：`pi install <來源>` 安裝，`pi list` 檢視，`pi config` 啟用或停用資源，`pi remove <來源>` 移除。包可能包含可執行擴充功能與會引導 Agent 執行操作的技能；看不清來源和完整內容時不要安裝。
 
-命令行為會隨版本變化；本表核驗於 2026-09-09。遇到不一致時先執行 `pi --help`，再查 [Using Pi](https://pi.dev/docs/latest/usage) 和對應專題頁。
+命令行為會隨版本變化；本表核驗於 **2026-12-23 · Pi 1.11.0**。遇到不一致時先執行 `pi --help`，再查 [Using Pi](https://pi.dev/docs/latest/usage)、[Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)和對應專題頁。
 
 ## 檔案與設定位置
 
 | 位置 | 作用 | 邊界 |
 | --- | --- | --- |
-| `~/.pi/agent/` | 使用者級認證、設定、工作階段與資源 | 可能包含憑據和私人工作階段，不要上傳 |
+| `~/.pi/agent/` | 使用者級認證、設定、工作階段與資源（可用 `--agent-dir` 覆蓋） | 可能包含憑據和私人工作階段，不要上傳 |
+| `~/.pi/agent/mcp.json` | 使用者級 MCP 伺服器設定 | 僅接入可信伺服器；OAuth 憑據儲存在使用者設定目錄 |
 | `.pi/` | 當前專案的設定、擴充功能、技能等 | 專案資源受專案信賴（Project Trust）控制 |
+| `.pi/mcp.json` | 專案級 MCP 伺服器設定（也可啟用或停用使用者級伺服器） | 受專案信賴控制，接入前先審查命令與地址 |
 | `.agents/skills/` | 可被多個 Agent 工具發現的專案技能 | 專案級資源，需要先審查來源 |
 | `AGENTS.md`、`CLAUDE.md` | 專案上下文說明 | 預設載入不受拒絕專案信賴保護，可用 `--no-context-files` 關閉 |
-| `docs/public/` | 本藍皮書站點的公開下載材料 | 構建後複製到網站根路徑，不放憑據 |
+
+Pi 官方提供 5 份 JSON Schema，可在對應設定檔案首行加入 `"$schema"` 以在編輯器中啟用補全和校驗：
+
+- `https://pi.dev/schemas/settings.schema.json`（`settings.json`）
+- `https://pi.dev/schemas/models.schema.json`（`models.json`）
+- `https://pi.dev/schemas/keybindings.schema.json`（`keybindings.json`）
+- `https://pi.dev/schemas/theme.schema.json`（自定義主題；Pi `1.2.0` 起啟動時也會按此校驗）
+- `https://pi.dev/schemas/mcp.schema.json`（`mcp.json`；Pi `1.8.0` 起提供）
 
 ## 故障排查順序
 
@@ -117,13 +141,14 @@ FAQ、故障排查手冊與熱詞表會互相引用，並繼續連接主線課�
 
 ## 延伸閱讀
 
-官方授權譯文不是主線課程。它們按本版目錄作為獨立專區保留，從對應章節進入，用原作者的完整文章進一步解釋一個機制：
+版本更新與官方授權譯文不是主線課程，但適合在學完對應模組後進一步核對機制與最新演進：
 
+- 瞭解近期版本變化：[Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) · [Pi 四產品家族定位（FAQ）](/zh-TW/reference/faq#pi-vs-pi-coding-agent)
 - 學完第 7 課後：[無法隨身帶走的工作階段](/zh-TW/translations/session-portability)
 - 學完第 8 課後：[Pi 中的壓縮機制](/zh-TW/translations/compaction-in-pi)
 - 學完第 9 課後：[Agent 中的提示快取](/zh-TW/translations/prompt-caching)
 
-[檢視全部官方授權譯文](/zh-TW/translations/)
+[檢視全部官方授權譯文](/zh-TW/translations/) · [檢視全部版本更新](/zh-TW/releases/)
 
 ::: tip 怎麼使用參考手冊
 先用搜尋或上面的主題索引定位問題；需要建立完整理解時，再沿著頁面頂部的課程歸屬回到對應章節。

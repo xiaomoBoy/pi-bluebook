@@ -22,9 +22,9 @@ description: 面向中文初學者的 Pi Coding Agent 系統教學，從安裝�
       <p class="bluebook-edition__label">CURRENT EDITION</p>
       <dl>
         <div><dt>主線課程</dt><dd>14 課</dd></div>
-        <div><dt>學習模組</dt><dd>5 個</dd></div>
-        <div><dt>學習檔案</dt><dd>98 篇</dd></div>
-        <div><dt>當前版次</dt><dd>2026 開放版</dd></div>
+        <div><dt>配套案例</dt><dd>11 項</dd></div>
+        <div><dt>授權譯文</dt><dd>20 篇</dd></div>
+        <div><dt>核驗基線</dt><dd>Pi 1.11.0</dd></div>
       </dl>
       <p class="bluebook-edition__note">網站與原創內容採用 MIT License</p>
     </aside>
@@ -76,13 +76,13 @@ description: 面向中文初學者的 Pi Coding Agent 系統教學，從安裝�
       <a class="bluebook-map__item" href="/zh-TW/translations/">
         <span>06 · AUTHORIZED TRANSLATIONS</span>
         <h3>授權譯文</h3>
-        <p>經 Earendil 授權釋出的十四篇完整中文譯文，保留原文資訊、授權宣告與圖片署名。</p>
+        <p>經 Earendil 授權釋出的二十篇完整中文譯文，保留原文資訊、授權宣告與圖片署名。</p>
         <b>進入譯文專區 →</b>
       </a>
     </div>
     <aside class="bluebook-notes-strip">
       <span>AUTHOR'S NOTES</span>
-      <p><strong>小墨同學札記</strong>保留 98 條推文、個人感悟和判斷變化。它是藍皮書的素材檔案，不替代經過核驗的教學。</p>
+      <p><strong>小墨同學札記</strong>保留已定稿的 2026.08–09 原始探索推文檔案、個人串讀與導讀。它是素材與思考記錄，不替代主線核驗教學。</p>
       <a href="/zh-TW/journey/">閱讀札記 →</a>
     </aside>
   </section>
@@ -153,10 +153,11 @@ description: 面向中文初學者的 Pi Coding Agent 系統教學，從安裝�
       <article class="bluebook-module bluebook-module--wide">
         <div class="bluebook-module__number">05</div>
         <div class="bluebook-module__body">
-          <p class="bluebook-module__meta">MODULE FIVE · 2 LESSONS + CAPSTONE</p>
+          <p class="bluebook-module__meta">MODULE FIVE · 2 LESSONS + ELECTIVE + CAPSTONE</p>
           <h3>建立穩定工作流</h3>
           <ol>
             <li><a href="/zh-TW/guide/vps-and-long-running"><span>13</span>長時間任務與 VPS</a></li>
+            <li><a href="/zh-TW/guide/pi-durable"><span>選學</span>Pi Durable 持久化框架入門</a></li>
             <li><a href="/zh-TW/guide/safety"><span>14</span>權限、隔離與驗收</a></li>
             <li><a href="/zh-TW/cases/graduation-project"><span>結課</span>CASE 08 · 畢業專案</a></li>
           </ol>

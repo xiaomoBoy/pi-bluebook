@@ -23,7 +23,9 @@ Pi 是組織執行過程的代理框架（Agent Harness）。模型負責判斷�
 
 ## 先看完整執行鏈
 
-![Pi 從一條 Prompt 到一次完整 Agent Loop：Pi 從當前工作階段組裝上下文，呼叫模型；模型可以反覆呼叫工具並讀取結果，最後回覆使用者並把過程寫回工作階段；上下文過長時才進入壓縮。](/images/diagrams/pi-agent-loop.svg)
+<div class="concept-diagram"><img src="/images/diagrams/pi-agent-loop.svg" alt="Pi 從一條 Prompt 到一次完整 Agent Loop：Pi 從當前工作階段組裝上下文，呼叫模型；模型可以反覆呼叫工具並讀取結果，最後回覆使用者並把過程寫回工作階段；上下文過長時才進入壓縮。" loading="lazy"></div>
+
+*圖解：手機閱讀時可左右滑動圖片，或[開啟原圖](/images/diagrams/pi-agent-loop.svg)放大檢視。*
 
 圖裡最重要的不是箭頭數量，而是中間那一圈：
 
@@ -171,10 +173,10 @@ Pi 把 Tool Result 加入訊息歷史，再次呼叫模型。模型此時可以�
 ### 本篇依據
 
 - [Pi SDK：System Prompt、Tools、技能與上下文 Files](https://pi.dev/docs/latest/sdk)
-- [Pi Agent Core：帶 Tool Call 的事件序列](https://github.com/badlogic/pi-mono/tree/main/packages/agent)
+- [Pi Agent Core：帶 Tool Call 的事件序列](https://github.com/earendil-works/pi/tree/main/packages/agent)
 - [Pi 擴充功能：Agent Loop 前後的事件與上下文調整](https://pi.dev/docs/latest/extensions)
 - [Pi 技能：按需載入與漸進披露](https://pi.dev/docs/latest/skills)
 - [Pi 工作階段](https://pi.dev/docs/latest/sessions)
 - [Pi 壓縮](https://pi.dev/docs/latest/compaction)
 
-以上動態行為核驗於 2026-09-11。Pi 的資源載入、事件和壓縮機制可能繼續更新，以官方 Latest 文件和對應原始碼為準。
+以上動態行為複核於 2026-12-23（Pi `1.11.0`）。Pi 的資源載入、事件和壓縮機制可能繼續更新，以官方 Latest 文件和對應原始碼為準。

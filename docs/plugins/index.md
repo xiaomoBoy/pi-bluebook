@@ -13,9 +13,13 @@ next:
 
 # Pi 插件推荐
 
+::: warning Pi 1.0–1.11 兼容性提醒
+Pi 在 `1.0` 引入默认全屏 TUI，并在 `1.2`（`before_agent_start` / `isIdle()` / 主题 Schema 校验）、`1.5`（`pi-schema`）、`1.6`（`Component.render()` 只读数组）、`1.8`（`getShellConfig()`）与 `1.10`（`reachesTools`）包含 Extension API 破坏性变更。**发布于 `1.0` 之前且长期未更新的社区插件，可能出现渲染错位或加载报错**；启用全局安装前，请先在隔离会话（如 `pi --agent-dir /tmp/pi-plugin-test -e npm:包名`）中验证兼容当前版本。变更详情见[Pi 1.2–1.4 更新要点](/releases/pi-1-4)与[Pi 1.5–1.11 更新要点](/releases/pi-1-11)。
+:::
+
 我的推文里陆续提到过很多 Pi 插件。把它们放在一起以后，最重要的结论并不是“都值得安装”，而是：**先说清楚自己缺什么，再只试一个最接近需求的插件。**
 
-这一页把[推文档案](/tweets/04-skills-extensions)里的零散推荐重新整理，并在 2026 年 9 月 23 日重新核对项目来源、安装入口和主要风险。Pi 的 Package 目录变化很快，因此这里给出的是带核验日期的选择地图，不是永久排名或必装清单。
+这一页把[推文档案](/tweets/04-skills-extensions)里的零散推荐重新整理，并在 **2026-12-23 · Pi 1.11.0** 基线下复核兼容边界与生态线索。**本页定位为选型标尺与已核验范例，不维护全量插件横向榜单**（各社区 Package 的具体版本号以对应条目注明的核对日期和上游仓库为准）。
 
 ::: warning 安装第三方 Package 前先看源码
 Pi Package 可以在当前用户权限下执行代码。名字里带 `safe`、`permission` 或 `sandbox`，也不代表它天然可信。先确认仓库和维护者，再看源码、依赖与权限；来源不明确的旧推荐，本页不提供安装命令。
@@ -210,13 +214,32 @@ pi -e npm:remote-pi
 
 ### 子 Agent：最后再装
 
-子 Agent 可以把探索、实现或审阅放进独立上下文，也可以并行执行任务。社区里存在多个名称相近但接口、调度方式和持久化能力不同的实现；它们还会产生额外模型调用，可能使用与你主会话不同的默认模型。
+子 Agent 可以把探索、实现或审阅放进独立上下文，也可以并行执行任务。Pi 核心不内置子 Agent；社区里存在多个接口、调度方式和持久化能力不同的实现，它们还会产生额外模型调用，并可能使用与你主会话不同的默认模型。
 
-- 一个当前仍活跃的方案：[tintinweb/pi-subagents](https://github.com/tintinweb/pi-subagents)
-- 适合：可以独立描述、独立验收、并行处理确实能缩短时间的子任务。
-- 不适合：第一次任务、范围模糊的“把整个项目做好”、尚未理解模型费用与会话上下文时。
+以下 4 个社区子 Agent 扩展与第 12 课[怎样选择子 Agent 扩展](/guide/subagents#choose-subagents)保持同步（仓库与版本快照核对于 **2026-10-12**，均为非官方项目，安装前请回原仓库复核是否兼容 `Pi 1.11.0`）：
 
-安装任何子 Agent 前，必须先确认四件事：它默认调用哪个 Provider 和模型；是否允许后台运行；子任务能使用哪些工具；失败或中止后怎样找到实际产物。蓝皮书会在[子 Agent 如何分工](/guide/subagents)继续讲职责拆分，而不是在本页给出一个无条件的“必装”答案。
+| 项目 | 路线与安装线索 | 适合场景与边界 |
+| --- | --- | --- |
+| [badlogic/pi-subagent](https://github.com/badlogic/pi-subagent) | 私有包，无公开 npm 版；按 README 源码克隆与 CLI 软链安装（需 Node.js 22.19 与 tmux），仓库未附开源许可 | 适合习惯 tmux、想直接观察子会话的人；不支持嵌套，使用前核对授权 |
+| [nicobailon/pi-subagents](https://github.com/nicobailon/pi-subagents) | MIT；`pi install npm:pi-subagents@0.77.0`（第 12 课已完成一次前台最小委派复现） | 适合需要 reviewer、scout、oracle 等预设角色与前后台委派的人；核对各角色默认模型与后台行为 |
+| [tintinweb/pi-subagents](https://github.com/tintinweb/pi-subagents) | MIT；`pi install npm:@tintinweb/pi-subagents@0.20.0`（要求 Pi `1.1.0+`） | 适合迁移 Claude Code 式 Agent 工作流的人；嵌套默认关闭，子项工具限制需逐项配置 |
+| [pi-subagent-manager](https://github.com/championswimmer/pi-subagent-manager) | MIT；`pi install npm:pi-subagent-manager@0.25.0`（要求 Pi `0.99.2+`、Node.js 22.19） | 适合需要路径树、嵌套与暂停恢复的人；共享工作目录与系统权限，工具策略不是沙箱 |
+
+- **适合：** 可以独立描述、独立验收、并行处理确实能缩短时间的子任务。
+- **不适合：** 第一次任务、范围模糊的“把整个项目做好”、尚未理解模型费用与会话上下文时。
+- **费用统计提示（Pi `1.8.0+`）：** Pi `1.8.0` 为 Extension 新增了 `pi.appendUsage()`，支持子 Agent 扩展把子任务消耗的 Token 和费用准确汇总到主会话状态栏，减少“子任务跑完却漏算费用”的盲区（是否已接入该接口以各扩展最新版本为准）。
+
+安装任何子 Agent 前，必须先确认四件事：它默认调用哪个 Provider 和模型；是否允许后台运行；子任务能使用哪些工具；失败或中止后怎样找到实际产物。一次只装一个，多个扩展可能争用 `/agents` 等命令。完整分工方法与最小复现记录见[子 Agent 如何分工](/guide/subagents#choose-subagents)。
+
+## 官方仓库与 Earendil 配套扩展参考
+
+除社区插件外，Earendil 官方组织（`earendil-works`）下也维护了若干配套扩展，适合熟悉 Pi `1.x` 扩展机制后作为参考来源：
+
+- [`earendil-works/pi-claude-code`](https://github.com/earendil-works/pi-claude-code)：面向希望兼容或迁移部分 Claude Code 交互习惯的官方配套扩展。
+- [`earendil-works/pi-voice`](https://github.com/earendil-works/pi-voice)：为 Pi 增加语音交互能力的官方配套扩展。
+- [`earendil-works/pi-demo`](https://github.com/earendil-works/pi-demo)：用于演示与录制 Pi 工作流的官方配套扩展。
+
+这些仓库同样以当前用户权限运行，不自动等同于初学者必装项；试用前请先阅读各自仓库 README、版本兼容要求与外部依赖，并按文末的“先隔离临时加载、再小范围验收”五步法执行。
 
 ## 推文提过，但暂不提供安装命令
 
@@ -249,7 +272,7 @@ Pi Desktop、Pi Web、`pi-mobile`、Steel Browser，以及 `tmux + Tailscale + P
 | 浏览器与网页 | `pi-browser-harness`、`pi-agent-browser-native`、`pi-chrome`、`pi-browser-cdp-extension`、`pi-web-access` | 三个浏览器 Extension 已分路线整理；后两个暂作历史线索 |
 | 规划、子 Agent 与工作流 | `pi-plan-mode`、`pi-subagents`、Plannotator、`pi-autoresearch`、`pi-extension-doctor` | Plan Mode 与 Plannotator 已分轻重路线；子 Agent 只给进阶候选和安装前检查 |
 | 远程控制 | `remote-pi`、`pi-telegram`、Pi Web、`pi-mobile`、官方 SSH Extension | 只把 `remote-pi` 作为实验性 Package；其余按客户端或远程方案另行整理 |
-| 上下文压缩 | `pi-smart-compact`、`pi-context`、`pi-press`、Hypa | 保留在[上下文推文](/tweets/03-sessions-context)中，之后单开横向实测 |
+| 上下文压缩 | `pi-smart-compact`、`pi-context`、`pi-press`、Hypa | 保留在[上下文推文](/tweets/03-sessions-context)中作检索线索；本页不维护全量插件横向榜单 |
 | 长期记忆 | `pi-memory`、`pi-hermes-memory`、`pi-honcho`、`pi-hindsight` | 属于高影响能力，暂不依据功能描述直接推荐安装 |
 | 安全与权限 | `@gotgenes/pi-permission-system`、`safe-coder`、`pi-permission-gate`、`pi-protected-paths`、`pi-sandbox`、`pi-permission-modes` | 只确认前者当前来源；其余名字继续作为历史线索，不依据旧推文安装 |
 | 有趣与专业软件 | `pi-arcade`、`pi-unity` | 保留为生态案例，不列入初学者首装清单 |
@@ -276,10 +299,12 @@ pi remove npm:pi-footer
 
 ## 我会怎样继续维护这份清单
 
-项目是否仍在维护、安装字符串和依赖都可能变化。本页当前来源最后核验于 **2026 年 9 月 23 日**。每次更新时，我会分别记录：
+项目是否仍在维护、安装字符串和依赖都可能变化。本页基线与生态指针最后复核于 **2026-12-23 · Pi 1.11.0**（其中单款社区 Package 的初次来源核对日期见上文各节与[子 Agent 如何分工](/guide/subagents#choose-subagents)）。
+
+**维护边界：** 本页定位为**选型标尺与已核验范例，不维护全量插件横向榜单**，也不追逐所有未实测的新插件。每次校订时，只分别更新三件事：
 
 - **推文实践判断**：当时为什么推荐、解决了什么问题。
-- **当前来源核验**：仓库是否唯一、安装方式是否仍有效、最近是否维护。
-- **蓝皮书建议**：今天更适合谁、应当怎样试、什么情况下不要装。
+- **当前来源与版本边界**：仓库是否唯一、是否存在 `Pi 1.0–1.11` 破坏性 API 兼容风险。
+- **蓝皮书建议**：今天更适合谁、应当怎样先隔离试用、什么情况下不要装。
 
-这样，推文保留真实时间线，推荐页则负责给出当前可执行的选择。
+这样，推文保留真实时间线，推荐页则负责给出当前可执行的选择框架。

@@ -138,7 +138,7 @@ next:
 >
 > Apodex 1.1 在线工作台已经上线。注册新用户有 credits，可以上传自己的文档、数据或表格跑一次。API 平台目前免费两周。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -168,7 +168,7 @@ next:
 >
 > 现在Apodex API 平台目前限免两周，感兴趣的可以自己去体验一下，链接我放评论区了
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -190,7 +190,7 @@ next:
 >
 > 这种没有唯一标准答案的问题，很适合拿来测试 Pi Sub-agent 和 Apodex 1.1 的组合。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -224,7 +224,7 @@ next:
 >
 > 这也是我现在越来越喜欢 Pi 的地方。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -266,7 +266,7 @@ next:
 >
 > 这个方向可能就是我正在寻找的破局之道，动态分配任务和模型，虽然复杂，但是又便宜又高效。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 

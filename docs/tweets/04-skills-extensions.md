@@ -197,7 +197,7 @@ next:
 >
 > 装再多 Extension，也不如先把几个真正会反复用的 Skill 用明白。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -265,7 +265,7 @@ next:
 >
 > Pi的功能是真的研究不完，总能在社区和官方找到一些有趣的实现，其实以前我也想过怎么把自己的Agent分享出去，没想到官方已经内置了。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -307,7 +307,7 @@ next:
 >
 > 世界上没有两片一模一样的雪花，动手自己玩一玩吧，我想你也会觉得有趣的
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -327,7 +327,7 @@ next:
 > 先复用现有代码，少生成一堆新文件。
 > Pi
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -373,7 +373,7 @@ next:
 >
 > 不要觉得这事情很基础，但是它真的很重要👍🏻
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -425,7 +425,7 @@ next:
 >
 > 功能可以很多，常驻必须很少。玩 Pi 玩到后面，推荐清单没有卸载清单值钱。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -447,7 +447,7 @@ next:
 >
 > 1、一件事一条 Session
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -474,7 +474,7 @@ next:
 >
 > 最主要 8 月底更还在更新，基本上把我需要的功能都加上了，能用一个插件搞定，就不会多装另一个插件。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -506,7 +506,7 @@ next:
 >
 > 整体下来我感觉效果非常的好，下面有演示的视频可以看一下。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 

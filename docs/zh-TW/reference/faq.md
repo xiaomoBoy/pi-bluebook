@@ -1,6 +1,6 @@
 ---
 title: Pi 常見問題 FAQ
-description: 集中回答初學者最常問的 20 個 Pi 問題，並連接到熱詞解釋、主線課程和官方資料。
+description: 集中回答初學者最常問的 23 個 Pi 問題，覆蓋 Pi 四產品家族、CLI 與 Roam、Radius、全屏模式、MCP/Codemode 與安全邊界，並連接到熱詞表、主線課程和官方資料。
 prev:
   text: 參考手冊
   link: /zh-TW/reference/
@@ -15,41 +15,44 @@ next:
 
 這裡優先給結論，不在同一頁複製一遍完整教學。找到與你相同的問題後，先讀短答，再沿“繼續閱讀”進入對應熱詞或課程。
 
-涉及 Pi 產品、工具、模型服務商（Provider）、權限和版本行為的回答核驗於 **2026-09-11**。實際介面與本頁不一致時，以 [Pi 最新官方文件](https://pi.dev/docs/latest) 和你本機 `pi --help` 為準。
+涉及 Pi 產品家族、工具、模型服務商（Provider）、MCP/Codemode、權限和版本行為的回答核驗於 **2026-12-23 · Pi 1.11.0**。實際介面與本頁不一致時，以 [Pi 最新官方文件](https://pi.dev/docs/latest) 和你本機 `pi --help` 為準。
 
 ## 快速查詢
 
-### 認識 Pi
+### 認識 Pi 與產品家族
 
 1. [Pi 到底是什麼？](#what-is-pi)
-2. [Pi 和 Pi Coding Agent 有什麼區別？](#pi-vs-pi-coding-agent)
-3. [Pi 和 Claude Code、Codex 有什麼區別？](#pi-vs-other-agents)
-4. [代理框架（Agent Harness）到底是什麼？](#what-is-agent-harness)
-5. [Pi 為什麼設計得這麼簡單？](#why-pi-is-minimal)
-6. [Pi 為什麼保持少量核心工具？](#why-few-tools)
+2. [Pi 和 Pi Coding Agent 有什麼區別？Pi 家族有哪些產品？](#pi-vs-pi-coding-agent)
+3. [Pi CLI 和 Pi Roam 有什麼區別？Roam 出來了還要學 Pi CLI 嗎？](#pi-cli-vs-roam)
+4. [Pi 和 Claude Code、Codex 有什麼區別？](#pi-vs-other-agents)
+5. [代理框架（Agent Harness）到底是什麼？](#what-is-agent-harness)
+6. [Pi 為什麼設計得這麼簡單？](#why-pi-is-minimal)
+7. [Pi 為什麼保持少量核心工具？](#why-few-tools)
+8. [為什麼 Pi 啟動後佔滿整個終端機螢幕（Fullscreen TUI），想回到傳統滾動輸出怎麼辦？](#fullscreen-tui-mode)
 
 ### 模型、成本與本地執行
 
-7. [Pi 自帶模型嗎？](#does-pi-include-models)
-8. [Pi 可以使用哪些模型？](#which-models)
-9. [本地 Agent 和本地模型是一回事嗎？](#local-agent-vs-local-model)
-10. [為什麼說 Pi 比較省 Token？](#why-pi-uses-fewer-tokens)
-11. [Pi 的快取命中率為什麼經常比較高？](#why-cache-hit-is-high)
+9. [Pi 自帶模型嗎？](#does-pi-include-models)
+10. [Pi 可以使用哪些模型？](#which-models)
+11. [登入清單頂部的 Radius 是什麼？不用 Radius 能用 Pi 嗎？](#what-is-radius)
+12. [本地 Agent 和本地模型是一回事嗎？](#local-agent-vs-local-model)
+13. [為什麼說 Pi 比較省 Token？](#why-pi-uses-fewer-tokens)
+14. [Pi 的快取命中率為什麼經常比較高？](#why-cache-hit-is-high)
 
 ### 工作階段與上下文
 
-12. [上下文（Context）和工作階段（Session）有什麼區別？](#context-vs-session)
-13. [上下文 Window 滿了會發生什麼？](#context-window-full)
-14. [壓縮（Compaction）會把以前的聊天記錄刪掉嗎？](#does-compaction-delete-history)
-15. [Pi 有長期記憶嗎？](#does-pi-have-long-term-memory)
+15. [上下文（Context）和工作階段（Session）有什麼區別？](#context-vs-session)
+16. [上下文 Window 滿了會發生什麼？](#context-window-full)
+17. [壓縮（Compaction）會把以前的聊天記錄刪掉嗎？](#does-compaction-delete-history)
+18. [Pi 有長期記憶嗎？](#does-pi-have-long-term-memory)
 
 ### 擴充與安全
 
-16. [技能（Skill）、擴充功能（Extension）和包（Package）有什麼區別？](#skill-extension-package)
-17. [技能和 MCP 應該怎麼選？](#skill-vs-mcp)
-18. [擴充功能是不是裝得越多越好？](#more-extensions-better)
-19. [Pi 安裝第三方外掛程式安全嗎？](#are-third-party-packages-safe)
-20. [專案信賴（Project Trust）是不是沙箱？](#is-project-trust-a-sandbox)
+19. [技能（Skill）、擴充功能（Extension）和包（Package）有什麼區別？](#skill-extension-package)
+20. [技能和 MCP 應該怎麼選？](#skill-vs-mcp)
+21. [擴充功能是不是裝得越多越好？](#more-extensions-better)
+22. [Pi 安裝第三方外掛程式安全嗎？](#are-third-party-packages-safe)
+23. [專案信賴（Project Trust）是不是沙箱？](#is-project-trust-a-sandbox)
 
 ## Pi 到底是什麼？ {#what-is-pi}
 
@@ -57,21 +60,40 @@ next:
 
 它負責把模型、工具、工作階段、上下文和工作目錄連接起來，讓模型能夠讀取檔案、執行命令並持續處理任務。真正完成推理的是你透過模型服務商接入的模型；Pi 負責組織這套工作過程。
 
-![Pi 把使用者目標連接到模型、工具、專案檔案和工作階段，並負責組織整個工作過程。](/images/diagrams/pi-harness-overview.svg)
+<div class="concept-diagram"><img src="/images/diagrams/pi-harness-overview.svg" alt="Pi 把使用者目標連接到模型、工具、專案檔案和工作階段，並負責組織整個工作過程。" loading="lazy"></div>
 
-*圖解：模型負責判斷，Pi 負責把判斷變成可執行、可儲存、可驗收的工作。*
+*圖解：模型負責判斷，Pi 負責把判斷變成可執行、可儲存、可驗收的工作。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/pi-harness-overview.svg)放大檢視。*
 
 **繼續閱讀：** [Pi](/zh-TW/reference/glossary#pi) · [代理框架](/zh-TW/reference/glossary#agent-harness) · [導論：為什麼讀這本書](/zh-TW/guide/introduction)
 
 ## Pi 和 Pi Coding Agent 有什麼區別？ {#pi-vs-pi-coding-agent}
 
-**短答：日常口語裡的“Pi”常指你開啟的終端機程式；說到原始碼結構時，Pi 是整個專案，Pi Coding Agent 才是我們實際安裝的應用，底層的 Pi Agent Core 是它依賴的元件。**
+**短答：日常口語裡的“Pi”常指你在終端機裡執行的 Pi CLI（即 Pi Coding Agent）；放在官方生態裡，Pi 已經發展為包含四款產品的 Pi Family，而原始碼層面 Pi Coding Agent 則是構建在底層包之上的完整終端機應用。**
 
-[官方倉庫](https://github.com/earendil-works/pi#all-packages)把這些包分開列出：`@earendil-works/pi-agent-core` 負責 Agent 迴圈、工具呼叫和狀態管理；`@earendil-works/pi-ai` 提供模型介面，`@earendil-works/pi-tui` 提供終端機介面元件。`@earendil-works/pi-coding-agent` 在這些底層元件之上，提供 `pi` 命令、內建檔案與命令工具、工作階段，以及載入技能、擴充功能等資源的完整使用入口。[官方安裝說明](https://pi.dev/docs/latest/quickstart)讓普通使用者安裝的就是這個 Coding Agent 包。以上包關係核驗於 **2026 年 9 月 14 日**。
+截至 **2026-12-23 · Pi 1.11.0**，Earendil 確立了官方**四產品 Pi 家族**：
 
-因此，**Pi Coding Agent 不等於單獨的 `pi-agent-core` 包**；它也不是“先裝核心，再手動裝幾個第三方外掛程式”才能拼出的產品。擴充和技能可以後來按需新增。閱讀本書的操作步驟時，“啟動 Pi”指執行已安裝的 Pi Coding Agent；只有討論架構或開發 SDK 時，才需要把核心包和終端機應用分開。
+- **Pi AI**（`@earendil-works/pi-ai`）：統一的多廠商模型 API 與推理適配層。
+- **Pi Durable**（`@earendil-works/pi-durable`）：面向開發者的持久化 Agent 執行框架，支援任務檢查點與崩潰恢復。
+- **Pi CLI**（即 **Pi Coding Agent**，`@earendil-works/pi-coding-agent`）：在底層 `@earendil-works/pi-agent-core`、`@earendil-works/pi-ai`、`@earendil-works/pi-tui` 之上提供 `pi` 命令、內建工具、工作階段與資源載入的完整終端機應用，也是[官方快速開始](https://pi.dev/docs/latest/quickstart)和本藍皮書核心深寫的物件。
+- **Pi Roam**：基於 Pi Durable 與 Chord 構建的開源、Web 優先、多人協作 Agentic OS。
 
-**繼續閱讀：** [Pi Coding Agent](/zh-TW/reference/glossary#pi-coding-agent) · [安裝 Pi](/zh-TW/guide/install-pi) · [Pi 官方倉庫](https://github.com/earendil-works/pi)
+<div class="concept-diagram"><img src="/images/diagrams/pi-family-ecosystem.svg" alt="Pi 四產品家族：Pi AI、Pi Durable、Pi CLI 與 Pi Roam 的關係與藍皮書位置" loading="lazy"></div>
+
+*圖解：Pi 四產品家族的分層關係與藍皮書聚焦範圍。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/pi-family-ecosystem.svg)放大檢視。*
+
+因此，**Pi Coding Agent（Pi CLI）不等於單獨的 `pi-agent-core` 包**，也不是“先裝核心再手拼一堆第三方外掛程式”才能用的半成品；技能和擴充功能可以後續按需加入。閱讀本書操作步驟時，“啟動 Pi”均指執行已安裝的 Pi CLI；討論架構、SDK 或家族產品邊界時，再按上面的四層區分。
+
+**繼續閱讀：** [Pi Coding Agent](/zh-TW/reference/glossary#pi-coding-agent) · [Pi CLI 與 Pi Roam 的區別](#pi-cli-vs-roam) · [安裝 Pi](/zh-TW/guide/install-pi) · [Pi 官方倉庫](https://github.com/earendil-works/pi)
+
+## Pi CLI 和 Pi Roam 有什麼區別？Roam 出來了還要學 Pi CLI 嗎？ {#pi-cli-vs-roam}
+
+**短答：要學。Pi CLI 是本地終端機裡的極簡代理框架，Pi Roam 是基於 Pi Durable 的多人 Web 工作空間；Earendil 官方已明確說明 Pi Roam 不會取代 Pi CLI。**
+
+Pi Roam 於 **2026 年 12 月 21 日**開放 Public Alpha，底層建立在 **Pi Durable** 與實時同步引擎 **Chord** 之上，面向瀏覽器存取、多人實時協作與持久化長工作階段場景；當前公測版**不自帶執行時沙箱**，API 與互動也仍在快速演進。
+
+對大多數想掌握可控 Agent 工作流的初學者與開發者而言，**Pi CLI** 依然是成本最低、邊界最清晰的起點：目錄範圍、工具權限、工作階段樹、上下文壓縮與外部驗收都在本機透明可見。先在 Pi CLI 上把基本功跑穩，再根據需要了解 Pi Durable 和 Pi Roam 會順暢得多。
+
+**繼續閱讀：** [Pi Roam 官方譯文](/zh-TW/translations/pi-roam) · [Pi Durable 入門專篇](/zh-TW/guide/pi-durable) · [Pi Roam](/zh-TW/reference/glossary#pi-roam) · [凡例與本版範圍](/zh-TW/guide/edition-2026)
 
 ## Pi 和 Claude Code、Codex 有什麼區別？ {#pi-vs-other-agents}
 
@@ -101,9 +123,19 @@ Pi 把核心保持小，讓使用者按真實需求選擇模型、工具和工�
 
 **短答：少量預設工具讓基礎工作流更容易理解，也減少模型每輪需要選擇和處理的工具說明。**
 
-Pi 當前內建 `read`、`bash`、`edit`、`write`、`grep`、`find`、`ls` 等工具，其中最常被概括的是讀、寫、編輯和執行命令四類核心能力；Windows 還會出現 PowerShell 入口。不要把“預設簡潔”寫成“永遠只有四個內建工具”，需要的新能力可以由擴充功能增加。
+Pi 當前內建 `read`、`bash`、`edit`、`write`、`grep`、`find`、`ls` 等工具，預設啟用的是讀、寫、編輯和執行命令四類核心能力，並可透過 `--tools +name,-name`、`--exclude-tools` 精細增減；Windows 還會出現 PowerShell 入口。不要把“預設簡潔”寫成“永遠只有四個內建工具”。在 `Pi 1.8.0–1.11.0` 中，面對更多外部能力時，Pi 透過 **工具延遲載入（`tool_search`）** 與 **Codemode**（`1.9.0` 起預設 `inlineBudget: 0`，指令碼按需用 `api()` 動態發現簽名）避免把海量工具說明一次性塞進上下文，從而在擴充能力的同時保持基礎層精簡。
 
-**繼續閱讀：** [Tool / Tool Call](/zh-TW/reference/glossary#tool-tool-call) · [Pi 使用說明](https://pi.dev/docs/latest/usage#tool-options)
+**繼續閱讀：** [Tool / Tool Call](/zh-TW/reference/glossary#tool-tool-call) · [Tool Lazy Loading](/zh-TW/reference/glossary#tool-lazy-loading) · [Codemode](/zh-TW/reference/glossary#codemode) · [Pi 使用說明](https://pi.dev/docs/latest/usage#tool-options)
+
+## 為什麼 Pi 啟動後佔滿整個終端機螢幕（Fullscreen TUI），想回到傳統滾動輸出怎麼辦？ {#fullscreen-tui-mode}
+
+**短答：Pi 從 `1.0.0` 起預設啟用全屏終端機介面（Fullscreen TUI），以便穩定呈現底部狀態列、長輸出與流式重新整理；想回到傳統終端機滾動輸出，啟動時加 `--tui-mode regular` 或在 `settings.json` 中設定 `"tuiMode": "regular"` 即可。**
+
+- **單次切換**：在普通終端機執行 `pi --tui-mode regular`。
+- **長期生效**：在 `~/.pi/agent/settings.json` 中加入 `"tuiMode": "regular"`，或在 Pi 編輯區輸入 `/settings` 調整介面模式。
+- **配色說明**：Pi 從 `1.6.1` 起預設採用 **`system` 主題**，直接跟隨當前終端機自身的配色方案；如需固定配色，同樣可在 `/settings` 中切換。
+
+**繼續閱讀：** [Pi 1.0.0 更新要點](/zh-TW/releases/pi-1-0) · [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11) · [Pi 故障排查手冊](/zh-TW/reference/troubleshooting#tui-input-windows)
 
 ## Pi 自帶模型嗎？ {#does-pi-include-models}
 
@@ -121,15 +153,23 @@ Pi 負責組織 Agent 工作流，真正的推理由模型服務商提供的模�
 
 **繼續閱讀：** [登入與模型設定](/zh-TW/guide/connect-model) · [Pi 模型服務商](https://pi.dev/docs/latest/providers)
 
+## 登入清單頂部的 Radius 是什麼？不用 Radius 能用 Pi 嗎？ {#what-is-radius}
+
+**短答：完全可以不用。Radius 是 Earendil 推出的可選付費託管推理、會員與 MCP/Roaming 擴充服務；Pi 本體保持 100% 開源（MIT）與模型中立。**
+
+在 `/login` 頂部看到 Radius，只是官方提供的一個便捷接入項。連接 Radius 後，底部狀態列會用 `(sub)`（會員訂閱額度）或 `(payg)`（按量計費）區分當前計費模式。如果你不使用 Radius，Pi 的全部核心功能仍然完全可用：你可以直接填寫各家官方 API Key、連接本地自託管模型，或接入官方 [`subscriptions.md`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/subscriptions.md) 列出的 10 種主流訂閱方案中的任意一種。選擇哪條路線完全取決於你已有的使用者帳戶、預算和合規要求。
+
+**繼續閱讀：** [Radius 官方譯文](/zh-TW/translations/radius) · [登入與模型設定](/zh-TW/guide/connect-model) · [Radius](/zh-TW/reference/glossary#radius)
+
 ## 本地 Agent 和本地模型是一回事嗎？ {#local-agent-vs-local-model}
 
 **短答：不是，它們描述的是兩個不同位置。**
 
 本地 Agent 表示 Pi 程序執行在你的電腦或伺服器上；本地模型表示推理也在你控制的硬體上完成。你可以本地執行 Pi、連接雲端模型，也可以讓本地 Pi 透過 llama.cpp 等方式連接本地模型，檔案位置與推理位置要分別判斷。
 
-![本地執行的 Pi 可以連接雲端模型服務商和模型，也可以透過本地介面連接在自有硬體執行的模型。](/images/diagrams/local-agent-model.svg)
+<div class="concept-diagram"><img src="/images/diagrams/local-agent-model.svg" alt="本地執行的 Pi 可以連接雲端模型服務商和模型，也可以透過本地介面連接在自有硬體執行的模型。" loading="lazy"></div>
 
-*圖解：先問 Agent 在哪裡執行，再問模型在哪裡推理。*
+*圖解：先問 Agent 在哪裡執行，再問模型在哪裡推理。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/local-agent-model.svg)放大檢視。*
 
 **繼續閱讀：** [代理框架](/zh-TW/reference/glossary#agent-harness) · [Pi llama.cpp 指南](https://pi.dev/docs/latest/llama-cpp)
 
@@ -155,9 +195,9 @@ Pi 較短的基礎提示、相對穩定的工具說明和追加式工作階段�
 
 Pi 的工作階段可以包含多條分支、工具結果和壓縮記錄；模型當前只看到從選中路徑構造出的內容以及本輪加入的其他材料。因此“歷史還在”不等於“模型現在仍能看到所有細節”。
 
-![工作階段儲存完整歷史，Pi 從選中路徑、專案檔案和壓縮摘要組裝當前上下文後傳送給模型。](/images/diagrams/context-session-compaction.svg)
+<div class="concept-diagram"><img src="/images/diagrams/context-session-compaction.svg" alt="工作階段儲存完整歷史，Pi 從選中路徑、專案檔案和壓縮摘要組裝當前上下文後傳送給模型。" loading="lazy"></div>
 
-*圖解：工作階段負責儲存，上下文決定模型這一輪實際能看到什麼。*
+*圖解：工作階段負責儲存，上下文決定模型這一輪實際能看到什麼。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/context-session-compaction.svg)放大檢視。*
 
 **繼續閱讀：** [上下文](/zh-TW/reference/glossary#上下文) · [工作階段](/zh-TW/reference/glossary#工作階段) · [工作階段與續寫](/zh-TW/guide/sessions)
 
@@ -191,9 +231,9 @@ Pi 會寫入壓縮摘要和保留邊界，原工作階段仍用於記錄歷史�
 
 同一需求先手動跑通，重複流程再整理成技能；只有確實缺少可執行能力時才開發或安裝擴充功能；準備跨專案或給別人複用時再考慮包。三者沒有由低到高的等級關係。
 
-![缺少方法時選擇技能，缺少執行能力時考慮擴充功能，需要分發時再使用包。](/images/diagrams/skill-extension-package.svg)
+<div class="concept-diagram"><img src="/images/diagrams/skill-extension-package.svg" alt="缺少方法時選擇技能，缺少執行能力時考慮擴充功能，需要分發時再使用包。" loading="lazy"></div>
 
-*圖解：先確認真實需求，再決定是否需要程式碼能力和分發。*
+*圖解：先確認真實需求，再決定是否需要程式碼能力和分發。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/skill-extension-package.svg)放大檢視。*
 
 **繼續閱讀：** [技能](/zh-TW/reference/glossary#技能) · [擴充功能](/zh-TW/reference/glossary#擴充功能) · [包](/zh-TW/reference/glossary#包)
 
@@ -201,9 +241,17 @@ Pi 會寫入壓縮摘要和保留邊界，原工作階段仍用於記錄歷史�
 
 **短答：先判斷你缺的是“做事方法”，還是一個需要穩定呼叫的外部工具介面。**
 
-固定流程、檢查標準和參考資料優先寫成技能；已有 CLI 能清楚完成的工作，可以先讓 Pi 讀取幫助並呼叫 CLI。Pi 從 0.99.0 起以內建擴充功能的形式支援 MCP，可以用 `pi mcp add` 新增伺服器，並新增 Codemode：模型編寫 JavaScript 指令碼來呼叫工具（據[官方更新記錄](/zh-TW/releases/#release-v0-99-0)，核驗於 2026-10-01）。即便如此，也只有確實需要結構化暴露外部能力、並願意承擔工具說明、認證和維護成本時，再接入 MCP 伺服器。
+固定流程、檢查標準和參考資料優先寫成技能；已有 CLI 能清楚完成的工作，可以先讓 Pi 讀取幫助並呼叫 CLI。
 
-**繼續閱讀：** [技能](/zh-TW/reference/glossary#技能) · [Tool / Tool Call](/zh-TW/reference/glossary#tool-tool-call) · [技能、擴充功能與包](/zh-TW/guide/skills-extensions-packages) · [“你說過不要 MCP！”](/zh-TW/translations/you-said-no-mcp)
+Pi 從 `0.99.0` 起原生內建 MCP 與 Codemode，並在 **`Pi 1.8.0–1.11.0`** 中進一步完善（核驗於 **2026-12-23 · Pi 1.11.0**）：
+
+- **規範化設定與無狀態協議（`1.8.0`）**：支援 `https://pi.dev/schemas/mcp.schema.json` 校驗 `mcp.json`，並自動協商 **MCP `2026-07-28`** 協議。
+- **Codemode 瘦身與按需發現（`1.9.0`）**：`codemode.inlineBudget` 預設降為 **`0`**，不再預先把大量工具簽名灌入上下文，指令碼改用 `api()` 動態查詢介面；同時可配合 **工具延遲載入（`tool_search`）** 按需啟用工具。
+- **非阻塞啟動（`1.10.0`）**：慢速 MCP 伺服器不再拖慢 Pi 開啟，僅在指令碼或工具實際呼叫待就緒名稱空間時等待。
+
+即便如此，原則依然沒變：只有確實需要結構化暴露外部服務能力、且願意承擔認證、權限審查與維護成本時，再透過 `pi mcp add` 接入 MCP 伺服器。
+
+**繼續閱讀：** [技能](/zh-TW/reference/glossary#技能) · [MCP](/zh-TW/reference/glossary#mcp) · [Codemode](/zh-TW/reference/glossary#codemode) · [Tool Lazy Loading](/zh-TW/reference/glossary#tool-lazy-loading) · [技能、擴充功能與包](/zh-TW/guide/skills-extensions-packages) · [“你說過不要 MCP！”](/zh-TW/translations/you-said-no-mcp) · [Pi 為什麼又接納了 MCP](/zh-TW/journey/pi-mcp-codemode)
 
 ## 擴充功能是不是裝得越多越好？ {#more-extensions-better}
 
@@ -227,9 +275,9 @@ Pi 會寫入壓縮摘要和保留邊界，原工作階段仍用於記錄歷史�
 
 一旦開始在目錄中工作，Pi 的內建工具和已載入擴充功能仍以當前使用者權限執行；`AGENTS.md`、`CLAUDE.md` 等上下文檔案也有單獨的載入規則。真正隔離不可信專案，需要容器、虛擬機器、受限帳戶或其他作業系統級邊界，不能只依賴“拒絕信賴”。
 
-![專案信賴只決定是否載入專案資源，Pi 的檔案、命令和網路能力仍由帳戶、容器或虛擬機器限制。](/images/diagrams/project-trust-boundary.svg)
+<div class="concept-diagram"><img src="/images/diagrams/project-trust-boundary.svg" alt="專案信賴只決定是否載入專案資源，Pi 的檔案、命令和網路能力仍由帳戶、容器或虛擬機器限制。" loading="lazy"></div>
 
-*圖解：Trust 管“是否載入”，隔離環境管“能夠做什麼”。*
+*圖解：Trust 管“是否載入”，隔離環境管“能夠做什麼”。手機閱讀時可左右滑動，或[開啟原圖](/images/diagrams/project-trust-boundary.svg)放大檢視。*
 
 **繼續閱讀：** [Pi Security](https://pi.dev/docs/latest/security) · [權限、隔離與驗收](/zh-TW/guide/safety)
 

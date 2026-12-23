@@ -11,7 +11,6 @@ export const nav = [
             items: [
               { text: '30 分钟第一次成功', link: '/guide/start-here' },
               { text: '完整学习目录', link: '/guide/' },
-              { text: 'Pi、OMP 与 Selesai 怎么选', link: '/reference/pi-forks' },
               { text: '从导论开始', link: '/guide/introduction' },
               { text: 'Pi 完整运行原理', link: '/guide/how-pi-works' }
             ]
@@ -53,7 +52,8 @@ export const nav = [
               { text: '参考手册首页', link: '/reference/' },
               { text: '常见问题 FAQ', link: '/reference/faq' },
               { text: '故障排查手册', link: '/reference/troubleshooting' },
-              { text: 'AI 与 Agent 热词', link: '/reference/glossary' }
+              { text: 'AI 与 Agent 热词', link: '/reference/glossary' },
+              { text: 'Pi、OMP 与 Selesai 怎么选', link: '/reference/pi-forks' }
             ]
           }
         ]
@@ -292,6 +292,7 @@ export const sidebar = {
           collapsed: false,
           items: [
             { text: '全部版本更新', link: '/releases/' },
+            { text: 'Pi 1.5–1.11 更新要点', link: '/releases/pi-1-11' },
             { text: 'Pi 1.2–1.4 更新要点', link: '/releases/pi-1-4' },
             { text: 'Pi 1.1.0 更新要点', link: '/releases/pi-1-1' },
             { text: 'Pi 1.0.0 更新要点', link: '/releases/pi-1-0' },
@@ -315,7 +316,7 @@ export const sidebar = {
           text: '译文目录',
           collapsed: true,
           items: [
-            { text: '十四篇授权译文总览', link: '/translations/' }
+            { text: '二十篇授权译文总览', link: '/translations/' }
           ]
         },
         {
@@ -328,14 +329,25 @@ export const sidebar = {
           ]
         },
         {
-          text: 'Harness 与 Pi',
+          text: 'Harness、Pi 1.0 与主题',
           collapsed: true,
           items: [
             { text: '什么是 Agent Harness？', link: '/translations/what-is-a-harness' },
             { text: '这个 Harness 属于我', link: '/translations/mine-agent-harness' },
             { text: 'Pi：极简而高效', link: '/translations/pi-minimal-performant' },
             { text: 'Pi 1.0', link: '/translations/pi-1-0' },
-            { text: 'Pi Durable', link: '/translations/pi-durable' }
+            { text: '主题千千万，这一个属于你', link: '/translations/system-theme' }
+          ]
+        },
+        {
+          text: 'Pi Durable、Radius 与 Pi Roam',
+          collapsed: true,
+          items: [
+            { text: 'Pi Durable', link: '/translations/pi-durable' },
+            { text: 'Cloudflare 上的 Pi Durable', link: '/translations/pi-durable-on-cloudflare' },
+            { text: 'Radius', link: '/translations/radius' },
+            { text: '发布 Pi Roam 与种子轮融资', link: '/translations/announcing-roam-and-seed' },
+            { text: 'Pi 开始漫游', link: '/translations/pi-roam' }
           ]
         },
         {
@@ -345,7 +357,8 @@ export const sidebar = {
             { text: 'Pi 与 Lefos 正式发布', link: '/translations/announcing-pi-and-lefos' },
             { text: '关于今日公告的思考', link: '/translations/announcement-reflection' },
             { text: '制高点', link: '/translations/the-high-ground' },
-            { text: '邀请你开启一场通信', link: '/translations/invitation' }
+            { text: '邀请你开启一场通信', link: '/translations/invitation' },
+            { text: '展望未来', link: '/translations/looking-ahead' }
           ]
         },
         {

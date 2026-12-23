@@ -13,9 +13,13 @@ next:
 
 # Pi 外掛程式推薦
 
+::: warning Pi 1.0–1.11 相容性提醒
+Pi 在 `1.0` 引入預設全屏 TUI，並在 `1.2`（`before_agent_start` / `isIdle()` / 主題 Schema 校驗）、`1.5`（`pi-schema`）、`1.6`（`Component.render()` 只讀陣列）、`1.8`（`getShellConfig()`）與 `1.10`（`reachesTools`）包含擴充功能（Extension） API 破壞性變更。**釋出於 `1.0` 之前且長期未更新的社群外掛程式，可能出現渲染錯位或載入報錯**；啟用全域安裝前，請先在隔離工作階段（如 `pi --agent-dir /tmp/pi-plugin-test -e npm:包名`）中驗證相容當前版本。變更詳情見[Pi 1.2–1.4 更新要點](/zh-TW/releases/pi-1-4)與[Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)。
+:::
+
 我的推文裡陸續提到過很多 Pi 外掛程式。把它們放在一起以後，最重要的結論並不是“都值得安裝”，而是：**先說清楚自己缺什麼，再只試一個最接近需求的外掛程式。**
 
-這一頁把[推文檔案](/zh-TW/tweets/04-skills-extensions)裡的零散推薦重新整理，並在 2026 年 9 月 23 日重新核對專案來源、安裝入口和主要風險。Pi 的包（Package）目錄變化很快，因此這裡給出的是帶核驗日期的選擇地圖，不是永久排名或必裝清單。
+這一頁把[推文檔案](/zh-TW/tweets/04-skills-extensions)裡的零散推薦重新整理，並在 **2026-12-23 · Pi 1.11.0** 基線下複核相容邊界與生態線索。**本頁定位為選型標尺與已核驗範例，不維護全量外掛程式橫向榜單**（各社群包（Package）的具體版本號以對應條目註明的核對日期和上游倉庫為準）。
 
 ::: warning 安裝第三方包前先看原始碼
 Pi 包可以在當前使用者權限下執行程式碼。名字裡帶 `safe`、`permission` 或 `sandbox`，也不代表它天然可信。先確認倉庫和維護者，再看原始碼、依賴與權限；來源不明確的舊推薦，本頁不提供安裝命令。
@@ -47,7 +51,7 @@ Pi 包可以在當前使用者權限下執行程式碼。名字裡帶 `safe`、`
 如果你還不知道自己缺什麼，先不要安裝。完成[第一次任務](/zh-TW/guide/first-task)，遇到一個重複出現的具體問題，再回來選。
 
 ::: tip 外掛程式已經報錯時，不要繼續疊加安裝
-[擴充功能（Extension）載入失敗](/zh-TW/reference/troubleshooting#extension-failed)先檢查載入位置與乾淨基線；多個外掛程式同時異常時，按[外掛程式互相衝突](/zh-TW/reference/troubleshooting#resource-conflict)逐個恢復。診斷階段一次只改變一個變數。
+[擴充功能載入失敗](/zh-TW/reference/troubleshooting#extension-failed)先檢查載入位置與乾淨基線；多個外掛程式同時異常時，按[外掛程式互相衝突](/zh-TW/reference/troubleshooting#resource-conflict)逐個恢復。診斷階段一次只改變一個變數。
 :::
 
 ## Level 1：適合先試的介面增強
@@ -210,13 +214,32 @@ pi -e npm:remote-pi
 
 ### 子代理：最後再裝
 
-子代理可以把探索、實現或審閱放進獨立上下文，也可以並行執行任務。社群裡存在多個名稱相近但介面、排程方式和持久化能力不同的實現；它們還會產生額外模型呼叫，可能使用與你主工作階段不同的預設模型。
+子代理可以把探索、實現或審閱放進獨立上下文，也可以並行執行任務。Pi 核心不內建子代理；社群裡存在多個介面、排程方式和持久化能力不同的實現，它們還會產生額外模型呼叫，並可能使用與你主工作階段不同的預設模型。
 
-- 一個當前仍活躍的方案：[tintinweb/pi-subagents](https://github.com/tintinweb/pi-subagents)
-- 適合：可以獨立描述、獨立驗收、並行處理確實能縮短時間的子任務。
-- 不適合：第一次任務、範圍模糊的“把整個專案做好”、尚未理解模型費用與工作階段上下文時。
+以下 4 個社群子代理擴充與第 12 課[怎樣選擇子代理擴充](/zh-TW/guide/subagents#choose-subagents)保持同步（倉庫與版本快照核對於 **2026-10-12**，均為非官方專案，安裝前請回原倉庫複核是否相容 `Pi 1.11.0`）：
 
-安裝任何子代理前，必須先確認四件事：它預設呼叫哪個模型服務商和模型；是否允許後台執行；子任務能使用哪些工具；失敗或中止後怎樣找到實際產物。藍皮書會在[子代理如何分工](/zh-TW/guide/subagents)繼續講職責拆分，而不是在本頁給出一個無條件的“必裝”答案。
+| 專案 | 路線與安裝線索 | 適合場景與邊界 |
+| --- | --- | --- |
+| [badlogic/pi-subagent](https://github.com/badlogic/pi-subagent) | 私有包，無公開 npm 版；按 README 原始碼克隆與 CLI 軟鏈安裝（需 Node.js 22.19 與 tmux），倉庫未附開源許可 | 適合習慣 tmux、想直接觀察子工作階段的人；不支援巢狀，使用前核對授權 |
+| [nicobailon/pi-subagents](https://github.com/nicobailon/pi-subagents) | MIT；`pi install npm:pi-subagents@0.77.0`（第 12 課已完成一次前臺最小委派復現） | 適合需要 reviewer、scout、oracle 等預設角色與前後台委派的人；核對各角色預設模型與後台行為 |
+| [tintinweb/pi-subagents](https://github.com/tintinweb/pi-subagents) | MIT；`pi install npm:@tintinweb/pi-subagents@0.20.0`（要求 Pi `1.1.0+`） | 適合遷移 Claude Code 式 Agent 工作流的人；巢狀預設關閉，子項工具限制需逐項設定 |
+| [pi-subagent-manager](https://github.com/championswimmer/pi-subagent-manager) | MIT；`pi install npm:pi-subagent-manager@0.25.0`（要求 Pi `0.99.2+`、Node.js 22.19） | 適合需要路徑樹、巢狀與暫停恢復的人；共享工作目錄與系統權限，工具策略不是沙箱 |
+
+- **適合：** 可以獨立描述、獨立驗收、並行處理確實能縮短時間的子任務。
+- **不適合：** 第一次任務、範圍模糊的“把整個專案做好”、尚未理解模型費用與工作階段上下文時。
+- **費用統計提示（Pi `1.8.0+`）：** Pi `1.8.0` 為擴充功能新增了 `pi.appendUsage()`，支援子代理擴充把子任務消耗的 Token 和費用準確彙總到主工作階段狀態列，減少“子任務跑完卻漏算費用”的盲區（是否已接入該介面以各擴充最新版本為準）。
+
+安裝任何子代理前，必須先確認四件事：它預設呼叫哪個模型服務商和模型；是否允許後台執行；子任務能使用哪些工具；失敗或中止後怎樣找到實際產物。一次只裝一個，多個擴充可能爭用 `/agents` 等命令。完整分工方法與最小復現記錄見[子代理如何分工](/zh-TW/guide/subagents#choose-subagents)。
+
+## 官方倉庫與 Earendil 配套擴充參考
+
+除社群外掛程式外，Earendil 官方組織（`earendil-works`）下也維護了若干配套擴充，適合熟悉 Pi `1.x` 擴充機制後作為參考來源：
+
+- [`earendil-works/pi-claude-code`](https://github.com/earendil-works/pi-claude-code)：面向希望相容或遷移部分 Claude Code 互動習慣的官方配套擴充。
+- [`earendil-works/pi-voice`](https://github.com/earendil-works/pi-voice)：為 Pi 增加語音互動能力的官方配套擴充。
+- [`earendil-works/pi-demo`](https://github.com/earendil-works/pi-demo)：用於演示與錄製 Pi 工作流的官方配套擴充。
+
+這些倉庫同樣以當前使用者權限執行，不自動等同於初學者必裝項；試用前請先閱讀各自倉庫 README、版本相容要求與外部依賴，並按文末的“先隔離臨時載入、再小範圍驗收”五步法執行。
 
 ## 推文提過，但暫不提供安裝命令
 
@@ -249,7 +272,7 @@ Pi Desktop、Pi Web、`pi-mobile`、Steel Browser，以及 `tmux + Tailscale + P
 | 瀏覽器與網頁 | `pi-browser-harness`、`pi-agent-browser-native`、`pi-chrome`、`pi-browser-cdp-extension`、`pi-web-access` | 三個瀏覽器擴充功能已分路線整理；後兩個暫作歷史線索 |
 | 規劃、子代理與工作流 | `pi-plan-mode`、`pi-subagents`、Plannotator、`pi-autoresearch`、`pi-extension-doctor` | Plan Mode 與 Plannotator 已分輕重路線；子代理只給進階候選和安裝前檢查 |
 | 遠端控制 | `remote-pi`、`pi-telegram`、Pi Web、`pi-mobile`、官方 SSH 擴充功能 | 只把 `remote-pi` 作為實驗性包；其餘按客戶端或遠端方案另行整理 |
-| 上下文壓縮 | `pi-smart-compact`、`pi-context`、`pi-press`、Hypa | 保留在[上下文推文](/zh-TW/tweets/03-sessions-context)中，之後單開橫向實測 |
+| 上下文壓縮 | `pi-smart-compact`、`pi-context`、`pi-press`、Hypa | 保留在[上下文推文](/zh-TW/tweets/03-sessions-context)中作檢索線索；本頁不維護全量外掛程式橫向榜單 |
 | 長期記憶 | `pi-memory`、`pi-hermes-memory`、`pi-honcho`、`pi-hindsight` | 屬於高影響能力，暫不依據功能描述直接推薦安裝 |
 | 安全與權限 | `@gotgenes/pi-permission-system`、`safe-coder`、`pi-permission-gate`、`pi-protected-paths`、`pi-sandbox`、`pi-permission-modes` | 只確認前者當前來源；其餘名字繼續作為歷史線索，不依據舊推文安裝 |
 | 有趣與專業軟體 | `pi-arcade`、`pi-unity` | 保留為生態案例，不列入初學者首裝清單 |
@@ -276,10 +299,12 @@ pi remove npm:pi-footer
 
 ## 我會怎樣繼續維護這份清單
 
-專案是否仍在維護、安裝字串和依賴都可能變化。本頁當前來源最後核驗於 **2026 年 9 月 23 日**。每次更新時，我會分別記錄：
+專案是否仍在維護、安裝字串和依賴都可能變化。本頁基線與生態指標最後複核於 **2026-12-23 · Pi 1.11.0**（其中單款社群包的初次來源核對日期見上文各節與[子代理如何分工](/zh-TW/guide/subagents#choose-subagents)）。
+
+**維護邊界：** 本頁定位為**選型標尺與已核驗範例，不維護全量外掛程式橫向榜單**，也不追逐所有未實測的新外掛程式。每次校訂時，只分別更新三件事：
 
 - **推文實踐判斷**：當時為什麼推薦、解決了什麼問題。
-- **當前來源核驗**：倉庫是否唯一、安裝方式是否仍有效、最近是否維護。
-- **藍皮書建議**：今天更適合誰、應當怎樣試、什麼情況下不要裝。
+- **當前來源與版本邊界**：倉庫是否唯一、是否存在 `Pi 1.0–1.11` 破壞性 API 相容風險。
+- **藍皮書建議**：今天更適合誰、應當怎樣先隔離試用、什麼情況下不要裝。
 
-這樣，推文保留真實時間線，推薦頁則負責給出當前可執行的選擇。
+這樣，推文保留真實時間線，推薦頁則負責給出當前可執行的選擇框架。

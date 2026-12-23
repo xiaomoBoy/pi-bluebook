@@ -11,7 +11,6 @@ export const navTW = [
             items: [
               { text: '30 分鐘第一次成功', link: '/zh-TW/guide/start-here' },
               { text: '完整學習目錄', link: '/zh-TW/guide/' },
-              { text: 'Pi、OMP 與 Selesai 怎麼選', link: '/zh-TW/reference/pi-forks' },
               { text: '從導論開始', link: '/zh-TW/guide/introduction' },
               { text: 'Pi 完整執行原理', link: '/zh-TW/guide/how-pi-works' }
             ]
@@ -53,7 +52,8 @@ export const navTW = [
               { text: '參考手冊首頁', link: '/zh-TW/reference/' },
               { text: '常見問題 FAQ', link: '/zh-TW/reference/faq' },
               { text: '故障排查手冊', link: '/zh-TW/reference/troubleshooting' },
-              { text: 'AI 與 Agent 熱詞', link: '/zh-TW/reference/glossary' }
+              { text: 'AI 與 Agent 熱詞', link: '/zh-TW/reference/glossary' },
+              { text: 'Pi、OMP 與 Selesai 怎麼選', link: '/zh-TW/reference/pi-forks' }
             ]
           }
         ]
@@ -292,6 +292,7 @@ export const sidebarTW = {
           collapsed: false,
           items: [
             { text: '全部版本更新', link: '/zh-TW/releases/' },
+            { text: 'Pi 1.5–1.11 更新要點', link: '/zh-TW/releases/pi-1-11' },
             { text: 'Pi 1.2–1.4 更新要點', link: '/zh-TW/releases/pi-1-4' },
             { text: 'Pi 1.1.0 更新要點', link: '/zh-TW/releases/pi-1-1' },
             { text: 'Pi 1.0.0 更新要點', link: '/zh-TW/releases/pi-1-0' },
@@ -315,7 +316,7 @@ export const sidebarTW = {
           text: '譯文目錄',
           collapsed: true,
           items: [
-            { text: '十四篇授權譯文總覽', link: '/zh-TW/translations/' }
+            { text: '二十篇授權譯文總覽', link: '/zh-TW/translations/' }
           ]
         },
         {
@@ -328,14 +329,25 @@ export const sidebarTW = {
           ]
         },
         {
-          text: '代理框架與 Pi',
+          text: '代理框架、Pi 1.0 與主題',
           collapsed: true,
           items: [
             { text: '什麼是代理框架？', link: '/zh-TW/translations/what-is-a-harness' },
             { text: '這個代理框架屬於我', link: '/zh-TW/translations/mine-agent-harness' },
             { text: 'Pi：極簡而高效', link: '/zh-TW/translations/pi-minimal-performant' },
             { text: 'Pi 1.0', link: '/zh-TW/translations/pi-1-0' },
-            { text: 'Pi Durable', link: '/zh-TW/translations/pi-durable' }
+            { text: '主題千千萬，這一個屬於你', link: '/zh-TW/translations/system-theme' }
+          ]
+        },
+        {
+          text: 'Pi Durable、Radius 與 Pi Roam',
+          collapsed: true,
+          items: [
+            { text: 'Pi Durable', link: '/zh-TW/translations/pi-durable' },
+            { text: 'Cloudflare 上的 Pi Durable', link: '/zh-TW/translations/pi-durable-on-cloudflare' },
+            { text: 'Radius', link: '/zh-TW/translations/radius' },
+            { text: '釋出 Pi Roam 與種子輪融資', link: '/zh-TW/translations/announcing-roam-and-seed' },
+            { text: 'Pi 開始漫遊', link: '/zh-TW/translations/pi-roam' }
           ]
         },
         {
@@ -345,7 +357,8 @@ export const sidebarTW = {
             { text: 'Pi 與 Lefos 正式釋出', link: '/zh-TW/translations/announcing-pi-and-lefos' },
             { text: '關於今日公告的思考', link: '/zh-TW/translations/announcement-reflection' },
             { text: '制高點', link: '/zh-TW/translations/the-high-ground' },
-            { text: '邀請你開啟一場通訊', link: '/zh-TW/translations/invitation' }
+            { text: '邀請你開啟一場通訊', link: '/zh-TW/translations/invitation' },
+            { text: '展望未來', link: '/zh-TW/translations/looking-ahead' }
           ]
         },
         {

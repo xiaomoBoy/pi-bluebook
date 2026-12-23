@@ -17,6 +17,23 @@ next:
 
 Pi 官方把它定義為一個極簡、可擴充的 **[代理框架（Agent Harness）](https://pi.dev/)**。模型負責理解和生成，代理框架則把模型、工具、工作階段（Session）、上下文和你的工作目錄連接起來。它可以讀取檔案、修改內容、執行命令，也可以透過技能（Skill）和擴充功能（Extension）適應你的工作方式。因此，Pi 不是“又一個聊天視窗”，而是一個可以由你掌握和改造的 Agent 底座。
 
+## Pi 四產品家族與本書的位置
+
+到 2026 年底，Earendil 圍繞 Pi 形成了層次清晰的四產品家族。在正式安裝前看一眼它們的關係，可以避免把終端機工具、服務端框架和 Web 協作產品混在一起：
+
+<div class="concept-diagram"><img src="/images/diagrams/pi-family-ecosystem.svg" alt="Pi 四產品家族：Pi AI、Pi Durable、Pi CLI 與 Pi Roam 的層次與藍皮書主線位置" loading="lazy"></div>
+
+*圖解：手機閱讀時可左右滑動圖片，或[開啟原圖](/images/diagrams/pi-family-ecosystem.svg)放大檢視。*
+
+| 產品 | 所在層與定位 | 本書怎麼覆蓋 |
+| --- | --- | --- |
+| **Pi AI** | 底層統一多模型介面（`@earendil-works/pi-ai`），負責對接不同模型服務商（Provider） | 概念提及，不展開 SDK 編碼 |
+| **Pi Durable** | 面向長期執行與崩潰恢復 Agent 應用的持久化執行時（`@earendil-works/pi-durable`） | [選學專篇](/zh-TW/guide/pi-durable) + [斷點恢復案例](/zh-TW/cases/durable-assistant) |
+| **Pi CLI** | 本書主角：執行在你終端機裡的極簡、可擴充 Coding 代理框架（`pi` 命令） | **全部 14 課主線與 CASE 01–08 核心深寫** |
+| **Pi Roam** | 2026 年 12 月公開公測（public alpha）的 Web 優先多人協作 Agent 環境，構建在 Pi Durable 之上 | 提供路標與[官方授權譯文](/zh-TW/translations/pi-roam)，不追 Alpha 操作細節 |
+
+Earendil 官方已經明確說明：**Pi Roam 不會替代 Pi CLI**。無論你以後是否嘗試雲端或多人協作環境，在本地終端機裡親手看清檔案、上下文、工具權限與外部驗收，仍然是掌握可控 Agent 工作流最乾淨的起點——這也是本藍皮書堅持聚焦 **Pi CLI** 的原因。
+
 ## 它和 Claude Code、Codex 在什麼位置
 
 Claude Code、Codex 和 Pi 都能把模型帶進真實工作，但產品取捨不同。學習 Pi 不是為了證明它是一個“更強的程式設計師角色”，也不是為了把別的工具全部替換掉。

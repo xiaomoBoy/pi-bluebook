@@ -25,31 +25,39 @@ Pi 提供互動介面和檔案工具，真正生成回覆的是你選擇的模�
 如果你剛完成 [Windows 中文安裝路徑](/zh-TW/guide/windows-setup)，本課和後續課程中的“普通終端機”都指 Git Bash。下面的 `~/Downloads/pi-practice` 請換成你已建立的 `~/pi-practice`；Pi 編輯區裡的 `/login`、`/model` 等命令不變。
 :::
 
-## 先選模型存取方式：官方 API 與訂閱
+## 先選模型存取方式：官方 API、受支援訂閱與可選服務 {#先選模型存取方式-官方-api-與訂閱}
 
-以下價格和接入方式核驗於 **2026 年 9 月 14 日**。四種選擇適合不同需求，選一種能跑通練習的即可；模型名單、價格、額度和活動可能變化，付款前再開啟對應官方頁面核對。
+以下接入方式核驗於 **2026 年 12 月 23 日（Pi `1.11.0`）**。本書不維護會快速過期的模型實時價格表；付款或開通前，請以對應服務商當期官方頁面與 Pi 官方文件為準。
 
-**推薦說明：** 這些是我根據入門成本和 Pi 接入方式整理的個人選擇，與下列服務商沒有贊助、返傭或其他利益關係；文中的連結均指向官方頁面，不含我的邀請連結。
+**中立說明：** 下列整理僅用於幫你分清接入路徑，與任何模型或訂閱服務商沒有贊助、返傭或利益關係；所有連結均指向官方文件，不含邀請連結。
 
-### DeepSeek 官方 API · 按量計費
+### 1. 按量計費的官方 API
 
-適合想先用一個國內模型、按實際用量付費的讀者。到 [DeepSeek 官方平台](https://platform.deepseek.com/)開通 API、建立 Key 並確認餘額；Pi 內建 `deepseek` 模型服務商，可在 `/login` 中選擇 DeepSeek 輸入官方 Key，再用 `/model` 檢視當前可選模型。[Pi 官方接入說明](https://pi.dev/docs/latest/providers)列出 `DEEPSEEK_API_KEY`。這**不是包月訂閱**：呼叫按輸入、輸出 Token 扣費，快取是否命中、模型以及高峰/低峰時段都會影響價格。[DeepSeek 官方價格表](https://api-docs.deepseek.com/quick_start/pricing)會更新，首次測試前先看當前餘額和計費規則。
+適合想先按實際用量付費、不想綁定包月方案的讀者。常見內建模型服務商包括 **DeepSeek**（`deepseek` / `DEEPSEEK_API_KEY`）、**Anthropic**、**OpenAI**、**Google Gemini**、**OpenRouter** 等，完整清單見 [Pi 官方模型服務商文件](https://pi.dev/docs/latest/providers)。這**不是包月訂閱**：呼叫按輸入、輸出 Token 和快取命中計費，首次測試前先到服務商後台確認餘額與費率。
 
-### ChatGPT Plus · $20/月
+### 2. Pi 官方支援的 10 類訂閱方案
 
-適合主要想用 OpenAI 的 Codex 模型，同時也使用 ChatGPT 的讀者。[OpenAI 官方價格](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)為 $20/月。Pi 支援在 `/login` 中選擇 **ChatGPT Plus/Pro (Codex)**，但可選模型以當前使用者帳戶和 Pi 的模型清單為準；不能寫成“GPT 全系列都能在 Pi 中使用”。Plus 也不包含單獨計費的 OpenAI API 用量。[檢視 Pi 接入說明](https://pi.dev/docs/latest/providers)
+Pi 從 `1.9.0` 起提供了獨立的官方訂閱指南（[`docs/subscriptions.md`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/subscriptions.md)），覆蓋當前支援的 **10 類方案**，分為兩類接入方式：
 
-### OpenCode Go · $10/月
+- **使用者帳戶授權登入（Sign in）**：
+  - **ChatGPT 方案 / OpenAI Codex**：支援透過 `/login openai` 選擇 Sign in with ChatGPT，或透過 `/login openai-codex` 接入 **OpenAI Codex**（`Pi 1.5.1` 起清單名恢復為 `OpenAI Codex`）。兩者受限於你的方案額度，不包含單獨計費的 OpenAI API 餘額。
+  - **GitHub Copilot**（`/login github-copilot`）：按你的 Copilot 方案開放對應模型清單。
+  - **Google AI Ultra**（`/login google-ai-ultra`）：支援在方案月度共享額度內使用 Gemini 系列模型（`Pi 1.11.0` 預設含 Gemini Helium 等）；注意 Google 登入每 **7 天**需重新授權一次，且遵循 Google 的 [Unpaid Services 條款](https://ai.google.dev/gemini-api/terms#unpaid-services)（可能記錄並審閱提示與回覆）。需要商業保密或按量付費時，改用 Gemini API Key。
+  - **Kimi Code**（`/login kimi-coding`，支援使用者帳戶或方案 API Key）、**Meta Muse**（`/login meta`）、**SuperGrok / X Premium**（`/login xai`）。
+- **方案專用 API Key**：
+  - **OpenCode Go**（`/login opencode-go`，使用方案 Key，區別於按量付費的 OpenCode Zen）。
+  - **Z.AI GLM Coding Plan**（`zai` 國際版 / `zai-coding-cn` 中國版）。
+  - **Qwen Token Plan**（個人版/團隊版，區分國際與 `-cn` 中國區專用 Key）。
+  - **Xiaomi MiMo Token Plan**（按區域區分 `ams` / `sgp` / `cn` 專用 Key）。
 
-適合想以較低月費使用多種編碼模型的讀者。[Go 官方說明](https://opencode.ai/docs/go/)列出 $10/月；Pi 內建 `opencode-go` 模型服務商，用 Go 的 API Key 登入。當前名單有 GLM、Kimi、Qwen、DeepSeek、MiniMax、MiMo，也有 GPT、Grok 等，不能概括為“全是國內模型”。不同模型的月度用量上限不同；5 小時和每週視窗分別最多使用該模型月限額的 20% 和 50%。[檢視 Pi 接入說明](https://pi.dev/docs/latest/providers)
+### 3. `/login` 頂部的 `✦ Radius` 與 `✦ OpenRouter`
 
-### Command Code GOAT · $10/月
+在 Pi `1.11.0` 中執行 `/login` 或 `/logout`，清單最上方會出現帶 `✦` 標記的兩項：**`✦ Radius`** 和 **`✦ OpenRouter`**，其餘模型服務商按字母順序列在下方。
 
-適合願意設定自定義模型服務商、想在多種模型間切換的讀者。[GOAT 官方說明](https://commandcode.ai/docs/plans/goat)列出 $10/月；其 [模型服務商 API](https://commandcode.ai/docs/provider) 可使用方案內模型和額度。Pi 沒有預設的 GOAT 登入項，需要按 [Pi 自定義模型說明](https://pi.dev/docs/latest/models)接入相容 API。名單同時包括國內開放模型與部分 GPT、Gemini、Grok 等模型。官方列出 5 小時 $14、每週 $35 的用量視窗；每月具體可用量還要看所選模型。
+- **Radius** 是 Pi 開發團隊 Earendil 提供的可選付費推理閘道器與會員服務（支援統一多模型路由、組織管控與工作階段分享；`Pi 1.11.0` 在未儲存預設模型時會採用 Radius 推薦模型，底部狀態列會顯示 `(sub)` 或 `(payg)` 計費標識，切換按量信用額度時會彈出提示；背景見[Radius 官方譯文](/zh-TW/translations/radius)）。
+- **重要邊界：Pi 本體依然完全中立，不綁定 Radius。** 你可以只用自己的 API Key、任何官方支援的訂閱或自定義模型服務商（如未內建的相容方案按 [Pi 自定義模型說明](https://pi.dev/docs/latest/models) 設定），完全不需要註冊或購買 Radius。
 
-**怎麼選：** 想用國內模型且只按實際用量付費，先看 DeepSeek 官方 API；想使用 OpenAI 的 Codex 模型並同時使用 ChatGPT，先看 ChatGPT Plus；想以較低月費試用多種編碼模型，再看 OpenCode Go；願意自己設定介面、也需要 GOAT 模型名單時，最後考慮 Command Code GOAT。“可以高強度使用”只表示部分方案有一定用量空間，**不表示無限呼叫**；按量付費的 API 則應自行留意餘額與消費。第一次試用仍要檢視帳戶裡的額度和是否開啟額外付費。
-
-OpenCode Go 的“邀請他人可得 $5”目前沒有在其公開的 [Go 官方說明](https://opencode.ai/docs/go/)中找到固定活動條款，因此不計入上述價格或額度。若你的帳戶顯示邀請活動，請以當時後台列出的獎勵型別、領取條件和有效期為準；使用額度獎勵不等於月費減免。
+**怎麼選：** 已有上述 10 類訂閱之一且確認額度條款，直接用現有訂閱最省事；只想按實際用量小額試用，先看按量計費的官方 API（如 DeepSeek、Anthropic、OpenAI 或 OpenRouter）；如果方案未內建在 Pi 清單中，再看自定義模型服務商。任何方案的“額度空間”都**不等於無限呼叫**，開始前先確認限額與是否開啟超額計費。
 
 ## 1. 選擇一種登入方式
 
@@ -57,17 +65,30 @@ OpenCode Go 的“邀請他人可得 $5”目前沒有在其公開的 [Go 官方
 
 | 你已經擁有的存取方式 | 在 Pi 中的入口 | 開始前必須確認 |
 | --- | --- | --- |
-| Pi 官方當前列出的受支援訂閱 | 對應模型服務商的訂閱/OAuth 登入 | 訂閱等級是否符合要求；Pi 中的呼叫使用方案額度、額外用量還是其他餘額 |
-| 已訂閱並取得 API Key，或已有 API 餘額；Pi 內建該模型服務商 | 在 `/login` 中選擇對應模型服務商的 API Key | Key 屬於哪個帳戶；計費方式、餘額或限額；怎樣撤銷 Key |
-| 方案提供相容 API，但 Pi 未內建該模型服務商（如 GOAT） | 先看 [Pi 自定義模型說明](https://pi.dev/docs/latest/models)；本課的登入選單沒有現成入口 | 方案是否開放 API、怎樣設定 Key、模型是否在方案內以及用量限制 |
+| Pi 官方當前列出的受支援訂閱 | Pi 內 `/login`（或普通終端機 `pi auth login <provider>`）選擇對應使用者帳戶授權 | 訂閱等級是否符合要求；Pi 中的呼叫使用方案額度、額外用量還是其他餘額 |
+| 已訂閱並取得 API Key，或已有 API 餘額；Pi 內建該模型服務商 | Pi 內 `/login` 選擇 API Key，或終端機執行 `pi auth login <provider> --api-key` | Key 屬於哪個帳戶；計費方式、餘額或限額；怎樣撤銷 Key |
+| 方案提供相容 API，但 Pi 未內建該模型服務商 | 先看 [Pi 自定義模型說明](https://pi.dev/docs/latest/models)；本課的登入選單沒有現成入口 | 方案是否開放 API、怎樣設定 Key、模型是否在方案內以及用量限制 |
 | 只有普通聊天產品使用者帳戶 | 先不要繼續 | 該使用者帳戶是否真的包含 Pi 支援的模型存取方式 |
 | 兩者都沒有或無法確認 | 先不要繼續 | 先閱讀模型服務商當前說明，不為完成教學盲目充值 |
 
 在接入前，先完成三個檢查：
 
 1. 說清自己使用的是“訂閱認證”還是“API Key”，不能只說“我有使用者帳戶”。
-2. 在對應服務商帳戶中確認計費或額度狀態；上面的價格只是註明核驗日期的選擇參考，不代替付款頁和帳戶餘額。
+2. 在對應服務商帳戶中確認計費或額度狀態；付款頁和帳戶後台是唯一費用依據。
 3. 把本課停止條件設為一次無檔案連通測試。沒有確認費用前，不開始長任務，也不連續切換多個模型試跑。
+
+### 兩種認證入口：互動內 `/login` 與普通終端機 `pi auth`
+
+初學者可以直接在啟動 Pi 後於編輯區輸入 `/login`。從 **Pi 1.5.1** 起，你也可以不進入互動介面，直接在**普通終端機**完成登入、退出和憑據狀態檢查：
+
+```bash
+pi auth login <provider>              # 瀏覽器或裝置碼授權登入（可加 --no-browser）
+pi auth login <provider> --api-key    # 互動式儲存該 Provider 的 API Key
+pi auth check --provider <provider>   # 檢查憑據狀態（輸出 ready / not_ready / invalid）
+pi auth logout <provider>             # 移除 ~/.pi/agent/auth.json 中儲存的憑據
+```
+
+注意區分位置：上面帶 `pi auth` 的命令輸入在**普通終端機**；下面斜槓開頭的 `/login`、`/model` 輸入在 **Pi 底部的編輯區**。本課示例繼續演示最直觀的互動內 `/login`。
 
 如果你上一課後已經退出 Pi，先在終端機重新進入練習目錄。
 
@@ -87,7 +108,7 @@ pi
 
 ![Pi 中開啟的真實登入方式選擇選單](/images/02-Pi-登录方式-实操图.png)
 
-截圖記錄的是 Pi 0.80.10，停在選擇入口，沒有繼續提交使用者帳戶或憑據。Pi 1.4.0 的全屏選單還會顯示 Radius 入口；前兩項使用者帳戶與 API Key 的選擇方式相同。藍色箭頭表示當前選中項；你可以在使用者帳戶登入與 API Key 兩條路線之間移動。任何真實 Key、驗證碼和使用者帳戶資訊都不應進入教學截圖。
+截圖記錄的是早期版本（Pi `0.80.10`），停在選擇入口，沒有繼續提交使用者帳戶或憑據。Pi `1.11.0` 的全屏選單頂部會以 `✦` 標出 `Radius` 與 `OpenRouter`，下方按字母列出其他模型服務商（包含 `OpenAI Codex` 與 `Google AI Ultra` 等）；前兩項使用者帳戶登入與 API Key 的選擇方式保持不變。藍色箭頭表示當前選中項；任何真實 Key、驗證碼和使用者帳戶資訊都不應進入教學截圖。
 
 按介面提示選擇一條路線，並只完成剛才確認過的那一種。
 
@@ -152,6 +173,7 @@ pi
 
 [下一課，在正確的目錄中準備工作 →](/zh-TW/guide/ready-to-work)
 
-::: info 本次實機複查 · 2026-10-28
-在獨立設定和練習目錄中，用 Pi 1.4.0 開啟 `/login` 與 `/model` 選單，再用本機已有的 DeepSeek 環境憑據提交本課測試句，收到「Pi 已連接」，工作階段記錄中沒有工具呼叫。沒有重新進行 OAuth 授權或錄入 API Key，不能據此更新這些流程的歷史核驗日期；上面的價格與方案日期也保持不變。
+::: info 實機複查記錄 · 2026-12-23（Pi `1.11.0`）
+- **2026-12-23（Pi `1.11.0`）**：在獨立沙箱目錄中實測 `pi auth --help` 與 `pi auth check --provider openai --json`（未設定憑據時返回 `not_ready`，退出碼 `1`），並對照本機安裝的 Pi `1.11.0` 官方文件（`providers.md`、`subscriptions.md` 與 `CHANGELOG.md`）核驗 10 類訂閱清單、`✦ Radius` / `✦ OpenRouter` 排序與 `(sub)` / `(payg)` 狀態列標識、`OpenAI Codex` 名稱恢復以及 `pi auth` 命令用法。
+- **2026-10-28（Pi `1.4.0`）**：在獨立設定和練習目錄中開啟 `/login` 與 `/model` 選單，用已有 DeepSeek 環境憑據提交本課測試句並收到「Pi 已連接」（無工具呼叫）。本次未重複執行真實 OAuth 授權或付費模型呼叫。
 :::

@@ -106,3 +106,7 @@ pi --no-extensions --no-skills --skill ./bluebook-examples/action-list-latest/SK
 ## 失败恢复
 
 Skill 没被使用时，核对路径、元数据和启动参数；结果错误时回到原文验收，不先改 Skill 来掩盖一次任务错误。来源或内容异常时停止加载。
+
+## 兼容与核验记录
+
+2026-12-23 在独立沙箱目录中使用本机 **Pi `1.11.0`**（RPC 模式）核验：`--skill` 显式加载本案例的 `action-list-review/SKILL.md` 后，命令列表正常注册 `skill:action-list-review`。本案例未在本次复核中重新发起模型推理调用，仍以读者实操时的磁盘文件与输入指纹为准。

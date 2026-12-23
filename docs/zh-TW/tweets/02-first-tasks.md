@@ -84,13 +84,13 @@ next:
 >
 > 建議你一定要先實作起來，結合文件一起看。不然收藏再多，有沒有什麼實際的提升。
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
 <article class="tweet-entry" id="post-2091682103109017691">
 
-## 很多人問我 Pi Agent 和 Deepseek 代理框架（Agent Harness）有什麼區別？
+## 很多人問我 Pi Agent 和 Deepseek 代理框架有什麼區別？
 
 <span class="tweet-meta">2026-08-24 08:20:49 · 小墨同學原文</span>
 
@@ -196,7 +196,7 @@ next:
 >
 > 最主要也是我想嘗試一下用知識小短片的方式，來科普AI相關的知識，如果大家喜歡以後，我會多嘗試一些方向。
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -279,7 +279,7 @@ next:
 >
 > 給它生成了一組表情包，以後別人來問我，我就去看發自己的Pi表情包了😂
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -307,17 +307,17 @@ next:
 >
 > 或許有空的話，我還會繼續測試，看看整體的效果有沒有進步或者提升
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
 <article class="tweet-entry" id="post-2093634905037230252">
 
-## 同一個模型，換一個Agent Harness，就像換了一個模型？
+## 同一個模型，換一個代理框架（Agent Harness），就像換了一個模型？
 
 <span class="tweet-meta">2026-08-29 17:40:33 · 小墨同學原文</span>
 
-> 同一個模型，換一個Agent Harness，就像換了一個模型？
+> 同一個模型，換一個代理框架，就像換了一個模型？
 >
 > 最近我一直在看 Pi + Qwen3.8 這類本地模型實測，越看越覺得，以前把 Agent 能力都歸因到模型本身，可能一開始就想錯了。
 >
@@ -369,7 +369,7 @@ next:
 >
 > 所以這方面以後會越來越重要。
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -417,7 +417,7 @@ next:
 >
 > 保持本身的乾淨簡介，只有遇到對應的需求才去安裝外掛程式，不要為了所謂的功能就去增加過多的元件
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -483,7 +483,7 @@ next:
 >
 > 可能真正有意思的，不是選出最強 Agent，而是慢慢理解一個好 Agent 到底應該怎麼被設計出來。
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -524,7 +524,7 @@ next:
 >
 > 我自己的需求和理解，只有我自己知道，你開放了我才有機會構建自己的Agent！
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -574,7 +574,7 @@ next:
 >
 > Pi 核心有一句話不該進核心的東西就不進 Core，這個問題和便宜模型碰到一起，才真正開始省錢。
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -628,7 +628,7 @@ next:
 >
 > 先把對話整理乾淨，幹起活來又準又快。
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -662,11 +662,11 @@ next:
 >
 > 不能只相信模型的能力，如果遇到不安全的中轉站，中間人投毒或者提示詞汙染，很容易造成經濟和財產的損失，所以這方面也不能少。
 >
-> 雖然說我相信絕大部分人不會把Fable 5.1搬到Pi來執行，畢竟官方的API價格還是很貴的，但是想真正的測出一個模型的能力，就應該脫離厚重的Harness。
+> 雖然說我相信絕大部分人不會把Fable 5.1搬到Pi來執行，畢竟官方的API價格還是很貴的，但是想真正的測出一個模型的能力，就應該脫離厚重的代理框架。
 >
 > 直接使用模型本來的能力，看看它到底是神還是鬼
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -700,11 +700,11 @@ next:
 >
 > 模型能力本身可能沒問題，但 Token 快取怎麼算、OAuth 什麼時候重新整理、任務中斷以後怎麼續，這些外圍細節一樣會直接影響體驗。
 >
-> 很多時候，能不能很好的對接，是一個優良Harness的第一步。
+> 很多時候，能不能很好的對接，是一個優良代理框架的第一步。
 >
 > 我自己在實際使用中也遇到過相關的問題，雖然說PI是一個非常好的Agent，但是在處理多模型對接這方面還是有待提高
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -722,7 +722,7 @@ next:
 >
 > 大家來看看效果👇🏻
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -740,7 +740,7 @@ next:
 >
 > Pi都第一時間跟上了，Hermes啥時候把GPT-6對接上。
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -774,7 +774,7 @@ next:
 >
 > 所以 GPT-6 出來以後，我反而更看好 Pi 這種極簡 Agent 了。
 
-<p class="tweet-media-note">原帖包含圖片或影片，媒體素材待後續整理。</p>
+<p class="tweet-media-note">原帖附帶圖片或影片未歸檔，本檔案已定稿並僅保留文字記錄。</p>
 
 </article>
 
@@ -830,7 +830,7 @@ next:
 >
 > 我日常使用的Pi其實已經很乾淨了，但是現在能力越來越強，反而越乾淨，可能說起來有點反直覺。
 >
-> 以前模型能力不夠強，我們習慣性的往Agent裡面不斷加東西：技能、AGENTS.md、各種 Prompt，還有大家應該都用過的，PowerSkill或者一整套的skill。
+> 以前模型能力不夠強，我們習慣性的往Agent裡面不斷加東西：技能、AGENTS.md、各種 Prompt，還有大家應該都用過的，PowerSkill或者一整套的技能。
 >
 > 但是 GPT-6 Astra 出來以後，OpenAI Codex 的 Eric Provencher 專門提了一件事：
 >

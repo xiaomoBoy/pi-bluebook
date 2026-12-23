@@ -130,7 +130,7 @@ next:
 > 官方账号：@gearzero_alaya
 > 体验地址：
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -266,7 +266,7 @@ next:
 >
 > 但是我这个方案不适合所有人，只适合需要长时间使用Agent的用户，喜欢对你有帮助
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -320,7 +320,7 @@ next:
 >
 > 当这些软件里面的状态、按钮、运行环境都逐渐变成 Agent 可以理解和调用的 Tool，Vibe Coding 可能也不会一直停留在“帮我生成一个网页”，而是真正的可以在游戏生产当中制作出来。我自己想要的游戏。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 

@@ -109,3 +109,7 @@ Windows Git Bash 把 `shasum -a 256 -c` 換成 `sha256sum -c`。
 ## 失敗恢復
 
 一路失敗只重跑該路；選錯工作階段先退出並核對名稱。兩個角色準備修改同一檔案時立即停止，改為只返回結果，由主工作階段單獨寫最終稿。
+
+## 相容與核驗記錄
+
+2026-12-23 在獨立沙箱目錄中使用本機 **Pi `1.11.0`**（RPC 模式）核驗：`--no-extensions --tools read,grep,find,ls` 生效的活動工具清單準確收斂為 `find`、`grep`、`ls`、`read`，不含 `write`、`edit` 或 `bash`；`--name` 與 `/export` 用法在 `1.11.0` 中保持一致。

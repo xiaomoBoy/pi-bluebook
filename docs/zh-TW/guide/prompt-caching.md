@@ -25,7 +25,17 @@ next:
 
 模型每次回覆前，都要處理一長段輸入。連續對話時，新一輪輸入的前面往往和上一輪完全相同。支援提示快取的模型提供商可以複用這段已處理的字首，減少重複計算。
 
+<div class="concept-diagram"><img src="/images/diagrams/prefix-cache-compaction.svg" alt="輪次 1 與輪次 2 共享相同字首；壓縮後舊歷史轉為可讀摘要，提示快取字首隨之重置" loading="lazy"></div>
+
+*圖解：手機閱讀時可左右滑動圖片，或[開啟原圖](/images/diagrams/prefix-cache-compaction.svg)放大檢視。*
+
 可以把它想成一本已經翻到某頁的書。只要前面的頁面沒變，就可以接著讀；如果書的版本、章節順序或前面的內容變了，則需要重新處理。
+
+::: info Pi 1.5–1.11 中的預設快取最佳化（瞭解即可，不必手工調參）
+- **空閒自動保活（`cacheWarming: "idle"`，Pi `1.5.1` 起預設）**：對宣告瞭快取有效期的模型，Pi 不僅在活躍回覆期間保持快取，還會在任務間隙最多維持 30 分鐘；只有在估算可避免至少 $0.05 的快取失效重算成本時才觸發保活，預熱請求不進入模型上下文。若希望回到僅在執行中保活或徹底關閉，可在全域設定中改為 `"streaming"` 或 `"off"`。
+- **Anthropic 訊息執行緒（Pi `1.5.1`）**：支援該機制的 Anthropic 對話只續傳新增訊息由服務端延續上下文，當較早內容變動時自動回退為完整請求。
+- **GitHub Copilot 快取保留與預熱（Pi `1.7.0`）**：在受支援的 Claude 5.x / GPT-6 模型上切換思考強度，或在受支援的 Claude 5.x 模型上調整工具集時，Pi 會盡量保留 Copilot 提示快取，併為 Copilot Claude 模型啟用快取保活。
+:::
 
 ## 哪些變化容易打斷快取
 
@@ -68,4 +78,8 @@ next:
 ### 本章依據
 
 - [Pi 使用說明](https://pi.dev/docs/latest/usage)
+- [Pi 設定說明：`cacheWarming` 與 `notices.*`](https://pi.dev/docs/latest/settings)
+- [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
 - [提示快取（Prompt Caching） In Agents](https://earendil.com/posts/prompt-caching/)
+
+以上 `cacheWarming: "idle"` 預設值、Anthropic 訊息執行緒及 GitHub Copilot 快取保留行為複核於 **2026-12-23（Pi `1.11.0`）**，對照本機 Pi `1.11.0` 官方 `settings.md` 與 `CHANGELOG.md` 核驗。

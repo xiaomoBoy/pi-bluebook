@@ -22,13 +22,15 @@ next: { text: Pi Durable 入门专篇, link: /guide/pi-durable }
 - 演示项目：[Pi Durable Assistant v0.1.0](https://github.com/xiaomoBoy/pi-durable-assistant/releases/tag/v0.1.0)，基于 `@earendil-works/pi-durable@1.1.0`，MIT 许可。
 - 运行环境：Node.js 22.13 或以上、npm、Git。**不需要 API Key、Docker 或服务器。**
 
-::: warning 非官方项目
-Pi Durable Assistant 是本书作者小墨同学的个人开源项目，不是 Earendil 官方产品。Pi Durable 本身仍处于实验阶段，API 可能变化；本案例固定在上面的版本复现。
+::: warning 非官方项目与版本边界（2026-12-23 复核）
+Pi Durable Assistant 是本书作者小墨同学的个人开源项目，不是 Earendil 官方产品。
+
+`@earendil-works/pi-durable` 在 `1.6.1–1.11.0` 期间经历了多项破坏性 API 演进（包括 Signals / Gates / Parking Tools、`admit()` 准入接口调整以及 `1.11.0` 的 Durable Code Mode Parking `#12026`）。为确保本机零 Key 崩溃恢复步骤稳定可复现，**本案例刻意继续固定在 `v0.1.0` 与 `@earendil-works/pi-durable@1.1.0`**；不要在克隆目录里随意把依赖升级到 `1.11.0` 后再照抄旧代码。想了解 `1.11.0` 新能力与官方边缘部署架构，见[Pi Durable 专篇](/guide/pi-durable#pi-durable-evolution)与官方 [`pi-durable-cloudflare`](https://github.com/earendil-works/pi-durable-cloudflare)。
 :::
 
 ## 1. 取得固定版本
 
-在练习目录中执行：
+在练习目录中执行（Windows 用户继续使用 Git Bash，把前两行的 `~/Downloads/pi-practice` 换成 `~/pi-practice`）：
 
 ```bash
 mkdir -p ~/Downloads/pi-practice
@@ -154,10 +156,11 @@ curl -s -X POST http://127.0.0.1:3000/api/conversations/8/messages \
 - 只有声明为「可以安全重放」的工具，才会在恢复时重新执行；没有声明的工具，模型会收到「这次调用被打断了」，由它决定下一步。会写外部数据的工具，需要自己保证执行两遍也只生效一次。
 - 已经抓取的网页、已经发出的请求、写到外部的文件，不会因为恢复或分叉而撤销。
 
-不想自己准备服务器，可以了解 Cloudflare 版 [Pi Durable Edge](https://github.com/xiaomoBoy/pi-durable-edge)。它跑在 Workers 和 Durable Objects 上，提供一键部署按钮；目前是实验版，线上部署和崩溃恢复仍待实测，功能也少于本案例的项目。
+不想自己准备服务器，可优先参考 Earendil 官方的 Cloudflare Workers + Durable Objects 参考实现 [`pi-durable-cloudflare`](https://github.com/earendil-works/pi-durable-cloudflare) 与本书[授权译文：把 Pi Durable 跑在 Cloudflare 上](/translations/pi-durable-on-cloudflare)；也可以对照阅读作者早期的实验版 [Pi Durable Edge](https://github.com/xiaomoBoy/pi-durable-edge)（线上部署与崩溃恢复仍待实测，功能少于本案例项目）。
 
 ## 依据
 
 - [Pi Durable Assistant v0.1.0](https://github.com/xiaomoBoy/pi-durable-assistant/releases/tag/v0.1.0) 与其[快速开始文档](https://github.com/xiaomoBoy/pi-durable-assistant/blob/v0.1.0/docs/GETTING_STARTED.md)
 - [Pi Durable v1.1.0 README](https://github.com/earendil-works/pi/blob/v1.1.0/packages/durable/README.md)
+- [Earendil 官方 `pi-durable-cloudflare` 仓库](https://github.com/earendil-works/pi-durable-cloudflare) 与[本书授权译文](/translations/pi-durable-on-cloudflare)
 - [Earendil：Pi Durable 发布文章](https://earendil.com/posts/pi-durable/) 及本书[授权译文](/translations/pi-durable)

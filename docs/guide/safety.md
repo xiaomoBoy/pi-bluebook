@@ -21,11 +21,20 @@ Pi 不只是一个聊天窗口。它可以读写文件、运行命令，Extensio
 
 处理不可信的仓库、脚本或数据时，需要容器、虚拟机或专用账户等真正的隔离边界。Project Trust 只决定是否加载项目级配置和资源，不是运行时沙箱。不要对来路不明的项目一路确认。
 
+<div class="concept-diagram"><img src="/images/diagrams/project-trust-boundary.svg" alt="Project Trust 只决定是否加载项目资源，Pi 的文件、命令和网络能力仍由账户、容器或虚拟机限制" loading="lazy"></div>
+
+*图解：手机阅读时可左右滑动图片，或[打开原图](/images/diagrams/project-trust-boundary.svg)放大查看。*
+
 Project Trust 还有明确例外：`AGENTS.override.md`、`AGENTS.md` 和 `CLAUDE.md` 默认仍会作为上下文文件加载。拒绝信任不是“什么项目文字都不读取”；对陌生仓库应先在隔离环境审查，或用 `--no-context-files` 关闭这类上下文加载，并继续遵守最小权限原则。
 
 仓库文档、注释和构建输出都可能包含 Prompt Injection。Project Trust 无法可靠识别或阻止这些内容影响 Agent；不可信输入仍要按不可信代码和数据处理。
 
 容器也要看挂载边界：把宿主工作目录以可写方式挂进容器，容器里的写入仍会改动宿主文件；无意挂载 `~/.pi/agent` 还会暴露认证与会话。使用宿主 Pi 再把部分工具路由到隔离环境时，其他 Extension 也可能继续在宿主运行。真正隔离前必须看清进程、文件、凭据和网络分别在哪里。
+
+::: info 工具收紧参数与官方隔离路线（Pi `1.11.0`）
+- **缩小模型可见工具面（不是系统沙箱）**：除了 `--tools read,grep,find,ls` 整组白名单，Pi 也支持在默认工具集上做增量增减（如 `pi --tools +codemode,-write`）或用黑名单直接禁用工具（如 `pi --exclude-tools write,edit`，同时覆盖内置、扩展与 MCP 工具）。它们能减少误操作，但**只要仍开放 `bash` 或运行在宿主用户权限下，就依然不是安全沙箱**。
+- **系统级隔离优先走容器或微虚拟机**：Pi 从 `1.5.0` 起已移除早期的原生 `sandbox/` 示例，官方当前在 [Pi Containerization](https://pi.dev/docs/latest/containerization) 中汇总了四类隔离方式——**Plain Docker**、**Docker Sandboxes**、**NVIDIA OpenShell**，以及把内置工具和 `!` 命令路由进本地 Linux 微虚拟机的 **[Gondolin](https://github.com/earendil-works/gondolin)** 扩展（需注意 Gondolin 子进程会继承宿主环境变量，敏感 Key 仍需单独管控）。
+:::
 
 ## 开始前的四问
 
@@ -93,6 +102,8 @@ git status --short 2>/dev/null || true
 
 - [Pi Security](https://pi.dev/docs/latest/security)
 - [Pi Containerization](https://pi.dev/docs/latest/containerization)
+- [Gondolin 微虚拟机项目](https://github.com/earendil-works/gondolin)
 - [Pi 使用说明中的 Project Trust](https://pi.dev/docs/latest/usage#project-trust)
+- [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
 
-安全与 Project Trust 边界核验于 2026-09-09。
+安全边界、容器与 Gondolin 路线及工具参数于 **2026-12-23** 对照本机 **Pi `1.11.0`** 官方文档（`security.md`、`containerization.md`）核验，并在独立沙箱中实测 `--tools read,grep,find,ls`、`--tools +codemode,-write`（生效工具为 `bash, codemode, edit, read`）与 `--exclude-tools write,edit`（生效工具为 `bash, read`）。

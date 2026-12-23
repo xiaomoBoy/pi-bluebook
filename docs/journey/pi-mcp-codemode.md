@@ -5,8 +5,8 @@ prev:
   text: 为什么把会话与上下文留在手里
   link: /journey/why-pi-keeps-context-editable
 next:
-  text: 写在蓝皮书之外
-  link: /journey/
+  text: 98 条推文档案
+  link: /tweets/
 ---
 
 <span class="library-status">小墨同学札记 · 文章导读</span>
@@ -15,7 +15,7 @@ next:
 
 如果你更早接触 Pi，大概记得它的官网曾经明确写着“不支持 MCP”，作者在播客和文章里也不止一次表达过对 MCP 的怀疑。可升级到 0.99.0 之后，你会发现 MCP 已经成了 Pi 的内置功能。2026 年 9 月 29 日，Earendil 发表了《“You Said No MCP!”》，专门回答这个转变。
 
-这篇导读用我自己的话梳理文章的四个要点。想看原文论证，请读[英文原文](https://earendil.com/posts/you-said-no-mcp/)。
+这篇导读用我自己的话梳理文章的四个要点。想看原文完整论证，可读本站的[官方授权中文译文](/translations/you-said-no-mcp)或[英文原文](https://earendil.com/posts/you-said-no-mcp/)。
 
 ## 一、不是突然改口，是 MCP 和 Pi 都变了
 
@@ -63,6 +63,17 @@ Codemode 特别之处在于它运行在 Harness 这一侧。最好把它理解�
 - **配置了 MCP，Codemode 会自动加载**；没配置 MCP 也可以把 Codemode 加为默认工具。原文建议直接让 Pi 自己改配置来启用它。
 - **MCP 进入核心，不等于“装得越多越好”。** 每接入一个服务器，都要承担工具说明、认证和维护成本；先确认它解决了什么具体问题，再接入。
 
+## 2026-12 后记：Pi 1.5–1.11 的最新演进
+
+在 `0.99.0` 首次引入之后，Pi 在 `1.8.0`–`1.11.0` 对 MCP 与 Codemode 做了几项关键收口：
+
+- **`mcp.json` 官方 Schema 与无状态协议（`1.8.0`）**：可用 `"$schema": "https://pi.dev/schemas/mcp.schema.json"` 做编辑器校验，并支持自动协商 MCP `2026-07-28` 无状态协议。
+- **Codemode 提示大幅瘦身与 `api()` 动态发现（`1.9.0`）**：`codemode.inlineBudget` 默认从 `3000` 降为 **`0`**，工具与 MCP 签名不再预先塞进上下文，脚本按需通过 `api(...)` 查询。
+- **不阻塞启动（`1.10.0`）**：慢速 MCP 服务器不再拖慢 Pi 启动，只在脚本调用待就绪命名空间时等待。
+- **扩展到图像与分类模型（`1.11.0`）**：可在 `models.json` 中为任意 Provider 声明 `"type": "classifier"` 或 `"type": "image"`，供 Codemode 调用。
+
+详细版本变更见 [Pi 1.5–1.11 更新要点](/releases/pi-1-11)。
+
 ::: info 说明
-本文是小墨同学对 Earendil 文章《“You Said No MCP!”》的个人导读，不是译文；观点归纳以[英文原文](https://earendil.com/posts/you-said-no-mcp/)为准，版本细节以 [Pi 官方更新记录](/releases/)为准。
+本文是小墨同学对 Earendil 文章《“You Said No MCP!”》的个人导读，不是译文；完整中文译文见[《“你说过不要 MCP！”》](/translations/you-said-no-mcp)，观点归纳以[英文原文](https://earendil.com/posts/you-said-no-mcp/)为准，版本细节以 [Pi 官方更新记录](/releases/)为准。
 :::

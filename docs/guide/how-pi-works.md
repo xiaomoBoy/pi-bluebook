@@ -23,7 +23,9 @@ Pi 是组织运行过程的 Agent Harness。模型负责判断下一步，工具
 
 ## 先看完整运行链
 
-![Pi 从一条 Prompt 到一次完整 Agent Loop：Pi 从当前 Session 组装 Context，调用模型；模型可以反复调用工具并读取结果，最后回复用户并把过程写回 Session；上下文过长时才进入 Compaction。](/images/diagrams/pi-agent-loop.svg)
+<div class="concept-diagram"><img src="/images/diagrams/pi-agent-loop.svg" alt="Pi 从一条 Prompt 到一次完整 Agent Loop：Pi 从当前 Session 组装 Context，调用模型；模型可以反复调用工具并读取结果，最后回复用户并把过程写回 Session；上下文过长时才进入 Compaction。" loading="lazy"></div>
+
+*图解：手机阅读时可左右滑动图片，或[打开原图](/images/diagrams/pi-agent-loop.svg)放大查看。*
 
 图里最重要的不是箭头数量，而是中间那一圈：
 
@@ -171,10 +173,10 @@ Pi 把 Tool Result 加入消息历史，再次调用模型。模型此时可以�
 ### 本篇依据
 
 - [Pi SDK：System Prompt、Tools、Skills 与 Context Files](https://pi.dev/docs/latest/sdk)
-- [Pi Agent Core：带 Tool Call 的事件序列](https://github.com/badlogic/pi-mono/tree/main/packages/agent)
+- [Pi Agent Core：带 Tool Call 的事件序列](https://github.com/earendil-works/pi/tree/main/packages/agent)
 - [Pi Extensions：Agent Loop 前后的事件与上下文调整](https://pi.dev/docs/latest/extensions)
 - [Pi Skills：按需加载与渐进披露](https://pi.dev/docs/latest/skills)
 - [Pi Sessions](https://pi.dev/docs/latest/sessions)
 - [Pi Compaction](https://pi.dev/docs/latest/compaction)
 
-以上动态行为核验于 2026-09-11。Pi 的资源加载、事件和压缩机制可能继续更新，以官方 Latest 文档和对应源码为准。
+以上动态行为复核于 2026-12-23（Pi `1.11.0`）。Pi 的资源加载、事件和压缩机制可能继续更新，以官方 Latest 文档和对应源码为准。

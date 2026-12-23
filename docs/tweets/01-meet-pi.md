@@ -52,7 +52,7 @@ next:
 >
 > 完整内容看下面的文章👇
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -138,7 +138,7 @@ next:
 >
 > 感兴趣的话可以去看他博客  @badlogicgames。产品号是 @pidotdev。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -163,7 +163,7 @@ next:
 >
 > 感兴趣的话可以去看他博客  @badlogicgames。产品号是 @pidotdev。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -281,7 +281,7 @@ next:
 >
 > 学习网站，我只推荐一个：
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -422,7 +422,7 @@ next:
 >
 > 马上在你的电脑安全使用吧。🔥
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -485,7 +485,7 @@ next:
 >
 > 社区多向发展才是我希望的，做完的东西会越来越多。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -510,7 +510,7 @@ next:
 >
 > 更新命令：pi update。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -559,7 +559,7 @@ next:
 >
 > 如果你最近也在玩 Pi，pi-autoresearch 我很推荐试一下。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -600,7 +600,7 @@ next:
 > Pi 简单的是 Core，不是你的最终工作流。
 > 它只是把复杂不复杂的选择权，留给了你。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -640,7 +640,7 @@ next:
 >
 > 可能 Pi 今天这种“什么都想留给你自己决定”的性格，从十几年前的 libGDX 就已经能看到一点影子了。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -666,7 +666,7 @@ next:
 >
 > 现在有两个方案一个是使用Tailscale 最简单，一个是使用CloudFlare Tunnel的方式，各有各的优点。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -692,7 +692,7 @@ next:
 >
 > 我很期待Pi v2的到来，你会带给我一个什么样的惊喜？
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -730,7 +730,7 @@ next:
 >
 > 使用的越多，了解的越多，你才能真正的学习会它。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -780,7 +780,7 @@ next:
 >
 > 如果你已经不满足于装几个插件，而是想真正开始改自己的 Pi，这个项目很值得拿来当参考库。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -896,7 +896,7 @@ next:
 >
 > 这三篇看完，我觉得基本就能开始看懂 Pi 了。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -946,7 +946,7 @@ next:
 >
 > 这三篇看完，我觉得基本就能开始看懂 Pi 了。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 

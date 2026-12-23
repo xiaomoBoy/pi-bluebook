@@ -84,7 +84,7 @@ next:
 >
 > 建议你一定要先实操起来，结合文档一起看。不然收藏再多，有没有什么实际的提升。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -196,7 +196,7 @@ next:
 >
 > 最主要也是我想尝试一下用知识小短片的方式，来科普AI相关的知识，如果大家喜欢以后，我会多尝试一些方向。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -279,7 +279,7 @@ next:
 >
 > 给它生成了一组表情包，以后别人来问我，我就去看发自己的Pi表情包了😂
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -307,7 +307,7 @@ next:
 >
 > 或许有空的话，我还会继续测试，看看整体的效果有没有进步或者提升
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -369,7 +369,7 @@ next:
 >
 > 所以这方面以后会越来越重要。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -417,7 +417,7 @@ next:
 >
 > 保持本身的干净简介，只有遇到对应的需求才去安装插件，不要为了所谓的功能就去增加过多的组件
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -483,7 +483,7 @@ next:
 >
 > 可能真正有意思的，不是选出最强 Agent，而是慢慢理解一个好 Agent 到底应该怎么被设计出来。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -524,7 +524,7 @@ next:
 >
 > 我自己的需求和理解，只有我自己知道，你开放了我才有机会构建自己的Agent！
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -574,7 +574,7 @@ next:
 >
 > Pi 核心有一句话 不该进核心的东西就不进 Core，这个问题和便宜模型碰到一起，才真正开始省钱。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -628,7 +628,7 @@ next:
 >
 > 先把对话整理干净，干起活来又准又快。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -666,7 +666,7 @@ next:
 >
 > 直接使用模型本来的能力，看看它到底是神还是鬼
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -704,7 +704,7 @@ next:
 >
 > 我自己在实际使用中也遇到过相关的问题，虽然说PI是一个非常好的Agent，但是在处理多模型对接这方面还是有待提高
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -722,7 +722,7 @@ next:
 >
 > 大家来看看效果👇🏻
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -740,7 +740,7 @@ next:
 >
 > Pi都第一时间跟上了，Hermes啥时候把GPT-6对接上。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 
@@ -774,7 +774,7 @@ next:
 >
 > 所以 GPT-6 出来以后，我反而更看好 Pi 这种极简 Agent 了。
 
-<p class="tweet-media-note">原帖包含图片或视频，媒体素材待后续整理。</p>
+<p class="tweet-media-note">原帖附带图片或视频未归档，本档案已定稿并仅保留文字记录。</p>
 
 </article>
 

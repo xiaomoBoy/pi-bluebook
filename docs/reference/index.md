@@ -43,12 +43,15 @@ FAQ、故障排查手册与热词表会互相引用，并继续连接主线课�
 
 | 能力 | 主题入口 | 先记住的一句话 |
 | --- | --- | --- |
+| Pi 四产品家族定位 | [Pi 家族与 CLI / Roam 区别](/reference/faq#pi-vs-pi-coding-agent) | Pi AI、Pi Durable、Pi CLI 与 Pi Roam 各有定位，[Roam 不替代 Pi CLI](/reference/faq#pi-cli-vs-roam) |
 | 固化方法与新增能力 | [Skill、Extension 与 Package](/guide/skills-extensions-packages) | Skill 教它怎么做，Extension 给它新的运行能力 |
 | 选择第三方扩展 | [插件推荐](/plugins/) | 先确认需求和来源，只试一个最接近问题的插件 |
 | 选择不同 Agent 路线 | [Pi、OMP 与 Selesai Code](/reference/pi-forks) | 区分原版 Pi 与两个独立分支，按任务决定是否换工具 |
 | 多任务分工 | [子 Agent](/guide/subagents) | 分工之后仍需统一证据和最终验收 |
+| 跨进程持久化恢复 | [Pi Durable 入门专篇](/guide/pi-durable) | 面向崩溃恢复与长期运行应用，不替代日常 Pi CLI |
 | 安全地执行任务 | [权限、隔离与验收](/guide/safety) | 成功返回不等于业务结果已经完成 |
 | 长时间运行 | [VPS 与长期任务](/guide/vps-and-long-running) | 先设计检查点、恢复路径和停止条件 |
+| 近期版本与升级迁移 | [Pi 1.5–1.11 更新要点](/releases/pi-1-11) | 速查 `1.5–1.11` 的 MCP、Codemode、主题与破坏性变化 |
 
 ## 操作入口
 
@@ -61,22 +64,34 @@ FAQ、故障排查手册与热词表会互相引用，并继续连接主线课�
 
 ## 常用命令速查
 
-下面只列主线实际使用的入口。普通终端命令与 Pi 内部命令不要混输。
+下面只列主线与日常排障实际使用的入口。普通终端命令与 Pi 内部命令不要混输。
 
 | 在哪里输入 | 命令 | 用途 |
 | --- | --- | --- |
-| 普通终端 | `pi` | 在当前目录启动交互界面 |
+| 普通终端 | `pi` | 在当前目录启动交互界面（Pi `1.0.0+` 默认全屏 TUI） |
 | 普通终端 | `pi --version` | 查看当前安装版本 |
 | 普通终端 | `pi update` | 只更新 Pi 本体 |
 | 普通终端 | `pi update --models` | 只刷新模型目录 |
+| 普通终端 | `pi auth login` / `logout` / `check` | 在普通终端登录、退出或检查 Provider 凭据状态 |
+| 普通终端 | `pi mcp add` / `list` / `login` | 添加、查看或认证 MCP 服务器 |
 | 普通终端 | `pi list` | 查看设置中登记的 Package |
 | 普通终端 | `pi -c` | 继续当前项目最近会话 |
 | 普通终端 | `pi -r` | 打开当前项目会话选择器 |
+| 普通终端 | `pi --tui-mode regular` | 退出全屏模式，回到传统终端滚动输出 |
+| 普通终端 | `pi --tools +name,-name` | 在默认工具集上增减工具（如 `--tools +codemode,-write`） |
+| 普通终端 | `pi --exclude-tools <模式>` | 按名称或通配排除指定工具（如 `--exclude-tools 'mcp__*'`） |
+| 普通终端 | `pi --no-mcp` | 本次运行不连接任何 MCP 服务器 |
+| 普通终端 | `pi --agent-dir <目录>` | 指定独立用户配置与认证目录，便于隔离实验 |
+| 普通终端 | `pi --approve` | 启动时直接信任当前项目的项目级资源（需先审查项目） |
 | 普通终端 | `pi --no-extensions -e ./file.ts` | 忽略自动发现的 Extension，只显式加载一个文件 |
 | 普通终端 | `pi --no-skills --skill ./SKILL.md` | 忽略自动发现的 Skill，只显式加载一个文件 |
-| Pi 编辑区 | `/login` | 管理模型服务认证 |
+| Pi 编辑区 | `/login` | 管理模型服务认证（订阅、API Key 及可选 Radius） |
 | Pi 编辑区 | `/logout` | 清除选定 Provider 的本地凭据 |
 | Pi 编辑区 | `/model` | 选择当前模型 |
+| Pi 编辑区 | `/settings` | 打开交互式设置菜单（主题、全屏模式、启动显示等） |
+| Pi 编辑区 | `/mcp` | 查看并管理当前 MCP 服务器连接状态 |
+| Pi 编辑区 | `/session` | 查看当前会话文件、ID、消息数、Token 与估算费用 |
+| Pi 编辑区 | `/share` | 分享当前会话（按设置可选 Gist 或 Radius） |
 | Pi 编辑区 | `/name 名称` | 设置会话显示名 |
 | Pi 编辑区 | `/resume` | 浏览并切换会话 |
 | Pi 编辑区 | `/tree` | 在当前会话树中选择节点 |
@@ -87,17 +102,26 @@ FAQ、故障排查手册与热词表会互相引用，并继续连接主线课�
 
 Package 管理命令输入在普通终端：`pi install <来源>` 安装，`pi list` 查看，`pi config` 启用或停用资源，`pi remove <来源>` 移除。Package 可能包含可执行 Extension 与会引导 Agent 执行操作的 Skill；看不清来源和完整内容时不要安装。
 
-命令行为会随版本变化；本表核验于 2026-09-09。遇到不一致时先运行 `pi --help`，再查 [Using Pi](https://pi.dev/docs/latest/usage) 和对应专题页。
+命令行为会随版本变化；本表核验于 **2026-12-23 · Pi 1.11.0**。遇到不一致时先运行 `pi --help`，再查 [Using Pi](https://pi.dev/docs/latest/usage)、[Pi 1.5–1.11 更新要点](/releases/pi-1-11)和对应专题页。
 
 ## 文件与配置位置
 
 | 位置 | 作用 | 边界 |
 | --- | --- | --- |
-| `~/.pi/agent/` | 用户级认证、设置、会话与资源 | 可能包含凭据和私人会话，不要上传 |
+| `~/.pi/agent/` | 用户级认证、设置、会话与资源（可用 `--agent-dir` 覆盖） | 可能包含凭据和私人会话，不要上传 |
+| `~/.pi/agent/mcp.json` | 用户级 MCP 服务器配置 | 仅接入可信服务器；OAuth 凭据保存在用户配置目录 |
 | `.pi/` | 当前项目的设置、Extension、Skill 等 | 项目资源受 Project Trust 控制 |
+| `.pi/mcp.json` | 项目级 MCP 服务器配置（也可启用或停用用户级服务器） | 受 Project Trust 控制，接入前先审查命令与地址 |
 | `.agents/skills/` | 可被多个 Agent 工具发现的项目 Skill | 项目级资源，需要先审查来源 |
 | `AGENTS.md`、`CLAUDE.md` | 项目上下文说明 | 默认加载不受拒绝 Project Trust 保护，可用 `--no-context-files` 关闭 |
-| `docs/public/` | 本蓝皮书站点的公开下载材料 | 构建后复制到网站根路径，不放凭据 |
+
+Pi 官方提供 5 份 JSON Schema，可在对应配置文件首行加入 `"$schema"` 以在编辑器中启用补全和校验：
+
+- `https://pi.dev/schemas/settings.schema.json`（`settings.json`）
+- `https://pi.dev/schemas/models.schema.json`（`models.json`）
+- `https://pi.dev/schemas/keybindings.schema.json`（`keybindings.json`）
+- `https://pi.dev/schemas/theme.schema.json`（自定义主题；Pi `1.2.0` 起启动时也会按此校验）
+- `https://pi.dev/schemas/mcp.schema.json`（`mcp.json`；Pi `1.8.0` 起提供）
 
 ## 故障排查顺序
 
@@ -117,13 +141,14 @@ Package 管理命令输入在普通终端：`pi install <来源>` 安装，`pi l
 
 ## 延伸阅读
 
-官方授权译文不是主线课程。它们按本版目录作为独立专区保留，从对应章节进入，用原作者的完整文章进一步解释一个机制：
+版本更新与官方授权译文不是主线课程，但适合在学完对应模块后进一步核对机制与最新演进：
 
+- 了解近期版本变化：[Pi 1.5–1.11 更新要点](/releases/pi-1-11) · [Pi 四产品家族定位（FAQ）](/reference/faq#pi-vs-pi-coding-agent)
 - 学完第 7 课后：[无法随身带走的会话](/translations/session-portability)
 - 学完第 8 课后：[Pi 中的压缩机制](/translations/compaction-in-pi)
 - 学完第 9 课后：[Agent 中的提示缓存](/translations/prompt-caching)
 
-[查看全部官方授权译文](/translations/)
+[查看全部官方授权译文](/translations/) · [查看全部版本更新](/releases/)
 
 ::: tip 怎么使用参考手册
 先用搜索或上面的主题索引定位问题；需要建立完整理解时，再沿着页面顶部的课程归属回到对应章节。

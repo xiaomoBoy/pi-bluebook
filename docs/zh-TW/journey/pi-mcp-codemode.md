@@ -5,8 +5,8 @@ prev:
   text: 為什麼把工作階段與上下文留在手裡
   link: /zh-TW/journey/why-pi-keeps-context-editable
 next:
-  text: 寫在藍皮書之外
-  link: /zh-TW/journey/
+  text: 98 條推文檔案
+  link: /zh-TW/tweets/
 ---
 
 <span class="library-status">小墨同學札記 · 文章導讀</span>
@@ -15,7 +15,7 @@ next:
 
 如果你更早接觸 Pi，大概記得它的官網曾經明確寫著“不支援 MCP”，作者在播客和文章裡也不止一次表達過對 MCP 的懷疑。可升級到 0.99.0 之後，你會發現 MCP 已經成了 Pi 的內建功能。2026 年 9 月 29 日，Earendil 發表了《“You Said No MCP!”》，專門回答這個轉變。
 
-這篇導讀用我自己的話梳理文章的四個要點。想看原文論證，請讀[英文原文](https://earendil.com/posts/you-said-no-mcp/)。
+這篇導讀用我自己的話梳理文章的四個要點。想看原文完整論證，可讀本站的[官方授權中文譯文](/zh-TW/translations/you-said-no-mcp)或[英文原文](https://earendil.com/posts/you-said-no-mcp/)。
 
 ## 一、不是突然改口，是 MCP 和 Pi 都變了
 
@@ -63,6 +63,17 @@ Codemode 特別之處在於它執行在代理框架這一側。最好把它理�
 - **設定了 MCP，Codemode 會自動載入**；沒設定 MCP 也可以把 Codemode 加為預設工具。原文建議直接讓 Pi 自己改設定來啟用它。
 - **MCP 進入核心，不等於“裝得越多越好”。** 每接入一個伺服器，都要承擔工具說明、認證和維護成本；先確認它解決了什麼具體問題，再接入。
 
+## 2026-12 後記：Pi 1.5–1.11 的最新演進
+
+在 `0.99.0` 首次引入之後，Pi 在 `1.8.0`–`1.11.0` 對 MCP 與 Codemode 做了幾項關鍵收口：
+
+- **`mcp.json` 官方 Schema 與無狀態協議（`1.8.0`）**：可用 `"$schema": "https://pi.dev/schemas/mcp.schema.json"` 做編輯器校驗，並支援自動協商 MCP `2026-07-28` 無狀態協議。
+- **Codemode 提示大幅瘦身與 `api()` 動態發現（`1.9.0`）**：`codemode.inlineBudget` 預設從 `3000` 降為 **`0`**，工具與 MCP 簽名不再預先塞進上下文，指令碼按需透過 `api(...)` 查詢。
+- **不阻塞啟動（`1.10.0`）**：慢速 MCP 伺服器不再拖慢 Pi 啟動，只在指令碼呼叫待就緒名稱空間時等待。
+- **擴充到影象與分類模型（`1.11.0`）**：可在 `models.json` 中為任意模型服務商（Provider）宣告 `"type": "classifier"` 或 `"type": "image"`，供 Codemode 呼叫。
+
+詳細版本變更見 [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)。
+
 ::: info 說明
-本文是小墨同學對 Earendil 文章《“You Said No MCP!”》的個人導讀，不是譯文；觀點歸納以[英文原文](https://earendil.com/posts/you-said-no-mcp/)為準，版本細節以 [Pi 官方更新記錄](/zh-TW/releases/)為準。
+本文是小墨同學對 Earendil 文章《“You Said No MCP!”》的個人導讀，不是譯文；完整中文譯文見[《“你說過不要 MCP！”》](/zh-TW/translations/you-said-no-mcp)，觀點歸納以[英文原文](https://earendil.com/posts/you-said-no-mcp/)為準，版本細節以 [Pi 官方更新記錄](/zh-TW/releases/)為準。
 :::

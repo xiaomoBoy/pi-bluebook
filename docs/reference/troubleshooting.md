@@ -15,7 +15,7 @@ next:
 
 这不是错误代码百科，也不从“Session、Context、Extension”这些知识分类开始。先找到你眼前看到的现象，再按同一条路线处理：**保留现场 → 检查最小条件 → 建立干净基线 → 每次只恢复一个变量 → 到达停止条件就停。**
 
-涉及命令和当前行为的内容核验于 **2026 年 9 月 11 日**，本机版本为 Pi `0.80.10`。实际输出不一致时，先以你本机的 `pi --help` 和 [Pi 最新官方文档](https://pi.dev/docs/latest) 为准。
+涉及命令和当前行为的内容核验于 **2026-12-23 · Pi 1.11.0**。实际输出不一致时，先以你本机的 `pi --help` 和 [Pi 最新官方文档](https://pi.dev/docs/latest) 为准。
 
 ::: warning 先不要做的事
 不要一上来重装、清空 `~/.pi/agent/`、删除 Session、运行 `pi update --all`，或同时停用一批自己记不清的插件。这些动作会改变现场，让原来的问题更难定位；认证目录还可能包含私人会话与凭据。
@@ -25,28 +25,30 @@ next:
 
 | 看到的现象 | 先进入 |
 | --- | --- |
-| 普通终端提示 `command not found`，或 Pi 界面根本打不开 | [启动不了](#cannot-start) |
-| Pi 能打开，但模型列表为空、缺少目标模型或请求报认证错误 | [模型不出来](#model-missing) |
-| 启动时出现 `.ts`、import、工具或命令注册错误 | [Extension 加载失败](#extension-failed) |
+| 普通终端提示 `command not found`、界面打不开，或 `pi update` 提示迁移 | [启动与更新异常](#cannot-start) |
+| 模型列表为空、只传 `--provider` 报错、Azure 改名或认证错误 | [模型不出来](#model-missing) |
+| 启动时出现 `.ts`、import、主题校验或升级后 Extension API 报错 | [Extension 加载失败](#extension-failed) |
 | Skill 能看到却不执行，或 `/skill:name` 不存在 | [Skill 没触发](#skill-not-triggered) |
-| `pi -c`、`pi -r` 找不到原来的任务 | [Session 找不到](#session-missing) |
+| `pi -c`、`pi -r` 找不到任务，或恢复会话提示原目录不存在 | [Session 找不到](#session-missing) |
 | 界面已经打开，但发送后长期没有新内容 | [突然不响应](#not-responding) |
-| Context 接近上限、压缩失败或压缩后忘了关键要求 | [Context 爆了](#context-full) |
+| Context 接近上限、压缩报 `token cap` 或压缩后忘了关键要求 | [Context 爆了](#context-full) |
 | 单独启用都正常，一起启用就报错或行为改变 | [插件互相冲突](#resource-conflict) |
 | Pi 读错目录、修改越界，或“说完成”但文件不对 | [文件和工具结果异常](#wrong-files) |
+| MCP 服务器连接超时、OAuth 认证失败或怀疑拖慢使用 | [MCP 连接与认证异常](#mcp-issues) |
+| 全屏不能滚屏、输入 `@` 后符号消失，或 Windows 终端显示/截断异常 | [全屏、输入与 Windows 终端](#tui-input-windows) |
 
 ### 建立最小基线
 
-很多问题都需要先回答一个问题：**不用任何项目资源和自动发现资源时，Pi 能不能正常启动？**
+很多问题都需要先回答一个问题：**不用任何项目资源、MCP 服务器和自动发现资源时，Pi 能不能正常启动？**
 
 在普通终端运行：
 
 ```bash
-pi --no-approve --no-extensions --no-skills --no-context-files \
+pi --no-approve --no-mcp --no-extensions --no-skills --no-context-files \
   --no-prompt-templates --no-themes --verbose
 ```
 
-这条命令只用于排查。它临时忽略项目资源、Extension、Skill、上下文文件、提示模板和主题，但不是沙箱，也不会修复任何东西。
+这条命令只用于排查。它临时忽略项目资源、MCP 服务器、Extension、Skill、上下文文件、提示模板和主题，但不是沙箱，也不会修复任何东西。
 
 - 基线也失败：优先查安装、Node、终端、认证或 Provider。
 - 基线正常：问题更可能来自项目目录、Session 或某个附加资源。
@@ -80,11 +82,16 @@ Windows 用户在本书约定的 Git Bash 中运行这些命令。如果 `comman
 如果 `pi --version` 正常，但交互界面打不开，先运行本页的[最小基线](#建立最小基线)。如果仍卡在启动网络阶段，再试一次：
 
 ```bash
-pi --offline --no-approve --no-extensions --no-skills \
+pi --offline --no-approve --no-mcp --no-extensions --no-skills \
   --no-context-files --no-prompt-templates --no-themes --verbose
 ```
 
 `--offline` 只用于判断启动网络操作是否相关。离线能打开不代表 Provider 调用一定正常，也不应直接得出“网络就是唯一原因”。
+
+**升级与更新提示（Pi `1.0.1+`）**
+
+- **`pi update` 提示从 npm 迁移到官方安装器**：npm 全局安装不再锁定间接依赖，`pi update` 会建议改用官方 `pi.dev` 安装器，便于固定依赖并在更新后自动清理旧版本。
+- **需要自定义更新命令**：如果所在环境通过包管理器、内部镜像或封装脚本管理 Pi 升级，可设置环境变量 `PI_SELF_UPDATE_COMMAND` 指定自定义更新命令，避免 `pi update` 执行默认路径。
 
 **什么时候停止**
 
@@ -107,17 +114,20 @@ pi --offline --no-approve --no-extensions --no-skills \
 先把三个问题分开：目录里有没有这个模型、当前有没有凭据、账号是否真有该模型的调用权限。安装 Pi 本身不会自动获得模型或额度。
 
 ```bash
+pi auth check
 pi --list-models
 pi --list-models 关键词
 pi update --models
 ```
 
-前两条只查看当前目录；第三条刷新模型目录，不升级 Pi 本体。然后启动 Pi，在编辑区使用 `/login` 核对 Provider、用 `/model` 重新选择。
+`pi auth check` 可直接在普通终端核对各 Provider 凭据状态（登录与退出也可用 `pi auth login` / `pi auth logout`）；`--list-models` 查看当前目录，`pi update --models` 只刷新模型目录、不升级 Pi 本体。然后启动 Pi，在编辑区使用 `/login` 核对 Provider、用 `/model` 重新选择。
 
 **怎样缩小范围**
 
 | 常见结果 | 更可能的方向 |
 | --- | --- |
+| 仅传 `--provider` 未传 `--model` 直接报错 | Pi `1.0.0` 起不再静默落回其他提供商默认模型；补齐 `--model <名称>` 即可 |
+| Azure 模型消失或恢复旧会话切到其他模型 | Pi `1.0.3` 将 `azure-openai-responses` 改名为 `azure`；同步更新 `auth.json`（或重新登录）、`models.json` 与 `settings.json` |
 | `--list-models` 完全没有目标 Provider | 模型目录或自定义 Provider 配置 |
 | 列表有模型，但 `/model` 里不可用 | 当前 Provider、范围过滤或认证状态 |
 | 请求返回 401 / 403 | 凭据、订阅或账号权限；以 Provider 的原始错误为准 |
@@ -160,6 +170,18 @@ pi --no-extensions -e ./path/to/extension.ts --verbose
 - 只有 `/reload` 后失败：重新启动做一次冷加载，区分重载状态和文件本身。
 
 用 `pi list` 查看登记的 Package，用 `pi config` 查看其中哪些 Extension 被启用。不要为了排查先运行 `pi update --all`，更新多个 Package 会同时引入更多变量。
+
+**升级到 Pi `1.0–1.11` 后旧 Extension / 主题报错对照**
+
+| 引入版本 | 变更内容 | 排查与修复方向 |
+| --- | --- | --- |
+| `1.2.0` | `before_agent_start` 也会在 Extension 发起的运行前触发；启动期间 `ctx.isIdle()` 返回 `false`；主题按 Schema 严格校验 | 只处理用户输入需判断 `event.messageType === "user"`；检查依赖 `isIdle()` 的时序逻辑；旧主题更新至 `https://pi.dev/schemas/theme.schema.json` 并删除未支持字段 |
+| `1.5.0` | 配置与工具参数校验迁移至 `pi-schema` | 依赖旧 schema 辅助导出的扩展需升级到对应版本或改用 `pi-schema` |
+| `1.6.0` | TUI `Component.render()` 返回只读数组（`readonly string[]`） | 原地 `push`/`splice` 修改渲染行数组的旧扩展需改为返回新数组 |
+| `1.8.0` | `getShellConfig()` 接口调整，并移除旧的 `openrouter-chat-images` 路径 | 更新调用 `getShellConfig()` 的扩展与引用旧 OpenRouter 图像扩展的脚本 |
+| `1.10.0` | Extension 工具可见性接口变更（如 `reachesTools`） | 检查报错堆栈中的字段名，按新版 Extension API 升级或先停用该扩展 |
+
+逐项迁移细节见[Pi 1.2–1.4 更新要点](/releases/pi-1-4)与[Pi 1.5–1.11 更新要点](/releases/pi-1-11)。
 
 **什么时候停止**
 
@@ -226,6 +248,7 @@ pi -r
 - 如果当时用了 `--no-session`，这次对话本来就不会保存。
 - 如果当时用了 `--session-dir`，必须回到相同目录设置或提供具体 Session 路径。
 - 仓库被移动或重命名时，旧 Session 仍可能存在，只是不会自动归到新路径下。
+- **恢复旧会话时提示原目录不存在（Pi `1.5.2+`）**：界面会给出 **`Continue` / `Fork` / `Cancel`** 三个选项。想在当前新目录继续并保留原会话记录不动时，**选 `Fork`** 将旧会话复制到当前目录；选 `Continue` 会直接在原记录上以当前目录继续；不确定时先选 `Cancel`。
 
 **什么时候停止**
 
@@ -295,7 +318,8 @@ Compaction 需要模型生成摘要。它会用摘要和近期消息重建后续
 
 - 压缩前就混入多个无关任务：新建命名 Session，重新读取检查点，通常比连续压缩更清楚。
 - 单次工具输出特别大：以后改为读取必要片段，把长日志保存到文件并提取关键行。
-- `/compact` 本身失败：保留错误；检查当前模型是否可用、请求是否仍能调用 Provider。
+- `/compact` 报 `generation hit the token cap`：这是 `1.4.0` 之前摘要固定输出上限导致的已知问题；**升级至 Pi `1.4.0+`**（当前基线 `1.11.0`）后摘要改用模型自身输出上限即可解决。
+- `/compact` 因其他原因失败：保留错误；检查当前模型是否可用、请求是否仍能调用 Provider。
 - 压缩后漏约束：让 Pi 重新读取原需求和检查点，并逐项复述；不要用新的长解释继续覆盖问题。
 
 **什么时候停止**
@@ -318,7 +342,7 @@ Compaction 需要模型生成摘要。它会用摘要和近期消息重建后续
 
 ```bash
 pi list
-pi --no-approve --no-extensions --no-skills --no-context-files \
+pi --no-approve --no-mcp --no-extensions --no-skills --no-context-files \
   --no-prompt-templates --no-themes --verbose
 ```
 
@@ -380,6 +404,66 @@ git diff
 - 发布、付款、删除、消息发送的最终状态无法确认。
 - 为了恢复准备使用覆盖整个仓库或用户目录的破坏性命令。
 
+## 10. 为什么 MCP 服务器连接超时、认证失败或拖慢使用？ {#mcp-issues}
+
+**你看到的现象**
+
+- 配置好的 MCP 服务器没有出现在工具列表或 Codemode 中。
+- 连接某个远程 MCP 服务器时出现超时、401 或 OAuth 认证失败。
+- 怀疑某个 MCP 服务器拖慢了 Pi 启动或响应。
+
+**先检查什么**
+
+先区分“配置没被加载”“服务器认证过期”还是“远端服务本身超时”。
+
+```bash
+pi mcp list
+pi --no-mcp --verbose
+```
+
+进入 Pi 后，用 `/mcp` 实时查看各服务器的连接状态与错误信息。需要重新走 OAuth 授权时，在普通终端执行：
+
+```bash
+pi mcp login <服务器名>
+```
+
+**怎样缩小范围**
+
+- 加 `--no-mcp` 后恢复正常：问题已隔离到 MCP 配置或具体服务器，不会影响 Pi 核心使用。
+- 启动感觉被 MCP 拖慢：先确认 `pi --version` 已升级到 **Pi `1.10.0+`**——`1.10.0` 起 MCP 服务器改为**非阻塞启动**，慢速服务器不会再卡住 Pi 打开，只在真正调用对应命名空间时等待。
+- 配置文件报格式错：在 `~/.pi/agent/mcp.json` 或 `.pi/mcp.json` 顶部加入 `"$schema": "https://pi.dev/schemas/mcp.schema.json"`（`1.8.0+`）检查字段拼写；若为项目级 `.pi/mcp.json`，同时确认 Project Trust 是否已放行，以及是否不小心在项目配置里停用了用户级服务器。
+- 工具太多或签名没自动展开：Pi `1.9.0+` 默认 `codemode.inlineBudget: 0`，Codemode 通过 `api()` 按需查询签名、延迟工具通过 `tool_search` 加载，这是正常的上下文瘦身机制，不是服务器断开。
+
+**什么时候停止**
+
+- MCP 服务器的 OAuth 回调域名或服务来源不可信。
+- 服务器要求超出当前任务需要的账号写入或删除权限。
+
+## 11. 为什么全屏无法滚屏、输入 `@` 后符号消失或 Windows 终端异常？ {#tui-input-windows}
+
+**你看到的现象**
+
+- 启动 Pi 后占满整个终端窗口，无法像普通终端那样用鼠标滚轮回看之前的命令历史。
+- 在 Pi 输入框里按 `@` 补全并选中文件后，插入的内容里没有 `@` 符号。
+- Windows 下界面错乱、字符重影、长命令被截断，或提示找不到 Shell。
+
+**先检查什么与对应处理**
+
+- **全屏模式无法按传统方式滚屏**：Pi `1.0.0` 起默认使用 Fullscreen TUI。临时切回传统滚动输出用：
+  ```bash
+  pi --tui-mode regular
+  ```
+  需要长期生效时，在 `~/.pi/agent/settings.json` 中设置 `"tuiMode": "regular"`（或在 Pi 内输入 `/settings` 切换）。此外，`1.0.3` 起 `Home`/`End` 始终移动输入框光标，全屏跳到记录顶部/底部请改用 `Ctrl+Home`/`Ctrl+End`。
+- **输入 `@` 选中文件后没有 `@` 符号**：这是 **Pi `1.11.0`（`#12758`）的正常行为**，不是界面吞字。在交互输入框中，按 `@` 触发文件补全并确认后，Pi 会直接插入纯路径；只有在普通终端命令行传参（例如 `pi @README.md`）时才保留 `@` 前缀。
+- **Windows 旧控制台渲染异常、长命令截断或找不到 Shell**：
+  1. 不要在旧版 `cmd.exe` 或传统控制台主机里直接运行全屏 TUI，改用 **Windows Terminal + Git Bash**（见[Windows 中文路径](/guide/windows-setup)）。
+  2. 执行较长命令被 Windows 命令行长度限制截断时，升级到 Pi **`1.8.0+`**，并在 `settings.json` 中启用 `"commandTransport": "env"`。
+  3. Git 未安装在 C 盘默认位置导致找不到 Shell 时，升级到 Pi **`1.6.1+`**，Pi 会自动通过 `git var GIT_SHELL_PATH` 定位 Shell。
+
+**什么时候停止**
+
+- 为了“修好终端显示”而准备修改系统注册表、替换系统终端组件，或以管理员身份运行 Pi。
+
 ## 求助前整理一份最小证据包
 
 不要只发“坏了”或一张截掉错误的截图。复制下面模板，只填写与问题有关的部分：
@@ -423,4 +507,5 @@ Session 名称或 ID（不要上传整份私人 Session）：
 - [Pi Skills：发现、显式加载与校验](https://pi.dev/docs/latest/skills)
 - [Pi Extensions：发现位置、权限与错误处理](https://pi.dev/docs/latest/extensions)
 - [Pi Packages：查看、筛选和停用资源](https://pi.dev/docs/latest/packages)
+- [Pi 1.2–1.4 更新要点](/releases/pi-1-4) · [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
 - [权限、隔离与验收](/guide/safety)

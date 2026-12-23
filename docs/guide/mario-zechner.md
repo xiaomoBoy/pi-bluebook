@@ -35,7 +35,7 @@ Mario Zechner 是一名软件开发者、教练、演讲者和天使投资人。
 | 2016—2024 | 逐步交接 libGDX，继续独立开发、咨询、教学与公共项目 | 让项目脱离个人后仍能继续维护 |
 | 2025 | 深入使用 Coding Agent，参与 VibeTunnel，开发 Sitegeist 与 Pi | 从使用别人的 Agent 走向制作自己的 Harness |
 | 2026-04 | 加入 Earendil，带着 Pi 进入团队 | 在家庭、开源持续性与商业支持之间找平衡 |
-| 2026 至今 | 继续负责 Pi 的技术方向，核心保持 MIT | “底座保持小，工作流由使用者决定” |
+| 2026-10 至 12 | 发布 Pi 1.0 与 Pi Durable，推出 Radius 正式服务与 Pi Roam 公测 Alpha | 形成 Pi AI / Durable / CLI / Roam 四产品家族，Pi CLI 保持 MIT 开源核心 |
 
 ## 2009：一切从 Android 游戏开发的不顺手开始
 
@@ -85,7 +85,9 @@ RoboVM 后来被 Xamarin 收购，开源核心随之闭源；Xamarin 再被微�
 
 <p class="image-caption">Mario 于 2025-11-30 发布长文，系统解释 Pi 的组成与取舍。截图中的终端记录来自作者页面。</p>
 
-他的公开原则很直接：如果自己不需要，就不把它做进核心。Pi 因此没有把计划模式、子 Agent、MCP、后台命令或权限弹窗全部固化成唯一答案，而是提供 Extension、Skill、模板和主题，让使用者自己组合。
+他的公开原则很直接：如果自己不需要，就不把它做进核心。Pi 因此在早期没有把计划模式、子 Agent、MCP、后台命令或权限弹窗全部固化成唯一答案，而是提供 Extension、Skill、模板和主题，让使用者自己组合。
+
+*编注：2026 年 10 月 Pi `0.99.0` / `1.0` 之后，团队以内置 Extension 与 Codemode 的克制方式引入了原生 MCP 支持，避免把大量工具定义直接灌入默认上下文；完整演进理由见官方授权译文[“你说过不要 MCP！”](/translations/you-said-no-mcp)。*
 
 这不是“功能少所以还没做完”，而是一种带立场的产品设计：核心只提供原语，把工作流的决定权留给使用者。
 
@@ -101,7 +103,9 @@ Pi 被越来越多项目采用，其中包括建立在 Pi 之上的 OpenClaw。�
 
 <p class="image-caption">《I've sold out》不是一句简单的“项目被卖了”。文章主体讨论的是家庭选择、开源持续性、RoboVM 的教训与 Pi 的治理安排。</p>
 
-项目仓库随后从 Mario 的个人账号迁入 Earendil 组织，软件包名称也调整为 `@earendil-works/pi-coding-agent`。截至本页核验时，Pi 核心仍使用 MIT License，官方站点是 `pi.dev`。
+项目仓库随后从 Mario 的个人账号迁入 Earendil 组织，软件包名称也调整为 `@earendil-works/pi-coding-agent`。截至 2026 年 12 月 23 日核验时，Pi 核心仍使用 MIT License，官方站点是 `pi.dev`。
+
+2026 年 10 月起，Earendil 陆续发布了 Pi `1.0` 与持久化 Agent 运行时 Pi Durable；到 **2026 年 12 月**，团队进一步推出可选的商业推理网关与会员服务 **[Radius](/translations/radius)**，并开放构建在 Pi Durable 之上的 Web 优先多人协作环境 **[Pi Roam](/translations/pi-roam)** 公测（public alpha）。与此同时，Earendil 明确确认 Pi Roam 不会替代本地终端里的 **Pi CLI**，Pi CLI 继续保持中立与 MIT 开源核心。
 
 ![Pi 官方网站首页](/images/mario-zechner/07-pi-homepage.webp)
 

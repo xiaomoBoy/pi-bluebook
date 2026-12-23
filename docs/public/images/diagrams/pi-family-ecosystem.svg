@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pi-family-ecosystem-title pi-family-ecosystem-desc">
+      <title id="pi-family-ecosystem-title">Pi 产品家族：四款产品与蓝皮书的位置</title>
+      <desc id="pi-family-ecosystem-desc">Pi 产品家族由底层引擎 Pi AI 与 Pi Durable，以及上层产品 Pi CLI 与 Pi Roam 组成。Pi CLI（Pi Coding Agent）是本书 14 课主线焦点；Pi Roam 是基于 Pi Durable 和 Chord 的网页优先多人协作 Agent OS，不替代 Pi CLI；右侧 Radius 为 Earendil 可选托管推理、会员与 Roaming 扩展，Pi 保持中立，可完全不用。</desc>
+      <defs>
+        <marker id="pi-family-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#65727d"/></marker>
+        <marker id="pi-family-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f90aa"/></marker>
+      </defs>
+
+      <rect width="960" height="600" fill="#fbfaf6"/>
+
+      <!-- Top framing subtitle -->
+      <text x="40" y="36" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">四款官方产品分层定位：终端主线、网页协作与底层引擎各自独立；Radius 为可选扩展</text>
+      <line x1="40" y1="52" x2="920" y2="52" stroke="#26313a" stroke-opacity="0.12" stroke-width="0.8"/>
+
+      <!-- Left group containers -->
+      <rect x="40" y="76" width="612" height="196" rx="8" fill="#26313a" fill-opacity="0.02" stroke="#c9c7c0" stroke-width="0.9"/>
+      <rect x="56" y="68" width="132" height="16" rx="2" fill="#fbfaf6"/>
+      <text x="122" y="79" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.10em">USER-FACING PRODUCTS</text>
+
+      <rect x="40" y="320" width="612" height="172" rx="8" fill="#26313a" fill-opacity="0.02" stroke="#c9c7c0" stroke-width="0.9"/>
+      <rect x="56" y="312" width="124" height="16" rx="2" fill="#fbfaf6"/>
+      <text x="118" y="323" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.10em">FOUNDATION ENGINES</text>
+
+      <!-- Connectors drawn before nodes -->
+      <!-- Pi AI -> Pi CLI -->
+      <line x1="194" y1="346" x2="194" y2="254" stroke="#4f90aa" stroke-width="1.2" marker-end="url(#pi-family-arrow-accent)"/>
+      <!-- Pi Durable -> Pi Roam -->
+      <line x1="498" y1="346" x2="498" y2="254" stroke="#65727d" stroke-width="1.2" marker-end="url(#pi-family-arrow)"/>
+      <!-- Pi AI -> Pi Durable -->
+      <line x1="328" y1="412" x2="362" y2="412" stroke="#65727d" stroke-width="1" marker-end="url(#pi-family-arrow)"/>
+      <!-- Optional Radius -> Pi Family (Applications & Engines) -->
+      <line x1="716" y1="176" x2="656" y2="176" stroke="#65727d" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#pi-family-arrow)"/>
+      <line x1="716" y1="412" x2="656" y2="412" stroke="#65727d" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#pi-family-arrow)"/>
+
+      <!-- Connector labels with opaque background masks -->
+      <rect x="150" y="286" width="88" height="14" rx="2" fill="#fbfaf6"/>
+      <text x="194" y="296" fill="#276d89" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">MODEL ADAPTER</text>
+
+      <rect x="444" y="286" width="108" height="14" rx="2" fill="#fbfaf6"/>
+      <text x="498" y="296" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">DURABLE + CHORD</text>
+
+      <rect x="658" y="156" width="54" height="14" rx="2" fill="#fbfaf6"/>
+      <text x="685" y="166" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">OPTIONAL</text>
+
+      <rect x="658" y="392" width="54" height="14" rx="2" fill="#fbfaf6"/>
+      <text x="685" y="402" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">OPTIONAL</text>
+
+      <!-- Card 1: Pi CLI (Highlighted Blue — Bluebook Core Focus) -->
+      <rect x="60" y="100" width="268" height="150" rx="8" fill="#fbfaf6"/>
+      <rect x="60" y="100" width="268" height="150" rx="8" fill="#4f90aa" fill-opacity="0.10" stroke="#4f90aa" stroke-width="1.4"/>
+      <rect x="72" y="112" width="96" height="16" rx="2" fill="none" stroke="#4f90aa" stroke-opacity="0.60" stroke-width="0.8"/>
+      <text x="120" y="123" fill="#276d89" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">BLUEBOOK FOCUS</text>
+      <text x="194" y="156" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Pi CLI（Pi Coding Agent）</text>
+      <text x="194" y="184" fill="#276d89" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">极简终端 Harness · 本地可控工作流</text>
+      <text x="194" y="206" fill="#276d89" font-size="12" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">本书 14 课主线所在</text>
+      <text x="194" y="230" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">pi 命令 · 内置工具 · 会话 · 扩展</text>
+
+      <!-- Card 2: Pi Roam (Web OS Alpha — Does NOT replace Pi CLI) -->
+      <rect x="364" y="100" width="268" height="150" rx="6" fill="#ffffff" stroke="#26313a" stroke-width="1"/>
+      <rect x="376" y="112" width="96" height="16" rx="2" fill="none" stroke="#26313a" stroke-opacity="0.38" stroke-width="0.8"/>
+      <text x="424" y="123" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">WEB OS · ALPHA</text>
+      <text x="498" y="156" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Pi Roam</text>
+      <text x="498" y="184" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">网页优先的多人协作 Agent OS</text>
+      <text x="498" y="206" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">基于 Pi Durable + Chord 构建</text>
+      <text x="498" y="230" fill="#26313a" font-size="12" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">公测 Alpha · 不替代 Pi CLI</text>
+
+      <!-- Card 3: Pi AI (Foundation Engine) -->
+      <rect x="60" y="346" width="268" height="128" rx="6" fill="#fbfaf6"/>
+      <rect x="60" y="346" width="268" height="128" rx="6" fill="#26313a" fill-opacity="0.05" stroke="#65727d" stroke-width="1"/>
+      <rect x="72" y="358" width="68" height="14" rx="2" fill="none" stroke="#65727d" stroke-opacity="0.45" stroke-width="0.8"/>
+      <text x="106" y="368" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">INFERENCE</text>
+      <text x="194" y="398" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Pi AI</text>
+      <text x="194" y="424" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">统一多模型推理接口与转换层</text>
+      <text x="194" y="446" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">屏蔽各厂商协议与参数差异</text>
+
+      <!-- Card 4: Pi Durable (Foundation Engine) -->
+      <rect x="364" y="346" width="268" height="128" rx="6" fill="#fbfaf6"/>
+      <rect x="364" y="346" width="268" height="128" rx="6" fill="#26313a" fill-opacity="0.05" stroke="#65727d" stroke-width="1"/>
+      <rect x="376" y="358" width="76" height="14" rx="2" fill="none" stroke="#65727d" stroke-opacity="0.45" stroke-width="0.8"/>
+      <text x="414" y="368" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">FRAMEWORK</text>
+      <text x="498" y="398" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Pi Durable</text>
+      <text x="498" y="424" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">进程崩溃可恢复的长期运行框架</text>
+      <text x="498" y="446" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">含 Durable Codemode &amp; Chord</text>
+
+      <!-- Right Optional Card: Radius -->
+      <rect x="716" y="76" width="204" height="416" rx="8" fill="#26313a" fill-opacity="0.02" stroke="#65727d" stroke-width="1" stroke-dasharray="4,3"/>
+      <rect x="728" y="90" width="116" height="16" rx="2" fill="none" stroke="#65727d" stroke-opacity="0.45" stroke-width="0.8"/>
+      <text x="786" y="101" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle" letter-spacing="0.08em">OPTIONAL EXTENSION</text>
+
+      <text x="818" y="156" fill="#26313a" font-size="16" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Radius</text>
+      <text x="818" y="182" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Earendil 可选托管服务</text>
+
+      <line x1="740" y1="204" x2="896" y2="204" stroke="#26313a" stroke-opacity="0.12" stroke-width="0.8"/>
+      <text x="818" y="234" fill="#26313a" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">托管多模型推理</text>
+      <text x="818" y="260" fill="#26313a" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">可选会员与用量额度</text>
+      <text x="818" y="286" fill="#26313a" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Roaming 跨端能力</text>
+
+      <line x1="740" y1="312" x2="896" y2="312" stroke="#26313a" stroke-opacity="0.12" stroke-width="0.8"/>
+      <rect x="734" y="336" width="168" height="132" rx="6" fill="#ffffff" stroke="#c9c7c0" stroke-width="0.9"/>
+      <rect x="744" y="346" width="64" height="14" rx="2" fill="none" stroke="#65727d" stroke-opacity="0.40" stroke-width="0.8"/>
+      <text x="776" y="356" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" text-anchor="middle">NEUTRALITY</text>
+      <text x="818" y="388" fill="#26313a" font-size="12" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">Pi 保持中立</text>
+      <text x="818" y="412" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">可用自有订阅或 API Key</text>
+      <text x="818" y="436" fill="#276d89" font-size="12" font-weight="600" font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">可完全不用 Radius</text>
+
+      <!-- Bottom legend strip -->
+      <line x1="40" y1="518" x2="920" y2="518" stroke="#26313a" stroke-opacity="0.12" stroke-width="0.8"/>
+      <text x="40" y="544" fill="#65727d" font-size="8" font-family="SFMono-Regular, Consolas, monospace" letter-spacing="0.14em">LEGEND</text>
+
+      <rect x="116" y="532" width="16" height="12" rx="2" fill="#4f90aa" fill-opacity="0.10" stroke="#4f90aa" stroke-width="1"/>
+      <text x="140" y="543" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">蓝皮书主线焦点</text>
+
+      <rect x="256" y="532" width="16" height="12" rx="2" fill="#ffffff" stroke="#26313a" stroke-width="1"/>
+      <text x="280" y="543" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">独立形态（不替代 CLI）</text>
+
+      <rect x="444" y="532" width="16" height="12" rx="2" fill="#26313a" fill-opacity="0.05" stroke="#65727d" stroke-width="1"/>
+      <text x="468" y="543" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">底层引擎</text>
+
+      <rect x="548" y="532" width="16" height="12" rx="2" fill="#26313a" fill-opacity="0.02" stroke="#65727d" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="572" y="543" fill="#65727d" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif">可选服务</text>
+
+      <text x="920" y="578" fill="#65727d" font-size="12" font-family="Iowan Old Style, Songti SC, serif" font-style="italic" text-anchor="end">先用 Pi CLI 建立可控工作流，再按需了解家族其他产品。</text>
+    </svg>

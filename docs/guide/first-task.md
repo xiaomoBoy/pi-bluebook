@@ -106,7 +106,7 @@ Windows Git Bash 也使用上面的 `sha256sum` 命令。
 
 ![向 Pi 提交会议记录整理任务](/images/first-task-submit.png)
 
-这是项目维护者使用虚构会议材料制作的演示截图。图中顶部的 Package 更新、底部的模型与状态栏不是这次练习的前置要求。图中路径也是旧演示目录；你的底部路径必须是 `.../pi-practice`，无需与截图文字相同。
+这是项目维护者使用虚构会议材料制作的演示截图。干净、零插件安装的 Pi `1.11.0` 默认直接以全屏与 `system` 主题启动，只显示顶部 Pi 标志、输入区和底部状态栏，不会依赖图中的模型名称或额外插件提示；你的底部路径应显示为 `.../pi-practice`，无需与截图文字完全相同。
 
 按 `Esc` 只能停止尚未完成的动作，不能撤销已经发生的写入。中止以后仍要继续检查输入文件；如果它已经改变，请保留当前目录作为现场，另建一个新的空练习目录，重新下载原始材料、生成新指纹后再开始。不要覆盖现场来制造“已经恢复”的假象。
 
@@ -160,3 +160,5 @@ Linux 和 Windows Git Bash 把第一条替换为 `sha256sum -c input-before.sha2
 - [Pi 使用说明](https://pi.dev/docs/latest/usage)
 - [Pi 安全说明](https://pi.dev/docs/latest/security)
 - [Pi 隔离环境说明](https://pi.dev/docs/latest/containerization)
+
+本章的目录结构、文件材料路径、默认工具集（`read`、`bash`、`edit`、`write`）及 CLI 行为于 **2026-12-23** 对照本机 **Pi `1.11.0`** 复核；练习中的独立校验命令（`shasum` / `sha256sum`、`test -f`、`sed`）保持不变。

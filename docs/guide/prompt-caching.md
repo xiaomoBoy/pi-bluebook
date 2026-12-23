@@ -25,7 +25,17 @@ next:
 
 模型每次回复前，都要处理一长段输入。连续对话时，新一轮输入的前面往往和上一轮完全相同。支持提示缓存的模型提供商可以复用这段已处理的前缀，减少重复计算。
 
+<div class="concept-diagram"><img src="/images/diagrams/prefix-cache-compaction.svg" alt="轮次 1 与轮次 2 共享相同前缀；压缩后旧历史转为可读摘要，提示缓存前缀随之重置" loading="lazy"></div>
+
+*图解：手机阅读时可左右滑动图片，或[打开原图](/images/diagrams/prefix-cache-compaction.svg)放大查看。*
+
 可以把它想成一本已经翻到某页的书。只要前面的页面没变，就可以接着读；如果书的版本、章节顺序或前面的内容变了，则需要重新处理。
+
+::: info Pi 1.5–1.11 中的默认缓存优化（了解即可，不必手工调参）
+- **空闲自动保活（`cacheWarming: "idle"`，Pi `1.5.1` 起默认）**：对声明了缓存有效期的模型，Pi 不仅在活跃回复期间保持缓存，还会在任务间隙最多维持 30 分钟；只有在估算可避免至少 $0.05 的缓存失效重算成本时才触发保活，预热请求不进入模型上下文。若希望回到仅在运行中保活或彻底关闭，可在全局设置中改为 `"streaming"` 或 `"off"`。
+- **Anthropic 消息线程（Pi `1.5.1`）**：支持该机制的 Anthropic 对话只续传新增消息由服务端延续上下文，当较早内容变动时自动回退为完整请求。
+- **GitHub Copilot 缓存保留与预热（Pi `1.7.0`）**：在受支持的 Claude 5.x / GPT-6 模型上切换思考强度，或在受支持的 Claude 5.x 模型上调整工具集时，Pi 会尽量保留 Copilot 提示缓存，并为 Copilot Claude 模型启用缓存保活。
+:::
 
 ## 哪些变化容易打断缓存
 
@@ -68,4 +78,8 @@ next:
 ### 本章依据
 
 - [Pi 使用说明](https://pi.dev/docs/latest/usage)
+- [Pi 设置说明：`cacheWarming` 与 `notices.*`](https://pi.dev/docs/latest/settings)
+- [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
 - [Prompt Caching In Agents](https://earendil.com/posts/prompt-caching/)
+
+以上 `cacheWarming: "idle"` 默认值、Anthropic 消息线程及 GitHub Copilot 缓存保留行为复核于 **2026-12-23（Pi `1.11.0`）**，对照本机 Pi `1.11.0` 官方 `settings.md` 与 `CHANGELOG.md` 核验。

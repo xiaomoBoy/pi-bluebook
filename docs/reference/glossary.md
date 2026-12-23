@@ -1,6 +1,6 @@
 ---
 title: AI 与 Agent 热词表
-description: 用人话解释 Pi 学习中反复出现的 20 个 AI 与 Agent 核心概念，并连接到对应课程和 FAQ。
+description: 用人话解释 Pi 学习中反复出现的 30 个 AI、Agent 与 Pi 1.x 核心概念，并连接到对应课程和 FAQ。
 prev:
   text: Pi 故障排查手册
   link: /reference/troubleshooting
@@ -13,33 +13,36 @@ next:
 
 # AI 与 Agent 热词表
 
-这不是一份追求“大而全”的 AI 百科。第一版只解释 Pi 蓝皮书正文和 98 条学习记录中反复出现、会直接影响使用判断的 20 个词。
+这不是一份追求“大而全”的 AI 百科。本页只解释 Pi 蓝皮书正文、Pi `1.x` 家族演进与学习记录中反复出现、会直接影响使用判断的 30 个词。
 
-每个词先给一句人话解释，再说明它在 Pi 里意味着什么。需要操作时，继续进入对应课程；带有版本和产品边界的说明核验于 **2026-09-11**。
+每个词先给一句人话解释，再说明它在 Pi 里意味着什么。需要操作时，继续进入对应课程；带有版本和产品边界的说明核验于 **2026-12-23 · Pi 1.11.0**。
 
 ## 快速查找
 
-| 认识 Pi | 理解会话 | 看懂运行过程 | 扩展 Pi |
+| 认识 Pi 与家族 | 理解会话与安全 | 模型、计费与运行 | 工具与扩展 |
 | --- | --- | --- | --- |
 | [Pi](#pi) | [Context](#context) | [Agent Loop](#agent-loop) | [Tool / Tool Call](#tool-tool-call) |
-| [Pi Coding Agent](#pi-coding-agent) | [Context Window](#context-window) | [System Prompt](#system-prompt) | [Skill](#skill) |
-| [Coding Agent](#coding-agent) | [Session](#session) | [Token](#token) | [Extension](#extension) |
-| [Agent Harness](#agent-harness) | [Session Tree](#session-tree) | [Prompt Cache](#prompt-cache) | [Package](#package) |
-| [Agent Runtime](#agent-runtime) | [Compaction](#compaction) | [Cache Hit](#cache-hit) | [Sub-agent](#sub-agent) |
+| [Pi Coding Agent](#pi-coding-agent) | [Context Window](#context-window) | [System Prompt](#system-prompt) | [Tool Lazy Loading](#tool-lazy-loading) |
+| [Coding Agent](#coding-agent) | [Session](#session) | [Token](#token) | [MCP](#mcp) |
+| [Agent Harness](#agent-harness) | [Session Tree](#session-tree) | [Prompt Cache](#prompt-cache) | [Codemode](#codemode) |
+| [Agent Runtime](#agent-runtime) | [Compaction](#compaction) | [Cache Hit](#cache-hit) | [Skill](#skill) |
+| [Pi Durable](#pi-durable) | [Project Trust](#project-trust) | [Provider](#provider) | [Extension](#extension) |
+| [Pi Roam](#pi-roam) | [Gondolin](#gondolin) | [Virtual Model](#virtual-model) | [Package](#package) |
+| | | [Radius](#radius) | [Sub-agent](#sub-agent) |
 
 ## Pi {#pi}
 
-**人话解释：** Pi 是极简 Agent Harness 项目的名字。普通用户接触到的 Pi Coding Agent 是它的终端应用，把模型、工具、会话和工作目录连接起来，让模型能处理真实任务。
+**人话解释：** Pi 是极简 Agent Harness 项目与四产品家族的总称。普通用户日常打开的 Pi CLI（Pi Coding Agent）是它的终端应用，把模型、工具、会话和工作目录连接起来，让模型能处理真实任务。
 
-**在 Pi 里意味着什么：** Pi 既是整个开源项目的名字，也是日常对终端产品的简称。说“打开 Pi”“让 Pi 改文件”时，通常是运行 `pi` 命令使用 Pi Coding Agent；说到底层 `pi-agent-core` 时，指的是被应用调用的 Agent 运行库。Pi 不是模型，也不自带模型额度；它需要连接 Provider 提供的模型。
+**在 Pi 里意味着什么：** Pi 既是包含 Pi AI、Pi Durable、Pi CLI 与 Pi Roam 的整个官方生态名字，也是日常对终端产品的简称。说“打开 Pi”“让 Pi 改文件”时，通常是运行 `pi` 命令使用 Pi CLI（Pi Coding Agent）；说到底层 `pi-agent-core` 时，指的是被应用调用的 Agent 运行库。Pi 不是模型，也不自带模型额度；它需要连接 Provider 提供的模型。
 
 **相关：** [Pi Coding Agent](#pi-coding-agent) · [Agent Harness](#agent-harness) · [Pi 到底是什么？](/reference/faq#what-is-pi)
 
 ## Pi Coding Agent {#pi-coding-agent}
 
-**人话解释：** Pi Coding Agent 是建立在 Pi 底层组件之上的完整终端应用，也是本书让你安装和启动的那一层。
+**人话解释：** Pi Coding Agent（在官方四产品家族中也称 **Pi CLI**）是建立在 Pi 底层组件之上的完整终端应用，也是本书让你安装和启动的那一层。
 
-**在 Pi 里意味着什么：** npm 包 `@earendil-works/pi-coding-agent` 提供 `pi` 命令；它依赖 `pi-agent-core` 等组件，并带有内置工具、会话和扩展加载能力。平时大家会简称它为“Pi”，但不能把这个可安装的应用与单独的 Agent Core 包画等号；可选的 Skill、Extension 也不是应用本体。它仍然是 Harness，不是负责推理的模型。[官方包列表](https://github.com/earendil-works/pi#all-packages)
+**在 Pi 里意味着什么：** npm 包 `@earendil-works/pi-coding-agent` 与官方安装器提供 `pi` 命令；它依赖 `pi-agent-core`、`pi-ai`、`pi-tui` 等底层组件，并带有内置工具、会话、MCP/Codemode 与扩展加载能力。平时大家会简称它为“Pi”或“Pi CLI”，但不能把这个可安装的应用与单独的 Agent Core 包画等号；可选的 Skill、Extension 也不是应用本体。它仍然是 Harness，不是负责推理的模型。[官方包列表](https://github.com/earendil-works/pi#all-packages)
 
 **相关：** [Pi](#pi) · [Coding Agent](#coding-agent) · [Pi 和 Pi Coding Agent 有什么区别？](/reference/faq#pi-vs-pi-coding-agent)
 
@@ -57,9 +60,9 @@ next:
 
 **在 Pi 里意味着什么：** 模型决定“下一步想做什么”，Harness 决定模型能看到什么工具、工具怎样执行、结果如何送回，以及对话怎样保存。同一个模型放进不同 Harness，可能因为系统提示、工具设计和上下文组织不同而表现不同。Pi 的核心定位正是一个可由用户改造的极简 Harness。
 
-![Pi 作为 Agent Harness，连接用户目标、模型、工具、项目文件和 Session。](/images/diagrams/pi-harness-overview.svg)
+<div class="concept-diagram"><img src="/images/diagrams/pi-harness-overview.svg" alt="Pi 作为 Agent Harness，连接用户目标、模型、工具、项目文件和 Session。" loading="lazy"></div>
 
-*图解：Harness 是模型外面负责组织工作的那一层。*
+*图解：Harness 是模型外面负责组织工作的那一层。手机阅读时可左右滑动，或[打开原图](/images/diagrams/pi-harness-overview.svg)放大查看。*
 
 **相关：** [Agent Loop](#agent-loop) · [System Prompt](#system-prompt) · [什么是 Agent Harness？](/translations/what-is-a-harness)
 
@@ -109,9 +112,9 @@ next:
 
 **在 Pi 里意味着什么：** 长任务不断加入网页、日志和文件后，会越来越接近窗口上限。窗口大不代表可以无限堆材料；无关内容仍会增加处理时间并干扰判断。接近上限时，Pi 可以进行 Compaction，但真正不能丢的目标、决定和进度应先写入文件。
 
-![Session、项目文件与压缩摘要被 Pi 组装成当前 Context，再发送给模型。](/images/diagrams/context-session-compaction.svg)
+<div class="concept-diagram"><img src="/images/diagrams/context-session-compaction.svg" alt="Session、项目文件与压缩摘要被 Pi 组装成当前 Context，再发送给模型。" loading="lazy"></div>
 
-*图解：磁盘上保存的历史，不等于这一轮模型收到的全部输入。*
+*图解：磁盘上保存的历史，不等于这一轮模型收到的全部输入。手机阅读时可左右滑动，或[打开原图](/images/diagrams/context-session-compaction.svg)放大查看。*
 
 **相关：** [Context](#context) · [Compaction](#compaction) · [Context Window 满了会怎样？](/reference/faq#context-window-full)
 
@@ -185,9 +188,9 @@ next:
 
 **在 Pi 里意味着什么：** Package 解决的是“怎样配送一组资源”，不是新的能力层级，也不是安全容器。安装一个 Package 后，实际加载的可能是可执行 Extension，也可能是会影响 Agent 行为的 Skill。新手应先确认真实需求、检查来源与包含内容，再一次只启用一个最接近问题的资源。
 
-![Skill 负责方法，Extension 负责运行能力，Package 负责打包和分发。](/images/diagrams/skill-extension-package.svg)
+<div class="concept-diagram"><img src="/images/diagrams/skill-extension-package.svg" alt="Skill 负责方法，Extension 负责运行能力，Package 负责打包和分发。" loading="lazy"></div>
 
-*图解：三者不是能力等级，Package 也不是安全容器。*
+*图解：三者不是能力等级，Package 也不是安全容器。手机阅读时可左右滑动，或[打开原图](/images/diagrams/skill-extension-package.svg)放大查看。*
 
 **相关：** [Skill](#skill) · [Extension](#extension) · [插件推荐](/plugins/)
 
@@ -199,6 +202,86 @@ next:
 
 **相关：** [Context](#context) · [Agent Loop](#agent-loop) · [子 Agent 如何分工](/guide/subagents)
 
+## Provider（模型服务商） {#provider}
+
+**人话解释：** 实际提供大模型推理接口、认证和计费的服务商，例如 Anthropic、OpenAI、DeepSeek、Google、OpenRouter，或运行在你本机硬件上的 `llama.cpp` 接口。
+
+**在 Pi 里意味着什么：** Pi 本体是开源 Harness，不自带模型也不送额度；必须通过 `/login`、`pi auth login`、环境变量或 `models.json` 接入至少一个 Provider 才能正常对话。不同 Provider 的计费方式、上下文上限、提示缓存和速率限制互不相同，遇到认证失败或 401/429 时要回到对应 Provider 账户核对。
+
+**相关：** [Pi](#pi) · [Radius](#radius) · [登录与模型设置](/guide/connect-model) · [Pi 自带模型吗？](/reference/faq#does-pi-include-models)
+
+## Project Trust（项目信任） {#project-trust}
+
+**人话解释：** Pi 进入某个项目目录时，向你确认“是否信任该项目并允许自动加载其中的项目级设置与扩展”的机制。
+
+**在 Pi 里意味着什么：** 同意信任后，Pi 才会加载当前项目 `.pi/` 目录下的设置、Extension、Skill、Package 与 `.pi/mcp.json`。**Project Trust 不是沙箱**：拒绝信任只决定不加载项目级资源，不会限制 Pi 内置工具的文件与命令权限，也不默认阻止读取 `AGENTS.md` / `CLAUDE.md`（需另加 `--no-context-files`）。处理不可信代码库应使用容器或微虚拟机隔离。
+
+**相关：** [Extension](#extension) · [Gondolin](#gondolin) · [Project Trust 是不是沙箱？](/reference/faq#is-project-trust-a-sandbox) · [权限、隔离与验收](/guide/safety)
+
+## MCP（Model Context Protocol） {#mcp}
+
+**人话解释：** 一套让 Agent 用统一协议接入外部工具、接口与数据源的开放标准。
+
+**在 Pi 里意味着什么：** Pi 从 `0.99.0` 起内置支持 MCP，可通过 `pi mcp add` / `pi mcp list` / `pi mcp login` 和 `/mcp` 管理 `~/.pi/agent/mcp.json` 与 `.pi/mcp.json`。Pi `1.8.0` 提供 `mcp.schema.json` 校验并自动协商 MCP `2026-07-28` 无状态协议；`1.10.0` 起改为非阻塞启动，慢速服务器不再拖慢 Pi 打开。即便支持已相当顺手，仍建议先看 Skill 或现有 CLI 能否解决，确需外部结构化接口时再接入。
+
+**相关：** [Codemode](#codemode) · [Tool Lazy Loading](#tool-lazy-loading) · [Skill 和 MCP 应该怎么选？](/reference/faq#skill-vs-mcp) · [“你说过不要 MCP！”](/translations/you-said-no-mcp)
+
+## Codemode {#codemode}
+
+**人话解释：** 让模型在轻量 JavaScript/WASM 沙箱里写一小段脚本来编排多次工具调用，把循环、筛选和并行组合留在沙箱内部完成，不把大量中间数据灌进对话上下文。
+
+**在 Pi 里意味着什么：** Codemode 运行在 **Harness 侧**（QuickJS WASM 沙箱），状态随 Session 保存而非散落在项目目录中。配置 MCP 后自动加载，也可用 `--tools +codemode` 手动开启。Pi `1.9.0` 起将 `codemode.inlineBudget` 默认设为 **`0`**，不再预先把大段工具签名塞入提示词，脚本改用 `api()` 按需发现接口；`1.11.0` 还允许在 `models.json` 中为任意 Provider 声明 `classifier` 与 `image` 类型模型供脚本调用。
+
+**相关：** [MCP](#mcp) · [Tool Lazy Loading](#tool-lazy-loading) · [Pi 为什么又接纳了 MCP](/journey/pi-mcp-codemode) · [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
+
+## Virtual Model（虚拟模型） {#virtual-model}
+
+**人话解释：** 给一个或多个底层真实模型起一个稳定的逻辑别名，让个人或团队在设置、脚本和工作流里引用这个名字，而不必把具体型号硬编码到各处。
+
+**在 Pi 里意味着什么：** 个人或团队可以在配置中自定义虚拟模型别名（例如定义团队 `"default"` 别名指向当前主推模型，日后升级模型时只改一处映射）。需要特别注意：**Radius 早期提供的内置 `balanced` 虚拟模型已在 Pi `1.9.1` 中退役**，不要再照搬旧教程里的 `balanced` 写法，应直接选定具体模型或使用自己维护的别名。
+
+**相关：** [Provider](#provider) · [Radius](#radius) · [Pi 可以使用哪些模型？](/reference/faq#which-models) · [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
+
+## Tool Lazy Loading（工具延迟加载 / `tool_search`） {#tool-lazy-loading}
+
+**人话解释：** 不在开场就把几十上百个工具的完整说明一次性塞进提示词，而是等任务真正需要时，让模型通过 `tool_search` 搜索并按需加载对应工具。
+
+**在 Pi 里意味着什么：** 接入多个 MCP 服务器或大量扩展工具时，全量工具定义会迅速挤占 Context Window 并破坏提示缓存前缀。Pi 允许将工具配置为延迟加载，只向模型暴露轻量搜索入口 `tool_search`，找到后再加载具体工具，且在 `/resume` 和 `/reload` 后保持已加载状态。它与 Codemode 的 `api()` 动态发现共同支撑了 Pi“小默认上下文 + 按需扩展”的设计。
+
+**相关：** [Tool / Tool Call](#tool-tool-call) · [MCP](#mcp) · [Codemode](#codemode) · [Pi 为什么保持少量核心工具？](/reference/faq#why-few-tools)
+
+## Pi Durable {#pi-durable}
+
+**人话解释：** 面向开发者的持久化 Agent 执行框架，把对话、工具调用和任务检查点持续写入存储，进程崩溃或重启后可以从断点恢复。
+
+**在 Pi 里意味着什么：** Pi Durable（`@earendil-works/pi-durable`）是官方四产品家族中的持久化执行层，支持内存、SQLite、JSONL 等后端及 Cloudflare 等云端持久化部署；Pi `1.11.0` 新增的 **Durable Codemode Parking** 还支持让等待外部调用的 Codemode 脚本挂起并在恢复后继续。它面向长期运行的 Agent 应用开发，也是 Pi Roam 的底座，**不替代终端里的 Pi CLI**。
+
+**相关：** [Pi](#pi) · [Pi Roam](#pi-roam) · [Agent Runtime](#agent-runtime) · [Pi Durable 入门专篇](/guide/pi-durable)
+
+## Pi Roam {#pi-roam}
+
+**人话解释：** Earendil 基于 Pi Durable 和实时同步引擎 Chord 构建的开源、Web 优先、支持多人协作的 Agentic OS。
+
+**在 Pi 里意味着什么：** Pi Roam 于 2026 年 12 月 21 日开放 Public Alpha，主打浏览器访问、多人共同参与同一持久化会话与跨设备接续，当前公测版**不自带运行时沙箱**。Earendil 官方明确表示 **Pi Roam 不会替代 Pi CLI**；对希望在本地建立可控工作流的初学者，依然应从 Pi CLI 入手。
+
+**相关：** [Pi Durable](#pi-durable) · [Pi Coding Agent](#pi-coding-agent) · [Pi CLI 和 Pi Roam 有什么区别？](/reference/faq#pi-cli-vs-roam) · [Pi Roam 官方译文](/translations/pi-roam)
+
+## Radius {#radius}
+
+**人话解释：** Earendil 推出的可选付费服务，提供托管推理、会员额度、会话分享以及 Roaming / MCP 扩展能力。
+
+**在 Pi 里意味着什么：** 在 `/login` 列表顶部可以看到 Radius 入口，登录后底部状态栏会显示 `(sub)`（会员订阅）或 `(payg)`（按量计费）以提示计费模式。**Radius 完全可选**：Pi 本体保持 MIT 开源与模型中立，不使用 Radius 同样可以通过官方 API Key、本地模型或受支持的订阅方案完整使用 Pi。
+
+**相关：** [Provider](#provider) · [Virtual Model](#virtual-model) · [登录列表顶部的 Radius 是什么？](/reference/faq#what-is-radius) · [Radius 官方译文](/translations/radius)
+
+## Gondolin {#gondolin}
+
+**人话解释：** 基于 Linux 微虚拟机（microVM）的轻量级沙箱环境，用来把 Agent 的命令执行与文件访问真正限制在独立操作系统边界内。
+
+**在 Pi 里意味着什么：** Pi 在 `1.5.0` 移除了早期仓库自带的原生 `sandbox/` 示例，官方改推荐结合 **Gondolin** 等真正的系统级沙箱完成隔离。与只管“是否加载项目资源”的 Project Trust 或同进程权限插件不同，Gondolin 为运行不可信项目、自动化脚本和无人值守任务提供了操作系统层的硬隔离。
+
+**相关：** [Project Trust](#project-trust) · [Project Trust 是不是沙箱？](/reference/faq#is-project-trust-a-sandbox) · [权限、隔离与验收](/guide/safety) · [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
+
 ## 本页依据与维护边界
 
 - [Pi 官方网站](https://pi.dev/)
@@ -209,7 +292,8 @@ next:
 - [Pi Extensions](https://pi.dev/docs/latest/extensions)
 - [Pi Packages](https://pi.dev/docs/latest/packages)
 - [Pi Security](https://pi.dev/docs/latest/security)
-- [什么是 Agent Harness？](/translations/what-is-a-harness)
+- [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
+- [什么是 Agent Harness？](/translations/what-is-a-harness) · [Radius 官方译文](/translations/radius) · [Pi Roam 官方译文](/translations/pi-roam)
 - [98 条推文学习目录](/tweets/)
 
-本页不维护模型清单、价格或短期插件状态。正文出现新概念时，先判断它是否会反复影响理解，再决定是否加入；第一版之外的候选词不会为了凑齐 AI 百科而提前扩张。
+本页不维护模型清单、价格或短期插件状态。正文与版本演进出现新概念时，先判断它是否会反复影响理解，再决定是否加入，不为了凑齐 AI 百科而盲目扩张。

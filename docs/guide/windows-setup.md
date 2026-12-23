@@ -2,8 +2,8 @@
 title: Windows 中文路径：安装并启动 Pi
 description: 先在原生 Git Bash、PowerShell 与 WSL 之间选择，再按 Git Bash 入门路线安装并启动 Pi。
 prev:
-  text: 蓝皮书主线
-  link: /guide/
+  text: 30 分钟第一次成功
+  link: /guide/start-here
 next:
   text: 登录与模型设置
   link: /guide/connect-model
@@ -30,12 +30,14 @@ Pi 可以原生运行在 Windows，也可以完整运行在 WSL。真正重要�
 如果拿不准，选择第一行。不要因为电脑已经安装 WSL，就让 Windows 的 Node.js、WSL 的 npm、Git Bash 的路径和 PowerShell 命令混在同一次安装里。已经长期在 WSL 中开发的读者，可以直接跟随 [Pi 官方 Windows 指南](https://pi.dev/docs/latest/windows)的 WSL 路线，再使用本书后续课程的 Linux 命令。
 
 ::: info 本页采用的路线
-Pi 原生运行在 Windows 时默认使用 **Git Bash**。官方依次查找自定义 Bash 路径、Git for Windows 的默认安装位置 `%ProgramFiles%\Git\bin\bash.exe`（通常是 `C:\Program Files\Git\bin\bash.exe`）和 `%ProgramFiles(x86)%` 下的同名位置，最后才查找 PATH 中的其他 `bash.exe`。本页面向第一次安装的读者，只使用 Git for Windows 默认路线，不配置 Cygwin、MSYS2、WSL 或可选 PowerShell 工具。
+Pi 原生运行在 Windows 时默认使用 **Git Bash**。截至 **Pi `1.11.0`**，官方按以下顺序自动查找 Bash：先检查 `~/.pi/agent/settings.json` 中的 `shellPath`，再检查默认安装位置 `%ProgramFiles%\Git\bin\bash.exe`（通常是 `C:\Program Files\Git\bin\bash.exe`）与 `%ProgramFiles(x86)%` 下的同名位置；从 `1.6.1` 起还会通过 `git var GIT_SHELL_PATH` 自动定位 `PATH` 中 Git for Windows（Git 2.47+）自带的 Git Bash，即使你装在非默认盘符也能找到；最后才查找 `PATH` 中的其他 `bash.exe`。此外，从 `1.8.0` 起 Pi 对 Windows Git Bash 改用 `commandTransport: "env"` 通过环境变量传递命令，避开了 Windows 命令行超过 8 KB 被截断的问题。本页面向第一次安装的读者，仍建议沿 Git for Windows 默认路线安装，不配置 Cygwin、MSYS2、WSL 或可选 PowerShell 工具。
 :::
 
-Windows 读者也按“四样准备”开始：现有的 Windows 电脑、Git Bash 终端、Pi Agent，以及一种可用的模型访问方式。**不需要为了学习 Pi 更换 Mac 或 Linux 设备，也不需要安装 iTerm2**；iTerm2 是 macOS 软件。前两样和 Pi 的安装在本页完成，订阅或 API Key 留到[下一课](/guide/connect-model)选择。
+Windows 读者也按“四样准备”开始：现有的 Windows 电脑、合适的终端与 Git Bash、Pi Agent，以及一种可用的模型访问方式。**不需要为了学习 Pi 更换 Mac 或 Linux 设备，也不需要安装 iTerm2**；iTerm2 是 macOS 软件。前两样和 Pi 的安装在本页完成，订阅或 API Key 留到[下一课](/guide/connect-model)选择。
 
-如果已经安装 [Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/install)，它可以作为窗口界面，但默认配置通常打开 PowerShell。第一次跟随本页时，直接从开始菜单打开 **Git Bash**，确认自己运行的是同一套命令；不要因为窗口名字叫 Terminal，就在 PowerShell 中照抄 Git Bash 步骤。
+::: tip 推荐终端：Windows Terminal + Git Bash 配置文件
+Pi 官方目前优先推荐在 **[Windows Terminal](https://aka.ms/terminal)** 中新建并打开 **Git Bash** 标签页，而不是单独打开经典控制台（`cmd.exe` / 旧版 PowerShell 窗口）或 Git 自带的独立 `mintty` 窗口。原因是 Windows Terminal 内置较新的 `conhost`，可以避开旧版 `conhost` 下全屏切换崩溃、输入框冒出转义字符等已知 TUI 显示问题（见官方 [`docs/windows.md`](https://pi.dev/docs/latest/windows)）。打开后务必确认当前标签运行的是 **Git Bash**（而不是默认打开的 PowerShell），再照抄下面的 Bash 命令。
+:::
 
 ## 先分清两个输入位置
 
@@ -117,20 +119,27 @@ ls -A
 
 ## 4. 安装 Pi 并确认命令可用
 
-仍在 Git Bash 中执行官方 npm 安装命令：
+Pi 官方目前在 Windows 上也提供两条路线（只选一条，不要连续混装两种）：
+
+| 路线 | 在哪个窗口运行 | 安装命令 | 特点 |
+| --- | --- | --- | --- |
+| **官方 PowerShell 安装器**（推荐） | Windows Terminal 的 **PowerShell** 标签 | `powershell -c "irm https://pi.dev/install.ps1 \| iex"` | 官方脚本固定全部依赖，后续直接用 `pi update` 更新 |
+| **npm 全局安装** | **Git Bash** 窗口 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` | 使用已装好的 Node.js 22.19+ / npm；不固定间接依赖 |
+
+如果你选择**官方 PowerShell 安装器**，先在 PowerShell 标签运行上面那条安装命令，完成后**回到 Git Bash 标签**做下面的版本验证与后续全部练习；如果你希望全程只停留在 Git Bash，则直接在 Git Bash 中执行 npm 安装命令：
 
 ```bash
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 
-等待命令结束、重新出现可输入行后，再执行：
+等待安装命令结束、重新出现可输入行后，在 **Git Bash** 中执行：
 
 ```bash
 pi --version
 command -v pi
 ```
 
-第一条应显示 Pi 版本号，第二条应显示 Git Bash 实际找到的 `pi` 命令位置。npm 路线不固定间接依赖；以后更新时如果 Pi 显示迁移提示，先阅读[生命周期管理](/guide/lifecycle-management)，不要在本页连续运行两种安装方式。安装命令核验于 2026-09-23，后续以 [Pi 官方 Quickstart](https://pi.dev/docs/latest/quickstart) 为准。
+第一条应显示 Pi 版本号，第二条应显示 Git Bash 实际找到的 `pi` 命令位置。npm 路线不固定间接依赖；以后更新时如果 Pi 显示迁移提示，先阅读[生命周期管理](/guide/lifecycle-management)，不要在本页连续运行两种安装方式。安装命令按 Pi `1.11.0` 官方 `quickstart.md` 复核于 2026-12-23，后续以 [Pi 官方 Quickstart](https://pi.dev/docs/latest/quickstart) 为准。
 
 如果安装过程出现 `npm ERR!`、`EPERM` 或 `Access is denied`：
 
@@ -151,7 +160,7 @@ pwd
 pi
 ```
 
-如果你使用了 `pi-practice-2`，三处课程中的目录名都要换成自己的实际名字。Pi 打开后，底部状态栏显示的工作目录应与刚才的 `pwd` 一致。
+如果你使用了 `pi-practice-2`，三处命令中的目录名都要换成自己的实际名字。Pi 打开后，底部状态栏显示的工作目录应与刚才的 `pwd` 一致。
 
 第一次启动可能直接出现登录提示。这表示 Pi 已经启动，认证留到下一课。现在在 **Pi 底部编辑区**输入：
 
@@ -199,6 +208,4 @@ Pi 官方还提供可选的 `powershell` 工具，但它不是本书入门路线
 - [Git for Windows](https://git-scm.com/download/win)
 - [Node.js 下载页](https://nodejs.org/en/download)
 
-安装命令、Node.js 要求与 Windows 三条运行路线核验于 2026-09-23。Pi、Node.js 或 Git for Windows 更新后，应优先复查上述官方页面。
-
-2026-10-28 仅对照 [Pi v1.4.0 固定 Windows 文档](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/windows.md)与[版本更新记录](/releases/pi-1-4)做文字复查；没有 Windows 环境，未更新上面的实机核验日期。
+**2026-12-23（Pi `1.11.0`）文字复查**：对照本机 Pi `1.11.0` 官方 `windows.md`、`quickstart.md` 与 `CHANGELOG.md`，补充官方 PowerShell 安装器、Windows Terminal + Git Bash 推荐、`git var GIT_SHELL_PATH` 自动发现（`1.6.1`）及 `commandTransport: "env"`（`1.8.0`）。维护者当前没有 Windows 实机环境，未在此宣称已通过 Windows 实机截图验收；Windows 实机界面截图持续通过 GitHub Issue 向社区征集。Pi、Node.js 或 Git for Windows 更新后，应优先复查上述官方页面。

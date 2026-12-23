@@ -29,7 +29,9 @@ next:
 /compact
 ```
 
-这条命令输入在 Pi 底部编辑区，按 `Return` 后等待压缩完成。界面回到可以继续输入的状态后，让 Pi 复述当前目标、已做决定和下一步，再与你的项目文件核对。不确定时不要连续反复执行。
+这条命令输入在 Pi 底部编辑区，按 `Return` 后等待压缩完成。从 **Pi `1.11.0`** 起，当前打开的会话发生压缩后，聊天区顶部会显示一条明显的**压缩提示横幅**，提示更早的消息已被压缩进下方摘要，而完整历史仍可通过 `/tree` 查看（重新打开已压缩的会话时会直接从摘要开始显示，不再重复弹出顶部横幅）。界面回到可以继续输入的状态后，让 Pi 复述当前目标、已做决定和下一步，再与你的项目文件核对。不确定时不要连续反复执行。
+
+如果你想更细致地观察压缩或缓存开销，从 **Pi `1.6.1`** 起可在 `/settings` 或 `settings.json` 中按需单独开启四项细粒度通知（`notices.*`，默认均为 `false`）：`notices.compactionCosts`（显示压缩与分支摘要费用）、`notices.cacheMisses`（显著缓存未命中提醒）、`notices.cacheWarming`（缓存预热费用）与 `notices.reasoningDrops`（Provider 丢弃推理片段提醒）。初学者保持默认安静界面即可。
 
 压缩能让工作继续，但不可能无损保留所有细节。一段很长的调试过程，模型后续收到的可能只剩“已排除 A 和 B，下一步检查 C”以及较近消息。更早的原始条目仍留在 JSONL 会话树中；压缩不会恢复或修改磁盘文件。如果某个精确错误、命令输出或决策原因必须保留，就不要只让它留在模型后续收到的上下文里。
 
@@ -122,3 +124,6 @@ test -f worklog/handoff.md && echo "PASS: 交接文件存在"
 
 - [Pi Compaction](https://pi.dev/docs/latest/compaction)
 - [Pi Sessions](https://pi.dev/docs/latest/sessions)
+- [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
+
+以上压缩顶部提示横幅（Pi `1.11.0`）与 `notices.*` 细粒度设置（Pi `1.6.1`）复核于 **2026-12-23（Pi `1.11.0`）**，对照本机 Pi `1.11.0` 官方 `settings.md`、`compaction.md` 与 `CHANGELOG.md` 核验。

@@ -43,11 +43,11 @@ pi
 
 輸入 `/model`，確認已經選中一個可用模型。如果需要更改，在清單中選擇；希望下次繼續使用時，按 `Ctrl+S` 儲存為預設模型。
 
-輸入 `/settings` 可以開啟常用設定。這一階段保持預設值就夠了。主題、工作階段壓縮和其他選項會在真正遇到需求時再講。
+輸入 `/settings` 可以開啟常用設定。這一階段保持預設值就夠了。Pi `1.11.0` 預設使用 **`system` 主題**，會自動繼承當前終端機的淺色/深色與調色盤配色；主題、工作階段壓縮和其他選項會在真正遇到需求時再講。
 
-Pi 1.4.0 預設全屏顯示；`Home`／`End` 移動輸入框游標，全屏記錄的首尾改用 `Ctrl+Home`／`Ctrl+End`。若啟動時只看到版本和按鍵提示，可能設定了 `quietStartup: "header"`；它會隱藏模型範圍與資源清單，不代表資源載入失敗。需要核對資源時，可用 `pi --verbose` 啟動。
+Pi 預設全屏顯示；`Home`／`End` 移動輸入框游標，全屏記錄的首尾改用 `Ctrl+Home`／`Ctrl+End`。從 Pi `1.11.0` 起，終端機回覆中的本地檔案路徑 Markdown 連結支援點選開啟（`file://`），若希望同時在旁顯示目標 URL，可在 `/settings` 中開啟“Show link URLs”（對應設定項 `markdown.showLinkUrls`）。若啟動時只看到版本和按鍵提示，可能設定了 `quietStartup: "header"`；它會隱藏模型範圍與資源清單，不代表資源載入失敗。需要核對資源時，可用 `pi --verbose` 啟動。
 
-以後需要手動編輯 `settings.json` 時，可以在花括號內第一行加上 `"$schema": "https://pi.dev/schemas/settings.schema.json",`。VS Code 等編輯器會據此補全欄位、標出拼錯的名稱；這一行不改變 Pi 的行為，本課不要求新增。
+以後需要手動編輯 `settings.json` 時，可以在花括號內第一行加上 `"$schema": "https://pi.dev/schemas/settings.schema.json",`；若以後設定專案或全域 `mcp.json`，也可同樣加入 `"$schema": "https://pi.dev/schemas/mcp.schema.json",`（Pi `1.8.0` 新增）。VS Code 等編輯器會據此補全欄位、標出拼錯的名稱；這一行不改變 Pi 的行為，本課不要求新增。
 
 如果不小心開啟了不認識的設定頁，按 `Esc` 返回。本課不要跟著別人的截圖修改大量選項，不同版本和終端機的顯示可能不同。
 
@@ -100,4 +100,5 @@ Pi 1.4.0 預設全屏顯示；`Home`／`End` 移動輸入框游標，全屏記�
 - [Pi 設定說明](https://pi.dev/docs/latest/settings)
 - [Pi 安全說明](https://pi.dev/docs/latest/security)
 
-2026-10-28 在獨立練習目錄實測 Pi 1.4.0 的全屏啟動、`/model`、`/settings`、`Esc` 返回、`/quit`、再次啟動與無工具連通測試；另在獨立設定中確認 `Home`／`End` 能編輯輸入首尾、`quietStartup: true` 隱藏版本、`"header"` 保留版本。記錄首尾快捷鍵與專案信賴邊界僅對照[固定版本按鍵說明](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/keybindings.md)和[安全說明](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/security.md)核對，未重新做全部信賴場景測試。
+- **2026-12-23（Pi `1.11.0`）**：在獨立沙箱中核驗 `pi --version` 與 `pi --help`，並對照本機 Pi `1.11.0` 官方文件（`settings.md`、`themes.md`、`usage.md`、`security.md` 與 `CHANGELOG.md`）確認 `system` 預設主題、`mcp.schema.json`（`1.8.0`）、可點選 `file://` Markdown 連結與 `markdown.showLinkUrls`（`1.11.0`）及專案信賴例外邊界。
+- **2026-10-28（Pi `1.4.0`）**：在獨立練習目錄實測全屏啟動、`/model`、`/settings`、`Esc` 返回、`/quit`、再次啟動與無工具連通測試，並在獨立設定中確認 `Home`／`End` 與 `quietStartup` 行為。

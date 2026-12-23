@@ -99,4 +99,5 @@ pi --no-extensions -e ./bluebook-examples/bluebook-check-custom.ts
 
 ## 維護者復現記錄
 
-2026-10-28，在 macOS 的獨立設定與練習目錄中用 Pi `1.4.0` 復現：`-e` 載入後，`/bluebook-check` 出現在命令補全中，執行後顯示固定提示；改成 `bluebook-check-custom` 的副本載入後顯示新文字；以 `pi --no-extensions` 重啟後，兩個教學命令都不再出現。全程沒有呼叫模型。
+- **2026-12-23（Pi `1.11.0`）**：在獨立沙箱目錄中用本機 Pi `1.11.0`（RPC 模式）核驗 `-e bluebook-check.ts` 正常載入並註冊 `bluebook-check` 命令，且 `-e active-tools.ts` 同樣正常註冊 `bluebook-tools` 命令；全程無需呼叫模型。
+- **2026-10-28（Pi `1.4.0`）**：在 macOS 的獨立設定與練習目錄中完整復現 `-e` 載入執行、自定義副本 `bluebook-check-custom` 提示以及 `pi --no-extensions` 停用閉環，全程沒有呼叫模型。

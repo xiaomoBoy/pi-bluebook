@@ -76,6 +76,20 @@ tmux attach -t pi-work
 
 Pi 官方当前建议 tmux 3.5 及以上启用 `extended-keys` 和 `csi-u`，以区分 `Enter`、`Shift+Enter` 与 `Ctrl+Enter`。修改 `~/.tmux.conf` 会影响你的远程终端环境；先阅读[官方 tmux 设置](https://pi.dev/docs/latest/tmux)，不要为了本课盲改现有配置。
 
+::: tip 远程复用终端的剪贴板提示（`PI_CLIPBOARD_OSC52`）
+如果在未保留 SSH 环境变量的远程会话中（例如跨机器重连 `tmux` 或远程 IDE 守护进程）执行 `/copy` 或 `Ctrl+X`，本机剪贴板可能收不到内容。可在远程启动前设置 `PI_CLIPBOARD_OSC52=1`，让 Pi 在写入本地剪贴板后额外通过 OSC 52 把文本发回当前终端。
+:::
+
+## 三条长任务路线怎么选
+
+| 路线 | 定位与特点 | 当前边界（2026-12-23） |
+| --- | --- | --- |
+| **`tmux` + VPS（本课）** | 在自己的远程主机里保持终端会话，搭配 `progress.md` 手动检查点 | 进程崩溃或主机重启不会自动续跑；需自行负责隔离与权限 |
+| **[Pi Durable](/guide/pi-durable)** | 面向开发者的持久化运行时框架，每步自动存档并在进程拉起后恢复未完成任务 | 需要开发或部署应用；同样不替代宿主进程拉起与隔离 |
+| **[Pi Roam](/translations/pi-roam) + [Radius](/translations/radius) Roaming** | Earendil 的 Web 优先多人协作环境，支持从云端或远端设备接入并跨端漫游会话 | **2026-12 公开公测（public alpha）**，远程执行环境默认**非沙箱**，定位为进阶预览而非本课前置；Pi Roam 不替代 Pi CLI |
+
+初学者先在本地把检查点与独立验收跑稳，再决定是否上 VPS 或探索框架与公测产品。
+
 ## 一份可复用的长任务说明
 
 ```text
@@ -90,7 +104,7 @@ Pi 官方当前建议 tmux 3.5 及以上启用 `extended-keys` 和 `csi-u`，以
 
 ## 本地实操：中断后从检查点继续
 
-下载三篇很短的虚构材料和进度模板。下面的命令输入在本地普通终端；先固定回到自己的练习目录：
+下载三篇很短的虚构材料和进度模板。下面的命令输入在本地普通终端；Windows 用户继续在 **Git Bash** 中执行，并把 `~/Downloads/pi-practice` 替换为你的 `~/pi-practice`：
 
 ```bash
 cd ~/Downloads/pi-practice
@@ -163,8 +177,10 @@ grep -c '^## ' long-task/output/index.md
 ### 参考资料
 
 - [Pi with tmux](https://pi.dev/docs/latest/tmux)
+- [Pi 环境变量：`PI_CLIPBOARD_OSC52`](https://pi.dev/docs/latest/environment-variables)
+- [Pi 1.5–1.11 更新要点](/releases/pi-1-11)
 
-tmux 相关说明核验于 2026-09-09。
+tmux 设置、`PI_CLIPBOARD_OSC52` 与长任务路线边界核验于 **2026-12-23（Pi `1.11.0`）**，对照本机 Pi `1.11.0` 官方 `tmux.md` 与 `environment-variables.md` 复核。
 
 tmux 可以保留终端会话，但不会在 VPS 重启、进程崩溃或内存不足后自动恢复 Pi。关于 tmux 会话本身的命令与生命周期，另见 [tmux 官方手册](https://github.com/tmux/tmux/wiki/Getting-Started)。
 

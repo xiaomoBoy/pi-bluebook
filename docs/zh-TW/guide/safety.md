@@ -21,11 +21,20 @@ Pi 不只是一個聊天視窗。它可以讀寫檔案、執行命令，擴充�
 
 處理不可信的倉庫、指令碼或資料時，需要容器、虛擬機器或專用帳戶等真正的隔離邊界。專案信賴（Project Trust）只決定是否載入專案級設定和資源，不是執行時沙箱。不要對來路不明的專案一路確認。
 
+<div class="concept-diagram"><img src="/images/diagrams/project-trust-boundary.svg" alt="專案信賴只決定是否載入專案資源，Pi 的檔案、命令和網路能力仍由帳戶、容器或虛擬機器限制" loading="lazy"></div>
+
+*圖解：手機閱讀時可左右滑動圖片，或[開啟原圖](/images/diagrams/project-trust-boundary.svg)放大檢視。*
+
 專案信賴還有明確例外：`AGENTS.override.md`、`AGENTS.md` 和 `CLAUDE.md` 預設仍會作為上下文檔案載入。拒絕信賴不是“什麼專案文字都不讀取”；對陌生倉庫應先在隔離環境審查，或用 `--no-context-files` 關閉這類上下文載入，並繼續遵守最小權限原則。
 
 倉庫文件、註釋和構建輸出都可能包含 Prompt Injection。專案信賴無法可靠識別或阻止這些內容影響 Agent；不可信輸入仍要按不可信程式碼和資料處理。
 
 容器也要看掛載邊界：把宿主工作目錄以可寫方式掛進容器，容器裡的寫入仍會改動宿主檔案；無意掛載 `~/.pi/agent` 還會暴露認證與工作階段。使用宿主 Pi 再把部分工具路由到隔離環境時，其他擴充功能也可能繼續在宿主執行。真正隔離前必須看清程序、檔案、憑據和網路分別在哪裡。
+
+::: info 工具收緊引數與官方隔離路線（Pi `1.11.0`）
+- **縮小模型可見工具面（不是系統沙箱）**：除了 `--tools read,grep,find,ls` 整組白名單，Pi 也支援在預設工具集上做增量增減（如 `pi --tools +codemode,-write`）或用黑名單直接停用工具（如 `pi --exclude-tools write,edit`，同時覆蓋內建、擴充與 MCP 工具）。它們能減少誤操作，但**只要仍開放 `bash` 或執行在宿主使用者權限下，就依然不是安全沙箱**。
+- **系統級隔離優先走容器或微虛擬機器**：Pi 從 `1.5.0` 起已移除早期的原生 `sandbox/` 示例，官方當前在 [Pi Containerization](https://pi.dev/docs/latest/containerization) 中彙總了四類隔離方式——**Plain Docker**、**Docker Sandboxes**、**NVIDIA OpenShell**，以及把內建工具和 `!` 命令路由進本地 Linux 微虛擬機器的 **[Gondolin](https://github.com/earendil-works/gondolin)** 擴充（需注意 Gondolin 子程序會繼承宿主環境變數，敏感 Key 仍需單獨管控）。
+:::
 
 ## 開始前的四問
 
@@ -93,6 +102,8 @@ git status --short 2>/dev/null || true
 
 - [Pi Security](https://pi.dev/docs/latest/security)
 - [Pi Containerization](https://pi.dev/docs/latest/containerization)
+- [Gondolin 微虛擬機器專案](https://github.com/earendil-works/gondolin)
 - [Pi 使用說明中的專案信賴](https://pi.dev/docs/latest/usage#project-trust)
+- [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
 
-安全與專案信賴邊界核驗於 2026-09-09。
+安全邊界、容器與 Gondolin 路線及工具引數於 **2026-12-23** 對照本機 **Pi `1.11.0`** 官方文件（`security.md`、`containerization.md`）核驗，並在獨立沙箱中實測 `--tools read,grep,find,ls`、`--tools +codemode,-write`（生效工具為 `bash, codemode, edit, read`）與 `--exclude-tools write,edit`（生效工具為 `bash, read`）。

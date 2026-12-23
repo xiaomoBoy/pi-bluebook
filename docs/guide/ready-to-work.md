@@ -43,11 +43,11 @@ pi
 
 输入 `/model`，确认已经选中一个可用模型。如果需要更改，在列表中选择；希望下次继续使用时，按 `Ctrl+S` 保存为默认模型。
 
-输入 `/settings` 可以打开常用设置。这一阶段保持默认值就够了。主题、会话压缩和其他选项会在真正遇到需求时再讲。
+输入 `/settings` 可以打开常用设置。这一阶段保持默认值就够了。Pi `1.11.0` 默认使用 **`system` 主题**，会自动继承当前终端的浅色/深色与调色板配色；主题、会话压缩和其他选项会在真正遇到需求时再讲。
 
-Pi 1.4.0 默认全屏显示；`Home`／`End` 移动输入框光标，全屏记录的首尾改用 `Ctrl+Home`／`Ctrl+End`。若启动时只看到版本和按键提示，可能设置了 `quietStartup: "header"`；它会隐藏模型范围与资源列表，不代表资源加载失败。需要核对资源时，可用 `pi --verbose` 启动。
+Pi 默认全屏显示；`Home`／`End` 移动输入框光标，全屏记录的首尾改用 `Ctrl+Home`／`Ctrl+End`。从 Pi `1.11.0` 起，终端回复中的本地文件路径 Markdown 链接支持点击打开（`file://`），若希望同时在旁显示目标 URL，可在 `/settings` 中开启“Show link URLs”（对应设置项 `markdown.showLinkUrls`）。若启动时只看到版本和按键提示，可能设置了 `quietStartup: "header"`；它会隐藏模型范围与资源列表，不代表资源加载失败。需要核对资源时，可用 `pi --verbose` 启动。
 
-以后需要手动编辑 `settings.json` 时，可以在花括号内第一行加上 `"$schema": "https://pi.dev/schemas/settings.schema.json",`。VS Code 等编辑器会据此补全字段、标出拼错的名称；这一行不改变 Pi 的行为，本课不要求添加。
+以后需要手动编辑 `settings.json` 时，可以在花括号内第一行加上 `"$schema": "https://pi.dev/schemas/settings.schema.json",`；若以后配置项目或全局 `mcp.json`，也可同样加入 `"$schema": "https://pi.dev/schemas/mcp.schema.json",`（Pi `1.8.0` 新增）。VS Code 等编辑器会据此补全字段、标出拼错的名称；这一行不改变 Pi 的行为，本课不要求添加。
 
 如果不小心打开了不认识的设置页，按 `Esc` 返回。本课不要跟着别人的截图修改大量选项，不同版本和终端的显示可能不同。
 
@@ -100,4 +100,5 @@ Pi 1.4.0 默认全屏显示；`Home`／`End` 移动输入框光标，全屏记�
 - [Pi 设置说明](https://pi.dev/docs/latest/settings)
 - [Pi 安全说明](https://pi.dev/docs/latest/security)
 
-2026-10-28 在独立练习目录实测 Pi 1.4.0 的全屏启动、`/model`、`/settings`、`Esc` 返回、`/quit`、再次启动与无工具连通测试；另在独立配置中确认 `Home`／`End` 能编辑输入首尾、`quietStartup: true` 隐藏版本、`"header"` 保留版本。记录首尾快捷键与项目信任边界仅对照[固定版本按键说明](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/keybindings.md)和[安全说明](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/security.md)核对，未重新做全部信任场景测试。
+- **2026-12-23（Pi `1.11.0`）**：在独立沙箱中核验 `pi --version` 与 `pi --help`，并对照本机 Pi `1.11.0` 官方文档（`settings.md`、`themes.md`、`usage.md`、`security.md` 与 `CHANGELOG.md`）确认 `system` 默认主题、`mcp.schema.json`（`1.8.0`）、可点击 `file://` Markdown 链接与 `markdown.showLinkUrls`（`1.11.0`）及 Project Trust 例外边界。
+- **2026-10-28（Pi `1.4.0`）**：在独立练习目录实测全屏启动、`/model`、`/settings`、`Esc` 返回、`/quit`、再次启动与无工具连通测试，并在独立配置中确认 `Home`／`End` 与 `quietStartup` 行为。

@@ -156,11 +156,23 @@ pi --approve
 
 2026-10-28，在獨立設定中用 Pi 1.4.0 完成上述本地安裝、命令清單檢查、擴充通知和移除後的清單複查；沒有測試 npm／Git 來源或公共釋出。完整打包規則見[固定版本包文件](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/packages.md)。
 
+## 再進一步：內建 MCP 與 Codemode 什麼時候用
+
+學完技能、擴充功能和包後，你可能會在文件裡看到 **MCP** 與 **Codemode**。它們不是初學者的第一站，只在你確實需要對接結構化的外部服務（如工單系統、知識庫、遠端 API）且現有 CLI 不夠順手時才需要考慮：
+
+- **設定與管理入口**：Pi 從 `0.99.0` 起以內建擴充功能形式提供 MCP 支援。在普通終端機可以用 `pi mcp add <server> ...`、`pi mcp list`、`pi mcp login` 管理伺服器；設定儲存在全域 `~/.pi/agent/mcp.json` 或受信賴專案的 `.pi/mcp.json` 中（Pi `1.8.0` 起支援透過 `"$schema": "https://pi.dev/schemas/mcp.schema.json"` 開啟欄位補全）。
+- **為什麼預設走 Codemode**：Pi 把 MCP 工具的預設暴露方式設為 `codemode`，而不是把幾十個工具定義直接塞進系統提示。從 Pi `1.9.0` 起，`codemode.inlineBudget` 預設降為 `0`，系統提示只列出名稱空間摘要，指令碼在需要時再透過 `api()` 按需查詢工具簽名，從而減少常駐上下文開銷。
+- **什麼時候先別用**：如果只需要一套重複的文字工作流或審查清單，優先寫 **技能**；如果已有清晰穩定的命令行工具，優先讓 Pi 直接讀幫助並呼叫 CLI。
+
+詳細取捨與設計背景見 [FAQ：技能和 MCP 應該怎麼選](/zh-TW/reference/faq#skill-vs-mcp)、官方授權譯文 [“你說過不要 MCP！”](/zh-TW/translations/you-said-no-mcp) 與 [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)。
+
 ### 本章依據
 
 - [Pi 技能](https://pi.dev/docs/latest/skills)
 - [Pi 擴充功能](https://pi.dev/docs/latest/extensions)
 - [Pi 包](https://pi.dev/docs/latest/packages)
+- [Pi MCP 與 Codemode 文件](https://pi.dev/docs/latest/mcp)
 - [技能、擴充功能和 Pi 包的區別](/zh-TW/tweets/04-skills-extensions)
 
-前半節教學技能的原核驗日期為 2026-09-09，使用本機 Pi 0.80.10 驗證臨時載入與 `skill:action-list-review` 命令清單。本地包練習的版本和日期見該節末尾；Pi 的資源位置和命令可能更新，以對應官方頁面為準。
+- **2026-12-23（Pi `1.11.0`）**：在獨立沙箱中用本機 Pi `1.11.0`（RPC 模式）核驗 `--skill` 載入 `action-list-review`（命令清單註冊 `skill:action-list-review`）、`-e` 載入 `bluebook-check.ts`（註冊 `bluebook-check`），以及 `pi mcp --help` / `pi mcp list --json` 輸出；並對照本機 Pi `1.11.0` 官方 `mcp.md`、`codemode.md` 與 `settings.md` 核驗 `mcp.schema.json`（`1.8.0`）與 `codemode.inlineBudget: 0` / `api()`（`1.9.0`）。
+- **歷史實測保留**：2026-10-28 曾在獨立設定中用 Pi `1.4.0` 實測本地包的 `pi install --local`、命令清單檢查、擴充通知和 `pi remove --local`；未測試 npm／Git 來源或公共釋出。Pi 的資源位置和命令可能繼續更新，以對應官方頁面為準。

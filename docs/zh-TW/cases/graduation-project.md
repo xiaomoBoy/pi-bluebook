@@ -15,7 +15,9 @@ next: { text: 回到課程, link: /zh-TW/guide/ }
 
 專案不大，但鏈路完整。畢業標準不是“Pi 成功寫了一篇文件”，而是你能解釋每一步的邊界，並用專案裡的真實證據判斷它是否完成。
 
-<img class="diagram-figure" src="/images/diagrams/graduation-project-flow.svg" alt="CASE 08 三方驗收工作流：學習者批准計劃和最終驗收，Pi 主工作階段實施，獨立審閱工作階段只讀複核" />
+<div class="concept-diagram"><img src="/images/diagrams/graduation-project-flow.svg" alt="CASE 08 三方驗收工作流：學習者批准計劃和最終驗收，Pi 主工作階段實施，獨立審閱工作階段只讀複核" loading="lazy"></div>
+
+*圖解：手機閱讀時可左右滑動圖片，或[開啟原圖](/images/diagrams/graduation-project-flow.svg)放大檢視。*
 
 這張圖有三條硬規則：主工作階段不能批准自己的計劃，審閱工作階段不能修改檔案，最後是否透過由人判斷。
 
@@ -211,6 +213,8 @@ sed -n '1,200p' docs/zh-TW/reference/task-completion-checklist.md
 早期單語言練習在 2026 年 9 月 11 日用 Pi `0.80.10` 復現過。隨後倉庫增加了繁體同步要求，舊的“三檔案”範圍已經不適用；不能用舊檢查頁數證明新版透過。
 
 2026 年 9 月 12 日，維護者透過自動化操作，在 macOS 全新克隆 `ea68e5f` 上用 Pi `0.84.3` 重跑了新版流程：計劃階段僅寫檢查點，批准後生成簡繁頁面，獨立審閱只開放 `read,grep,find,ls`。另行執行 `check:translations`、`docs:check` 和 `git diff --check` 均透過；練習產物為 123 個構建頁面、1654 個有效錨點，兩套搜尋索引透過檢查。實際差異僅為需求允許的七個路徑。審閱保留了“最終工作樹不能證明全部歷史操作”的證據邊界。
+
+2026 年 12 月 23 日，在獨立沙箱目錄中使用本機 **Pi `1.11.0`**（RPC 模式）完成 CLI 引數與審閱技能相容性核驗：顯式 `--skill .../bluebook-graduation-review` 正常註冊 `skill:bluebook-graduation-review`，`--no-extensions --tools read,grep,find,ls` 生效的活動工具準確限制為 `find`、`grep`、`ls`、`read`。本案例仍保持固定克隆基線 `ea68e5f` 不變；本次僅做 `Pi 1.11.0` CLI 相容複核，未重跑整套端到端模型實施與雙語構建。
 
 這次驗證的是自動化維護復現，不是 Windows 實機記錄，也不代替讀者自己的人工驗收。復現時請在檢查點記錄你的 Pi 版本、倉庫提交號、日期，以及每條檢查命令的真實結果。
 

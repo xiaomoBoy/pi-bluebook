@@ -76,6 +76,20 @@ tmux attach -t pi-work
 
 Pi 官方當前建議 tmux 3.5 及以上啟用 `extended-keys` 和 `csi-u`，以區分 `Enter`、`Shift+Enter` 與 `Ctrl+Enter`。修改 `~/.tmux.conf` 會影響你的遠端終端機環境；先閱讀[官方 tmux 設定](https://pi.dev/docs/latest/tmux)，不要為了本課盲改現有設定。
 
+::: tip 遠端複用終端機的剪貼簿提示（`PI_CLIPBOARD_OSC52`）
+如果在未保留 SSH 環境變數的遠端工作階段中（例如跨機器重連 `tmux` 或遠端 IDE 守護程序）執行 `/copy` 或 `Ctrl+X`，本機剪貼簿可能收不到內容。可在遠端啟動前設定 `PI_CLIPBOARD_OSC52=1`，讓 Pi 在寫入本地剪貼簿後額外透過 OSC 52 把文字發回當前終端機。
+:::
+
+## 三條長任務路線怎麼選
+
+| 路線 | 定位與特點 | 當前邊界（2026-12-23） |
+| --- | --- | --- |
+| **`tmux` + VPS（本課）** | 在自己的遠端主機裡保持終端機工作階段，搭配 `progress.md` 手動檢查點 | 程序崩潰或主機重啟不會自動續跑；需自行負責隔離與權限 |
+| **[Pi Durable](/zh-TW/guide/pi-durable)** | 面向開發者的持久化執行時框架，每步自動存檔並在程序拉起後恢復未完成任務 | 需要開發或部署應用；同樣不替代宿主程序拉起與隔離 |
+| **[Pi Roam](/zh-TW/translations/pi-roam) + [Radius](/zh-TW/translations/radius) Roaming** | Earendil 的 Web 優先多人協作環境，支援從雲端或遠端裝置接入並跨端漫遊工作階段 | **2026-12 公開公測（public alpha）**，遠端執行環境預設**非沙箱**，定位為進階預覽而非本課前置；Pi Roam 不替代 Pi CLI |
+
+初學者先在本地把檢查點與獨立驗收跑穩，再決定是否上 VPS 或探索框架與公測產品。
+
 ## 一份可複用的長任務說明
 
 ```text
@@ -90,7 +104,7 @@ Pi 官方當前建議 tmux 3.5 及以上啟用 `extended-keys` 和 `csi-u`，以
 
 ## 本地實作：中斷後從檢查點繼續
 
-下載三篇很短的虛構材料和進度模板。下面的命令輸入在本地普通終端機；先固定回到自己的練習目錄：
+下載三篇很短的虛構材料和進度模板。下面的命令輸入在本地普通終端機；Windows 使用者繼續在 **Git Bash** 中執行，並把 `~/Downloads/pi-practice` 替換為你的 `~/pi-practice`：
 
 ```bash
 cd ~/Downloads/pi-practice
@@ -163,8 +177,10 @@ grep -c '^## ' long-task/output/index.md
 ### 參考資料
 
 - [Pi with tmux](https://pi.dev/docs/latest/tmux)
+- [Pi 環境變數：`PI_CLIPBOARD_OSC52`](https://pi.dev/docs/latest/environment-variables)
+- [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
 
-tmux 相關說明核驗於 2026-09-09。
+tmux 設定、`PI_CLIPBOARD_OSC52` 與長任務路線邊界核驗於 **2026-12-23（Pi `1.11.0`）**，對照本機 Pi `1.11.0` 官方 `tmux.md` 與 `environment-variables.md` 複核。
 
 tmux 可以保留終端機工作階段，但不會在 VPS 重啟、程序崩潰或記憶體不足後自動恢復 Pi。關於 tmux 工作階段本身的命令與生命週期，另見 [tmux 官方手冊](https://github.com/tmux/tmux/wiki/Getting-Started)。
 

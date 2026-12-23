@@ -5,8 +5,8 @@ prev:
   text: 權限、隔離與驗收
   link: /zh-TW/guide/safety
 next:
-  text: 推文學習目錄
-  link: /zh-TW/tweets/
+  text: 為什麼把工作階段與上下文留在手裡
+  link: /zh-TW/journey/why-pi-keeps-context-editable
 ---
 
 <span class="library-status">XIAOMO'S NOTES · 藍皮書之外</span>
@@ -35,11 +35,10 @@ next:
 
 </article>
 
-## 譯文串讀：從工作階段走到上下文
+## 譯文串讀與專題導讀
 
-讀完工作階段可移植性、壓縮和提示快取三篇譯文，我把它們連成了一個問題：換模型、換 Agent 時，手裡還剩下多少可檢查、可修改的工作記錄？
-
-[閱讀《Pi 為什麼把工作階段與上下文留在你手裡》](/zh-TW/journey/why-pi-keeps-context-editable)
+- **從工作階段走到上下文**：讀完工作階段可移植性、壓縮和提示快取三篇譯文，我把它們連成了一個問題：換模型、換 Agent 時，手裡還剩下多少可檢查、可修改的工作記錄？[閱讀《Pi 為什麼把工作階段與上下文留在你手裡》](/zh-TW/journey/why-pi-keeps-context-editable)
+- **Pi 為什麼又接納了 MCP**：梳理 Pi 從明確拒絕 MCP 到 0.99.0 內建 MCP + Codemode 的設計轉變，並補充 1.5–1.11 的演進後記。[閱讀《Pi 為什麼又接納了 MCP》](/zh-TW/journey/pi-mcp-codemode) · [對照官方授權譯文](/zh-TW/translations/you-said-no-mcp)
 
 ## 從時間線改成學習路線
 

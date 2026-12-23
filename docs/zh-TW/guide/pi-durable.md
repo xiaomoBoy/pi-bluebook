@@ -19,8 +19,8 @@ next:
 
 讀完本篇，你應該能區分不同的恢復方式，理解一次任務恢復時發生了什麼，並知道如何沿官方旅行規劃示例繼續探索。
 
-::: info 核驗範圍 · 2026-10-02
-本篇依據釋出文章及 Pi `v1.0.0` 的 README、示例原始碼整理。下面的操作是官方示例的復現路徑，本篇未把它標為藍皮書實測案例。Pi Durable 的 API 仍可能變化；閱讀概念不需要安裝它。
+::: info 核驗範圍 · 2026-12-23（Pi `1.11.0`）
+本篇概念與框架演進依據 Earendil 官方文章及 Pi `1.0–1.11.0` 公開資料更新至 **2026-12-23**。下方「官方旅行規劃示例」的克隆與啟動步驟刻意固定在 **Pi `v1.0.0`** 標籤，以便與早期示例路徑保持一一對應（`1.5–1.11` 期間 `pi-durable` 經歷了多項 API 演進）；本篇未把該示例標為藍皮書實測案例。閱讀概念不需要安裝它。
 :::
 
 ## 儲存工作階段、保持程序、恢復任務，分別解決什麼問題？
@@ -148,30 +148,38 @@ node packages/coding-agent/src/experimental/vacation/main.ts --continue
 
 想看這些機制組合成一個能用的應用，可以做[選學案例：用 Pi Durable Assistant 觀察斷點恢復](/zh-TW/cases/durable-assistant)，不填 API Key 就能在本機復現崩潰恢復。下一步可以讀[官方完整譯文](/zh-TW/translations/pi-durable)，再對照以下固定版本資料。原文中的支付、審批、部署片段用來說明機制，其中的外部服務需要自行實現，不是可以直接複製執行的完整應用。
 
-## 社群生態
+## `1.5–1.11` 演進與生態動向 {#pi-durable-evolution}
 
-以下動向核驗於 **2026-10-11**，依據作者原帖與專案資料。第三方專案均非 Earendil 官方產品，本書未實際執行，不據此評價可用性。
+截至 **2026-12-23（Pi `1.11.0`）**，Pi Durable 已從 `v1.0.0` 的實驗演示繼續演化出多項關鍵能力與官方落地實踐：
+
+- **Durable Code Mode Parking（`#12026`，`pi-durable@1.11.0` 已釋出）**：此前設想的“讓 Codemode 支援持久掛起與恢復”已不再處於未釋出狀態——執行中的 Codemode 指令碼可以在等待外部工具或長操作時持久化掛起（park），重啟後繼續恢復執行。
+- **Signals、Gates 與 Parking Tools（`1.5–1.11`）**：新增訊號（Signals）、閘門（Gates）與可掛起工具原語，方便把人工審批、外部回撥和長時間等待建模為可持久恢復的步驟，同時 `admit()` 等提交與准入 API 也進行了迭代調整（升級時請直接核對目標版本的 Changelog 與型別定義）。
+- **無原生二進位制依賴的影象處理（`pi-images` WASM）**：配合 Cloudflare Workers 等邊緣執行時，影象縮放等能力遷向 WebAssembly，降低跨環境部署門檻。
+- **官方 Cloudflare 參考部署與生態應用**：Earendil 推出了官方的 [`pi-durable-cloudflare`](https://github.com/earendil-works/pi-durable-cloudflare)（在 Cloudflare Workers + Durable Objects 上執行 Pi Durable，背景見[授權譯文：把 Pi Durable 跑在 Cloudflare 上](/zh-TW/translations/pi-durable-on-cloudflare)）；GitHub Next 也公開了基於相關方向的實驗專案 `ace`；而 Earendil 自己在 2026 年 12 月開啟公測的 Web 優先多人協作環境 **[Pi Roam](/zh-TW/translations/pi-roam)**，底層正是建立在 **Pi Durable + Chord** 之上。
+
+以下早期社群動向保留原核驗日期（**2026-10-11**，均非 Earendil 官方產品，本書未實際執行，不據此評價可用性）：
 
 | 動向 | 是什麼，適合誰繼續看 |
 | --- | --- |
 | PiDurableKit | Finn Voorhees 的 Swift 社群封裝，在 JavaScriptCore 中執行 Pi Durable；適合研究 Apple 平台 Agent 應用的開發者，接入前先核對系統要求。 |
 | Rivet Actors | Rivet 公佈其 Actors 已支援 Pi Durable；適合研究託管 Actor 與長期任務的服務端開發者，部署與費用按 Rivet 自身規則核對。 |
-| 瀏覽器與 WebView 實驗 | Marco Jacopo Ferrarotti 自述把核心放入瀏覽器，並用 Kotlin 層託管工具環境；適合探索客戶端執行的開發者，目前這裡只記錄作者實驗，未取得可復現倉庫。 |
+| 瀏覽器與 WebView 實驗 | Marco Jacopo Ferrarotti 自述把核心放入瀏覽器，並用 Kotlin 層託管工具環境；適合探索客戶端執行的開發者，目前只記錄作者實驗，未取得可復現倉庫。 |
 | 自建助手倡議 | Sawyer Hood 號召用 Pi Durable 構建 Muse、Dots 或 Grok Bot 類應用；適合尋找選題的人，這是倡議，不是已完成產品。 |
-| Durable Codemode | Mario Zechner 提到可能讓 Codemode 具備持久執行能力；截至核驗日**尚未釋出**，適合關注框架方向的人，不作為本課現成功能。 |
 
 ## 來源與繼續閱讀
 
 - [Earendil：Pi Durable 釋出文章](https://earendil.com/posts/pi-durable/)
+- [授權譯文：把 Pi Durable 跑在 Cloudflare 上](/zh-TW/translations/pi-durable-on-cloudflare) · [官方倉庫 `pi-durable-cloudflare`](https://github.com/earendil-works/pi-durable-cloudflare)
+- [授權譯文：認識 Pi Roam（基於 Pi Durable + Chord）](/zh-TW/translations/pi-roam)
+- [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
 - [Pi v1.0.0：Durable README](https://github.com/earendil-works/pi/blob/v1.0.0/packages/durable/README.md)
 - [旅行規劃器 README：執行、恢復與工作階段目錄](https://github.com/earendil-works/pi/blob/v1.0.0/packages/coding-agent/src/experimental/vacation/README.md)
 - [旅行規劃器原始碼：模擬搜尋與等待時間](https://github.com/earendil-works/pi/blob/v1.0.0/packages/coding-agent/src/experimental/vacation/vacation.ts)
 - [Durable 包的執行環境要求](https://github.com/earendil-works/pi/blob/v1.0.0/packages/durable/package.json)
 - [三十多個官方示例](https://github.com/earendil-works/pi/tree/v1.0.0/packages/durable/test/examples) · [小型程式設計助手示例](https://github.com/earendil-works/pi/tree/v1.0.0/packages/coding-agent/src/experimental/durable)
-- [Pi Durable Assistant：作者基於 Pi Durable 做的個人 Agent（非官方）](https://github.com/xiaomoBoy/pi-durable-assistant)：組合了斷點恢復、後台子代理、定時計劃和網頁介面，可對照本課機制閱讀
+- [Pi Durable Assistant：作者基於 Pi Durable 做的個人 Agent（非官方，固定在 `pi-durable@1.1.0`）](https://github.com/xiaomoBoy/pi-durable-assistant)：組合了斷點恢復、後台子代理、定時計劃和網頁介面，可對照本課機制閱讀
 
 - [PiDurableKit 倉庫](https://github.com/finnvoor/PiDurableKit)與 [Finn Voorhees 原帖](https://x.com/finnvoorhees/status/2108192018824339709)
 - [Nathan Flurry：Rivet Actors 與 Pi Durable](https://x.com/NathanFlurry/status/2107888557151137830)與 [Rivet 官方公告](https://x.com/rivet_dev/status/2107840906141335935)
 - [Marco Jacopo Ferrarotti：瀏覽器與 WebView 實驗](https://x.com/mjf891/status/2108177206962790452)
 - [Sawyer Hood：自建助手倡議](https://x.com/sawyerhood/status/2107872386339287239)
-- [Mario Zechner：Durable Codemode 構想](https://x.com/badlogicgames/status/2108192220385820698)

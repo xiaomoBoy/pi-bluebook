@@ -28,13 +28,13 @@ next: { text: 安裝前檢查, link: /zh-TW/guide/before-install }
 ## 開始用 Agent，先準備這四樣
 
 1. **一臺能穩定工作的電腦。** 我更喜歡在 Mac 或 Linux 上做命令行任務；手頭是 Windows 也可以，Pi 有[官方 Windows 路徑](https://pi.dev/docs/latest/windows)，本書給出了[完整中文步驟](/zh-TW/guide/windows-setup)。先用現有裝置跑通 Node.js、終端機和 Pi，不必為了入門先換電腦。
-2. **一個順手的終端機。** Mac 上我最推薦 [iTerm2](https://iterm2.com/)；它只支援 macOS，系統自帶終端機也能執行 Pi。Linux 可以先用發行版自帶終端機。Windows 初學者先安裝並開啟 **Git Bash**；如果喜歡 [Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/install) 的視窗介面，也要確認實際執行的是 Git Bash，不能把預設開啟的 PowerShell 當成同一套命令環境。[Pi 終端機相容說明](https://pi.dev/docs/latest/terminal-setup)
-3. **一個簡單、可擴充的 Agent。** 我推薦從 [Pi Coding Agent](https://pi.dev/docs/latest/quickstart) 開始。這裡實際安裝的是帶 `pi` 命令的完整終端機應用，底層 `pi-agent-core` 是它使用的元件；[兩者並非同一層](/zh-TW/reference/faq#pi-vs-pi-coding-agent)。Pi 負責連接模型、組織工具和儲存工作階段；安裝它本身不會附送模型額度。macOS/Linux 可以選擇官方安裝器或 npm，Windows 初學者繼續使用本書的 Git Bash 路線。
-4. **一種可用的模型存取方式。** 想按實際用量付費，可以先看 [DeepSeek 官方 API](https://api-docs.deepseek.com/quick_start/pricing)；想用 OpenAI 的 Codex 模型並同時使用 ChatGPT，可以從每月 $20 的 [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)開始。先檢視[四種選擇與接入邊界](/zh-TW/guide/connect-model#先選模型存取方式-官方-api-與訂閱)。Plus 是否夠長期使用，取決於任務量和當時的額度；用量不夠時，先檢查帳戶當前限額和可用的補充額度或更高檔方案，再決定是否升級。Plus 不包含單獨計費的 OpenAI API 用量。
+2. **一個順手的終端機。** Mac 上我最推薦 [iTerm2](https://iterm2.com/)；它只支援 macOS，系統自帶終端機也能執行 Pi。Linux 可以先用發行版自帶終端機。Windows 讀者優先使用 **[Windows Terminal](https://aka.ms/terminal) + Git Bash 設定檔案**（可避開老舊 conhost 的全屏顯示問題），並確認當前標籤執行的是 Git Bash 而非預設 PowerShell。[Pi 終端機相容說明](https://pi.dev/docs/latest/terminal-setup)
+3. **一個簡單、可擴充的 Agent。** 我推薦從 [Pi Coding Agent](https://pi.dev/docs/latest/quickstart) 開始。這裡實際安裝的是帶 `pi` 命令的完整終端機應用，底層 `pi-agent-core` 是它使用的元件；[兩者並非同一層](/zh-TW/reference/faq#pi-vs-pi-coding-agent)。Pi 負責連接模型、組織工具和儲存工作階段；安裝它本身不會附送模型額度。macOS/Linux 和 Windows 均已提供官方安裝器與 npm 兩種路線，Windows 初學者先走[Windows 中文路徑](/zh-TW/guide/windows-setup)。
+4. **一種可用的模型存取方式。** 你可以選擇按量付費的官方 API（如 DeepSeek、Anthropic、OpenAI、Google Gemini、OpenRouter 等），或使用 Pi 官方支援的 10 類訂閱方案之一（包括 ChatGPT / OpenAI Codex、GitHub Copilot、Google AI Ultra、OpenCode Go、Kimi Code、Z.AI、Qwen Token Plan、Xiaomi MiMo、Meta Muse、SuperGrok，見官方 [`docs/subscriptions.md`](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/subscriptions.md)）。`/login` 頂部也提供 Earendil 可選的 `✦ Radius` 服務，但 **Pi 本體保持完全中立，不註冊 Radius 也能正常使用**。詳細邊界見[登入與模型設定](/zh-TW/guide/connect-model#先選模型存取方式-官方-api-與訂閱)。
 
 這四樣準備好後，先完成一次無檔案的真實回覆，再進入檔案任務。**安裝 Pi、登入模型服務商（Provider）、選中模型、完成任務是四個不同的驗收點**；前一步成功不能替後一步作證。
 
-上述平台、終端機和模型存取方式資訊最後核驗於 **2026 年 9 月 23 日**；實際購買和安裝時，請再檢視文中連結的官方頁面。
+上述平台、終端機和模型存取方式資訊最後核驗於 **2026 年 12 月 23 日（Pi `1.11.0`）**；實際開通訂閱或安裝時，請再檢視文中連結的官方頁面。
 
 ## Pi 之外，還有兩條分支路線
 

@@ -22,9 +22,9 @@ description: 面向中文初学者的 Pi Coding Agent 系统教程，从安装�
       <p class="bluebook-edition__label">CURRENT EDITION</p>
       <dl>
         <div><dt>主线课程</dt><dd>14 课</dd></div>
-        <div><dt>学习模块</dt><dd>5 个</dd></div>
-        <div><dt>学习档案</dt><dd>98 篇</dd></div>
-        <div><dt>当前版次</dt><dd>2026 开放版</dd></div>
+        <div><dt>配套案例</dt><dd>11 项</dd></div>
+        <div><dt>授权译文</dt><dd>20 篇</dd></div>
+        <div><dt>核验基线</dt><dd>Pi 1.11.0</dd></div>
       </dl>
       <p class="bluebook-edition__note">网站与原创内容采用 MIT License</p>
     </aside>
@@ -76,13 +76,13 @@ description: 面向中文初学者的 Pi Coding Agent 系统教程，从安装�
       <a class="bluebook-map__item" href="/translations/">
         <span>06 · AUTHORIZED TRANSLATIONS</span>
         <h3>授权译文</h3>
-        <p>经 Earendil 授权发布的十四篇完整中文译文，保留原文信息、授权声明与图片署名。</p>
+        <p>经 Earendil 授权发布的二十篇完整中文译文，保留原文信息、授权声明与图片署名。</p>
         <b>进入译文专区 →</b>
       </a>
     </div>
     <aside class="bluebook-notes-strip">
       <span>AUTHOR'S NOTES</span>
-      <p><strong>小墨同学札记</strong>保留 98 条推文、个人感悟和判断变化。它是蓝皮书的素材档案，不替代经过核验的教程。</p>
+      <p><strong>小墨同学札记</strong>保留已定稿的 2026.08–09 原始探索推文档案、个人串读与导读。它是素材与思考记录，不替代主线核验教程。</p>
       <a href="/journey/">阅读札记 →</a>
     </aside>
   </section>
@@ -153,10 +153,11 @@ description: 面向中文初学者的 Pi Coding Agent 系统教程，从安装�
       <article class="bluebook-module bluebook-module--wide">
         <div class="bluebook-module__number">05</div>
         <div class="bluebook-module__body">
-          <p class="bluebook-module__meta">MODULE FIVE · 2 LESSONS + CAPSTONE</p>
+          <p class="bluebook-module__meta">MODULE FIVE · 2 LESSONS + ELECTIVE + CAPSTONE</p>
           <h3>建立稳定工作流</h3>
           <ol>
             <li><a href="/guide/vps-and-long-running"><span>13</span>长时间任务与 VPS</a></li>
+            <li><a href="/guide/pi-durable"><span>选学</span>Pi Durable 持久化框架入门</a></li>
             <li><a href="/guide/safety"><span>14</span>权限、隔离与验收</a></li>
             <li><a href="/cases/graduation-project"><span>结课</span>CASE 08 · 毕业项目</a></li>
           </ol>

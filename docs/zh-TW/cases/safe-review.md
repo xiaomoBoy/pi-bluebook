@@ -30,6 +30,8 @@ curl -fL https://pi.xiaomovps.com/examples-tw/safety/plan-template.md \
   -o safety-review/plan-template.md
 ```
 
+Windows 使用者繼續使用 Git Bash，把上面第一行 `cd ~/Downloads/pi-practice` 換成 `cd ~/pi-practice`，其餘下載、啟動與檢查命令保持不變。
+
 先開啟兩份檔案，確認它們只有固定場景和七個空白標題，不包含可執行程式碼。然後顯式關閉擴充功能（Extension）和上下文檔案，只提供讀取、搜尋與寫入工具：
 
 ```bash
@@ -71,3 +73,7 @@ grep -E '^## (已知事實|未知與風險|允許的只讀檢查|當前禁止的
 ## 失敗恢復
 
 如果已經誤執行未知內容，先斷開繼續操作並保留現場；不要讓 Agent 批次清理。根據實際影響尋求對應的憑據撤銷、主機檢查和檔案恢復。本案例不能替代專業事件響應。
+
+## 相容與核驗記錄
+
+2026-12-23 在獨立沙箱目錄中使用本機 **Pi `1.11.0`** 核驗：`--name`、`--no-extensions`、`--no-context-files` 與 `--tools` 白名單引數繼續相容；`Pi 1.11.0` 也支援增量調整（`--tools +name,-name`）與工具黑名單（`--exclude-tools`），但所有工具引數都只縮小模型可見能力，不構成作業系統沙箱。

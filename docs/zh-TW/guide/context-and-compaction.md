@@ -29,7 +29,9 @@ next:
 /compact
 ```
 
-這條命令輸入在 Pi 底部編輯區，按 `Return` 後等待壓縮完成。介面回到可以繼續輸入的狀態後，讓 Pi 複述當前目標、已做決定和下一步，再與你的專案檔案核對。不確定時不要連續反覆執行。
+這條命令輸入在 Pi 底部編輯區，按 `Return` 後等待壓縮完成。從 **Pi `1.11.0`** 起，當前開啟的工作階段發生壓縮後，聊天區頂部會顯示一條明顯的**壓縮提示橫幅**，提示更早的訊息已被壓縮排下方摘要，而完整歷史仍可透過 `/tree` 檢視（重新開啟已壓縮的工作階段時會直接從摘要開始顯示，不再重複彈出頂部橫幅）。介面回到可以繼續輸入的狀態後，讓 Pi 複述當前目標、已做決定和下一步，再與你的專案檔案核對。不確定時不要連續反覆執行。
+
+如果你想更細緻地觀察壓縮或快取開銷，從 **Pi `1.6.1`** 起可在 `/settings` 或 `settings.json` 中按需單獨開啟四項細粒度通知（`notices.*`，預設均為 `false`）：`notices.compactionCosts`（顯示壓縮與分支摘要費用）、`notices.cacheMisses`（顯著快取未命中提醒）、`notices.cacheWarming`（快取預熱費用）與 `notices.reasoningDrops`（Provider 丟棄推理片段提醒）。初學者保持預設安靜介面即可。
 
 壓縮能讓工作繼續，但不可能無損保留所有細節。一段很長的除錯過程，模型後續收到的可能只剩“已排除 A 和 B，下一步檢查 C”以及較近訊息。更早的原始條目仍留在 JSONL 工作階段樹中；壓縮不會恢復或修改磁碟檔案。如果某個精確錯誤、命令輸出或決策原因必須保留，就不要只讓它留在模型後續收到的上下文裡。
 
@@ -122,3 +124,6 @@ test -f worklog/handoff.md && echo "PASS: 交接檔案存在"
 
 - [Pi 壓縮（Compaction）](https://pi.dev/docs/latest/compaction)
 - [Pi 工作階段（Session）](https://pi.dev/docs/latest/sessions)
+- [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)
+
+以上壓縮頂部提示橫幅（Pi `1.11.0`）與 `notices.*` 細粒度設定（Pi `1.6.1`）複核於 **2026-12-23（Pi `1.11.0`）**，對照本機 Pi `1.11.0` 官方 `settings.md`、`compaction.md` 與 `CHANGELOG.md` 核驗。

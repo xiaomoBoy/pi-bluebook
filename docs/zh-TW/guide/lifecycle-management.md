@@ -32,7 +32,7 @@ Pi 已經能正常使用以後，你遲早會遇到這些問題：提示有新�
 | 使用新版 Pi | `pi update` | 不會順便更新所有包 |
 | 只重新整理模型目錄 | `pi update --models` | 不會升級 Pi 本體 |
 | 更新已安裝包 | 先 `pi list`，審查後用 `pi update --extensions` | 不代表 Pi 本體已經更新 |
-| 換使用者帳戶或移除 Pi 儲存的憑據 | 在 Pi 中使用 `/logout` | 不會解除安裝程式或刪除工作階段 |
+| 換使用者帳戶或移除 Pi 儲存的憑據 | 在 Pi 中用 `/logout`，或在普通終端機用 `pi auth logout <provider>` / `pi auth login <provider>` | 不會解除安裝程式或刪除工作階段 |
 | 暫時不用 Pi，但想保留歷史 | 用原安裝方式解除安裝 Pi，保留 `~/.pi/agent/` | 不會自動清理本地資料 |
 | 不再保留這臺電腦上的 Pi 資料 | 先退出登入和盤點，再單獨處理資料目錄 | 不能只靠解除安裝命令 |
 
@@ -79,12 +79,14 @@ pi update
 
 官方當前說明，`pi update` 預設只更新 Pi 本體，與 `pi update --self` 的目標相同。它不會自動把所有已安裝包一起升級。
 
-截至 Pi 1.4.0，更新時還要區分兩種結果：
+截至 Pi `1.11.0`，更新時還要區分以下幾種情況：
 
 - npm 全域安裝更新成功後會建議遷移到官方安裝器，因為 npm 路線不固定間接依賴；這條提示本身不是更新失敗。
 - 官方安裝器管理的安裝，更新後只保留新版本和本次更新前的版本。它不代替專案備份，也不適用於 npm 等其他安裝方式。
+- 如果你使用自定義包管理器或封裝指令碼維護 Pi，從 Pi `1.5.0` 起可透過環境變數 `PI_SELF_UPDATE_COMMAND` 或全域設定項 `selfUpdateCommand` 指定 `pi update` 執行的自更新命令（支援 `{packageName}`、`{version}`、`{installSpec}` 佔位符，環境變數優先於設定項）。
+- 隱私邊界說明：從 **Pi `1.7.0`** 起，官方已**徹底移除**安裝與更新遙測上報（移除 `/api/report-install`、`enableInstallTelemetry` 與 `PI_TELEMETRY`），升級過程不再傳送安裝統計。
 
-從 1.0.2 或更早版本升級且使用 Azure 時，提供商名稱已從 `azure-openai-responses` 改為 `azure`。需要重新 `/login`，並核對自定義模型和設定中的舊名稱；設定欄位及舊工作階段快取的影響見[Pi 1.1.0 更新要點](/zh-TW/releases/pi-1-1)。不用 Azure 時無需處理。
+從 1.0.2 或更早版本升級且使用 Azure 時，提供商名稱已從 `azure-openai-responses` 改為 `azure`。需要重新 `/login`，並核對自定義模型和設定中的舊名稱；設定欄位及舊工作階段快取的影響見[Pi 1.1.0 更新要點](/zh-TW/releases/pi-1-1)。更多 `1.5` 至 `1.11` 的版本變化見 [Pi 1.5–1.11 更新要點](/zh-TW/releases/pi-1-11)。不用 Azure 時無需處理。
 
 命令結束、普通終端機重新出現輸入行後，檢查：
 
@@ -122,7 +124,7 @@ Pi 當前提供這些不同範圍：
 | `pi update` | 只更新 Pi | 日常升級本體 |
 | `pi update --self` | 只更新 Pi | 需要明確寫出範圍時 |
 | `pi update --models` | 只重新整理模型目錄 | 模型服務商已支援新模型，但本地選擇器還沒有時 |
-| `pi update --extensions` | 更新已安裝包，並核對固定的 Git 引用 | 已逐項確認包來源和變更時 |
+| `pi update --extensions` | 更新已安裝包，顯示逐包前後版本差異（`1.5.1`）與擴充更新日誌（`1.5.0`），並核對固定的 Git 引用 | 已逐項確認包來源和變更時 |
 | `pi update --all` | 更新 Pi 和包 | 已看過 `pi list`，並準備一起驗收時 |
 
 包可以包含擴充功能、技能（Skill）、Prompt Template 和主題。其中擴充功能能以當前使用者權限執行程式碼，技能也可能引導模型執行操作。更新第三方包前，先確認來源、當前版本、更新內容和回退辦法。
@@ -136,15 +138,18 @@ Pi 當前提供這些不同範圍：
 
 ## 4. 換使用者帳戶或退出登入
 
-如果只是要換模型使用者帳戶，不需要解除安裝 Pi。進入 Pi，在底部編輯區輸入：
+如果只是要換模型使用者帳戶，不需要解除安裝 Pi。現在有兩種入口可選（兩者操作的都是 `~/.pi/agent/auth.json`）：
 
-```text
-/logout
+- **在 Pi 互動介面中**：於底部編輯區輸入 `/logout`，按介面選擇要清除的模型服務商；隨後用 `/login` 登入新使用者帳戶，再用 `/model` 選擇可用模型。
+- **直接在普通終端機中（Pi `1.5.1` 新增）**：無需先進入 Pi，即可完成登入、退出和狀態檢查：
+
+```bash
+pi auth logout <provider>
+pi auth login <provider>              # 瀏覽器/裝置碼登入（支援 --no-browser 或 --api-key）
+pi auth check --provider <provider>   # 返回 ready / not_ready / invalid（退出碼 0/1/2）
 ```
 
-按介面選擇要清除的模型服務商憑據。完成後可以用 `/login` 登入另一個使用者帳戶，再用 `/model` 選擇可用模型。
-
-Pi 官方說明，使用 `/login` 儲存的令牌或 API Key 位於 `~/.pi/agent/auth.json`，`/logout` 用於清除憑據。不要直接開啟這個檔案複製或手工刪改某一段 JSON；手工改壞格式會同時影響其他模型服務商。
+不要直接開啟 `~/.pi/agent/auth.json` 複製或手工刪改某一段 JSON；手工改壞格式會同時影響其他模型服務商。
 
 ::: warning 環境變數是另一條憑據來源
 如果你曾在 Shell 設定、系統環境或啟動指令碼中設定 API Key，`/logout` 不會替你修改那些外部設定。Pi 當前的憑據解析順序包括命令行引數、`auth.json`、環境變數和自定義模型服務商設定。退出後仍然能呼叫某個模型服務商，不一定是 `/logout` 失效，也可能是外部環境仍提供了憑據。
@@ -240,4 +245,5 @@ fi
 - [Pi 工作階段（Session）：工作階段儲存位置](https://pi.dev/docs/latest/sessions)
 - [Pi Settings：設定與更新檢查](https://pi.dev/docs/latest/settings)
 
-官方安裝器、登入退出及儲存位置仍保留 2026-09-23 的核驗記錄。2026-10-28 在獨立 npm 字首中實測 `pi list`、從 1.1.0 更新到 1.4.0、1.4.0 的 npm 遷移提示、`pi update --models` 和 npm 解除安裝；測試副本與獨立設定目錄均已移除，系統原有安裝未改動。託管安裝的舊版本清理與 Azure 改名僅對照[固定版本 Changelog](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/CHANGELOG.md)核對，未實測託管更新或 Azure 使用者帳戶。實際使用時仍以對應官方文件和本機 `pi --help` 為準。
+- **2026-12-23（Pi `1.11.0`）**：在獨立沙箱中實測 `pi --version`、`pi update --help`、`pi auth --help` 與 `pi auth check --provider openai --json`（未設定憑據時返回 `not_ready` / 退出碼 `1`），並對照本機 Pi `1.11.0` 的 `CHANGELOG.md`、`environment-variables.md` 與 `providers.md` 核驗 `pi auth login/logout`（`1.5.1`）、`PI_SELF_UPDATE_COMMAND` / `selfUpdateCommand`（`1.5.0`）、`pi update --extensions` 逐包版本差異與更新日誌（`1.5.0`/`1.5.1`）以及遙測徹底移除（`1.7.0`）。
+- **歷史實測保留**：官方安裝器、登入退出及儲存位置保留 2026-09-23 的核驗記錄；2026-10-28 曾在獨立 npm 字首中實測 `pi list`、從 1.1.0 更新到 1.4.0、`pi update --models` 和 npm 解除安裝。實際使用時仍以對應官方文件和本機 `pi --help` 為準。

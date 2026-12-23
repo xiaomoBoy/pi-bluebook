@@ -5,8 +5,8 @@ prev:
   text: 权限、隔离与验收
   link: /guide/safety
 next:
-  text: 推文学习目录
-  link: /tweets/
+  text: 为什么把会话与上下文留在手里
+  link: /journey/why-pi-keeps-context-editable
 ---
 
 <span class="library-status">XIAOMO'S NOTES · 蓝皮书之外</span>
@@ -35,11 +35,10 @@ next:
 
 </article>
 
-## 译文串读：从会话走到上下文
+## 译文串读与专题导读
 
-读完会话可移植性、压缩和提示缓存三篇译文，我把它们连成了一个问题：换模型、换 Agent 时，手里还剩下多少可检查、可修改的工作记录？
-
-[阅读《Pi 为什么把会话与上下文留在你手里》](/journey/why-pi-keeps-context-editable)
+- **从会话走到上下文**：读完会话可移植性、压缩和提示缓存三篇译文，我把它们连成了一个问题：换模型、换 Agent 时，手里还剩下多少可检查、可修改的工作记录？[阅读《Pi 为什么把会话与上下文留在你手里》](/journey/why-pi-keeps-context-editable)
+- **Pi 为什么又接纳了 MCP**：梳理 Pi 从明确拒绝 MCP 到 0.99.0 内置 MCP + Codemode 的设计转变，并补充 1.5–1.11 的演进后记。[阅读《Pi 为什么又接纳了 MCP》](/journey/pi-mcp-codemode) · [对照官方授权译文](/translations/you-said-no-mcp)
 
 ## 从时间线改成学习路线
 

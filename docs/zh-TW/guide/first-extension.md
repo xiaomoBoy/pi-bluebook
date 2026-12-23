@@ -108,8 +108,8 @@ pi --no-extensions
 
 當前官方擴充功能事件中，`agent_end` 代表一次底層執行結束，之後仍可能自動重試、壓縮重試或處理排隊訊息；用於“任務已經不會自動繼續”的狀態整合時，應優先評估 `agent_settled`。但“終端機是否在前臺”和“怎樣呼叫 macOS、Windows 或 Linux 的桌面通知”屬於作業系統能力，不是同一個事件就能跨平台解決。
 
-::: warning 進階案例尚未冒充完成
-本課已經完成擴充功能的下載、審查、載入、執行和停用閉環。後台桌面通知仍需分別核驗作業系統通知權限、前臺判斷和真實介面；在沒有真實截圖與復現場景前，不把它標成已驗收。
+::: info 主線驗收邊界與桌面通知註腳
+本課與 [CASE 04](/zh-TW/cases/first-extension) 的驗收門是**可復現、確定性的 Pi TUI 輸出或磁碟檔案變化**：完成擴充功能的下載、審查、`-e` 載入、執行 `/bluebook-check` 並看到介面回饋，再以 `--no-extensions` 驗證停用，本課即完整達標。作業系統級桌面通知彈窗受系統專注模式（Focus / 勿擾）、終端機通知權限與平台差異影響，僅作本節的進階設計註腳，不作為主線必需證據或阻塞項。
 :::
 
 ## 本課驗收
@@ -125,4 +125,5 @@ pi --no-extensions
 - [我的擴充功能學習記錄](https://x.com/xiaomovps/status/2096979758349496647)
 - [從通知問題回到事件與狀態](https://x.com/xiaomovps/status/2097181979540111592)
 
-擴充功能 API 與 `agent_settled` 事件核驗於 2026-09-09，2026-10-28 對照 [Pi v1.4.0 固定擴充功能文件](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/extensions.md)複查，`agent_settled` 仍是自動處理結束後用於通知的事件。教學檔案於 2026-10-28 在獨立設定的 Pi 1.4.0 中重新載入、執行並停用，結果見 [CASE 04 的維護者復現記錄](/zh-TW/cases/first-extension#維護者復現記錄)。
+- **2026-12-23（Pi `1.11.0`）**：在獨立沙箱中用本機 Pi `1.11.0`（RPC 模式）重新核驗 `-e bluebook-check.ts` 正常載入並註冊 `bluebook-check` 命令，並對照本機 Pi `1.11.0` 官方 `extensions.md` 確認 `agent_settled` 仍是自動重試、壓縮與排隊訊息全部結束後用於狀態通知的最終事件。
+- **2026-10-28（Pi `1.4.0`）**：在獨立設定中完整復現互動式載入、執行、自定義修改與停用閉環，結果見 [CASE 04 的維護者復現記錄](/zh-TW/cases/first-extension#維護者復現記錄)。

@@ -156,11 +156,23 @@ pi --approve
 
 2026-10-28，在独立配置中用 Pi 1.4.0 完成上述本地安装、命令清单检查、扩展通知和移除后的清单复查；没有测试 npm／Git 来源或公共发布。完整打包规则见[固定版本 Package 文档](https://github.com/earendil-works/pi/blob/v1.4.0/packages/coding-agent/docs/packages.md)。
 
+## 再进一步：内置 MCP 与 Codemode 什么时候用
+
+学完 Skill、Extension 和 Package 后，你可能会在文档里看到 **MCP** 与 **Codemode**。它们不是初学者的第一站，只在你确实需要对接结构化的外部服务（如工单系统、知识库、远程 API）且现有 CLI 不够顺手时才需要考虑：
+
+- **配置与管理入口**：Pi 从 `0.99.0` 起以内置 Extension 形式提供 MCP 支持。在普通终端可以用 `pi mcp add <server> ...`、`pi mcp list`、`pi mcp login` 管理服务器；配置保存在全局 `~/.pi/agent/mcp.json` 或受信任项目的 `.pi/mcp.json` 中（Pi `1.8.0` 起支持通过 `"$schema": "https://pi.dev/schemas/mcp.schema.json"` 开启字段补全）。
+- **为什么默认走 Codemode**：Pi 把 MCP 工具的默认暴露方式设为 `codemode`，而不是把几十个工具定义直接塞进系统提示。从 Pi `1.9.0` 起，`codemode.inlineBudget` 默认降为 `0`，系统提示只列出命名空间摘要，脚本在需要时再通过 `api()` 按需查询工具签名，从而减少常驻上下文开销。
+- **什么时候先别用**：如果只需要一套重复的文字工作流或审查清单，优先写 **Skill**；如果已有清晰稳定的命令行工具，优先让 Pi 直接读帮助并调用 CLI。
+
+详细取舍与设计背景见 [FAQ：Skill 和 MCP 应该怎么选](/reference/faq#skill-vs-mcp)、官方授权译文 [“你说过不要 MCP！”](/translations/you-said-no-mcp) 与 [Pi 1.5–1.11 更新要点](/releases/pi-1-11)。
+
 ### 本章依据
 
 - [Pi Skills](https://pi.dev/docs/latest/skills)
 - [Pi Extensions](https://pi.dev/docs/latest/extensions)
 - [Pi Packages](https://pi.dev/docs/latest/packages)
+- [Pi MCP 与 Codemode 文档](https://pi.dev/docs/latest/mcp)
 - [Skill、Extension 和 Pi Package 的区别](/tweets/04-skills-extensions)
 
-前半节教学 Skill 的原核验日期为 2026-09-09，使用本机 Pi 0.80.10 验证临时加载与 `skill:action-list-review` 命令列表。本地 Package 练习的版本和日期见该节末尾；Pi 的资源位置和命令可能更新，以对应官方页面为准。
+- **2026-12-23（Pi `1.11.0`）**：在独立沙箱中用本机 Pi `1.11.0`（RPC 模式）核验 `--skill` 加载 `action-list-review`（命令列表注册 `skill:action-list-review`）、`-e` 加载 `bluebook-check.ts`（注册 `bluebook-check`），以及 `pi mcp --help` / `pi mcp list --json` 输出；并对照本机 Pi `1.11.0` 官方 `mcp.md`、`codemode.md` 与 `settings.md` 核验 `mcp.schema.json`（`1.8.0`）与 `codemode.inlineBudget: 0` / `api()`（`1.9.0`）。
+- **历史实测保留**：2026-10-28 曾在独立配置中用 Pi `1.4.0` 实测本地 Package 的 `pi install --local`、命令清单检查、扩展通知和 `pi remove --local`；未测试 npm／Git 来源或公共发布。Pi 的资源位置和命令可能继续更新，以对应官方页面为准。

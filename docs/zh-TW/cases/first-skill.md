@@ -106,3 +106,7 @@ pi --no-extensions --no-skills --skill ./bluebook-examples/action-list-latest/SK
 ## 失敗恢復
 
 技能沒被使用時，核對路徑、後設資料和啟動引數；結果錯誤時回到原文驗收，不先改技能來掩蓋一次任務錯誤。來源或內容異常時停止載入。
+
+## 相容與核驗記錄
+
+2026-12-23 在獨立沙箱目錄中使用本機 **Pi `1.11.0`**（RPC 模式）核驗：`--skill` 顯式載入本案例的 `action-list-review/SKILL.md` 後，命令清單正常註冊 `skill:action-list-review`。本案例未在本次複核中重新發起模型推理呼叫，仍以讀者實作時的磁碟檔案與輸入指紋為準。

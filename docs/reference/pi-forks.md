@@ -60,9 +60,7 @@ OMP 的明显差异在**代码理解与执行界面**。官方 README 展示了 
 
 ![OMP 的 GitHub 仓库首页，显示 can1357/oh-my-pi、项目描述与公开文件列表](/images/pi-forks-omp-github-2026-09-14.png)
 
-*OMP 仓库页面快照（2026 年 9 月 14 日）。仓库名称和项目入口可据此核对；Star、版本与活动时间会继续变化。[查看大图](/images/pi-forks-omp-github-2026-09-14.png)。*
-
-<!-- 截图待补：OMP 真实界面，优先展示 LSP/调试或 Agent Hub；图注标明版本、所选模型与可见操作，不展示凭据或私人路径。 -->
+*OMP 仓库页面快照（2026 年 9 月 14 日）。仓库名称和项目入口可据此核对；Star、版本与活动时间会继续变化，最新界面以官方 README 为准。[查看大图](/images/pi-forks-omp-github-2026-09-14.png)。*
 
 代价是学习面更宽：更多工具并不自动让任务更可靠。你需要看清某次调用究竟是读取、提出修改还是已经写盘；子 Agent 的分工结果仍要回到原始需求、测试和 diff 检查。OMP README 中的性能数字是项目方对特定任务和版本的说明，**不能直接推断你自己的模型、项目或费用也会得到同样结果**。
 
@@ -76,9 +74,7 @@ Selesai 的核心选择是**将一组能力一起维护和发布**。官方对�
 
 ![Selesai Code 的 GitHub 仓库首页，显示 SelesaiInTech/selesai-code、项目描述与公开文件列表](/images/pi-forks-selesai-github-2026-09-14.png)
 
-*Selesai Code 仓库页面快照（2026 年 9 月 14 日）。仓库名称和项目入口可据此核对；Star、版本与活动时间会继续变化。[查看大图](/images/pi-forks-selesai-github-2026-09-14.png)。*
-
-<!-- 截图待补：Selesai 真实界面，优先展示子 Agent 分工、网页研究或交接；图注标明版本与任务状态，不展示凭据或私人路径。 -->
+*Selesai Code 仓库页面快照（2026 年 9 月 14 日）。仓库名称和项目入口可据此核对；Star、版本与活动时间会继续变化，最新界面以官方 README 为准。[查看大图](/images/pi-forks-selesai-github-2026-09-14.png)。*
 
 它与 OMP 的着重点不同：Selesai 更强调一套协调好的扩展与技能，以及长会话的连续性。比如 `/handoff-new` 用于生成可编辑的交接提示，`/undo` 用于撤销本轮可追踪的 `edit`、`write` 改动；它会标记可能修改文件的 Bash 命令，但**不会自动撤销命令造成的效果**。官方也把 git-backed rewind checkpoints 标为可选能力，不应写成默认开启。[Selesai 撤销边界](https://selesaiintech.github.io/selesai-code/capabilities/continuity/undo/) · [功能目录](https://selesaiintech.github.io/selesai-code/capabilities/)
 
@@ -96,7 +92,5 @@ Selesai 的发布包是 `@selesai/code`，启动命令是 `selesai`。官方推�
 ### 一个可复用的对照任务
 
 在同一份**副本**中，分别让三个 Agent 完成：“先告诉我这个项目如何运行检查；只读取，不改文件、不执行安装或测试。列出你实际查看的文件和依据。” 先检查回答有没有对应真实文件，再决定是否授权下一步。第二轮才给一个小修复任务，独立运行测试并比对最终 diff。这个对照只能帮助你判断当前版本和当前模型下的使用体验，不是普遍性能排名。
-
-<!-- 截图待补：若有三款 Agent 执行同一任务的结果截图，放在此处；每张图只证明图中可见结果，不能据此声称普遍性能高低。 -->
 
 想继续理解这些区别从哪里来，读[Pi 工作原理](/guide/how-pi-works)和[子 Agent 如何分工](/guide/subagents)；想实际换工具，先打开 [OMP 官方仓库](https://github.com/can1357/oh-my-pi)或 [Selesai 官方入门页](https://selesaiintech.github.io/selesai-code/get-started/)核对当前版本。
