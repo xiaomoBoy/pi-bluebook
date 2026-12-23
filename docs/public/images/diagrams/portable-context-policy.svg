@@ -2,7 +2,7 @@
 <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="portable-context-policy-title portable-context-policy-desc">
     <title id="portable-context-policy-title">一份记录，两种模型请求</title>
     <desc id="portable-context-policy-desc">本地可读会话经过可调整的上下文策略，再分别转换成模型 A 和模型 B 的请求；厂商内部缓存和隐藏状态不随会话迁移。</desc>
-    <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+    <defs>
       <marker id="portable-context-policy-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#65727d"/></marker>
       <marker id="portable-context-policy-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f90aa"/></marker>
       <marker id="portable-context-policy-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#276d89"/></marker>

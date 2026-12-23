@@ -49,6 +49,8 @@ def normalize_eof(text: str) -> str:
 
 
 def rewrite_url(url: str) -> str:
+    if url == "https://creativecommons.org/licenses/by/4.0/deed.zh-hans":
+        return "https://creativecommons.org/licenses/by/4.0/deed.zh-hant"
     if not url.startswith("/"):
         return url
     base, hash_sep, fragment = url.partition("#")
@@ -103,8 +105,8 @@ def apply_post_fixes(text: str) -> str:
 
 
 def make_term_pattern(term: str) -> re.Pattern:
-    # 詞界：排除連字號/斜線/英數字相鄰（如 pi-cc-extensions 不應命中 Extension）
-    pre, post = r"(?<![\w/-])", r"(?![\w/-])"
+    # 詞界：只排除 ASCII 英數字/底線/連字號/斜線相鄰（避免 \w 把中文字也算進去）
+    pre, post = r"(?<![A-Za-z0-9_/-])", r"(?![A-Za-z0-9_/-])"
     if term == "Harness":
         # 單獨 Harness（非 Agent Harness 一部分）共用 Agent Harness 計數器
         return re.compile(r"(?<!agent )" + pre + r"Harness" + post, re.IGNORECASE)
@@ -117,11 +119,11 @@ def make_term_pattern(term: str) -> re.Pattern:
 
 TERM_PATTERNS = {t: make_term_pattern(t) for t in TERM_ORDER}
 
-# 「子/主 Agent」複合詞（Apent 前有中文字子/主/多，或連字號 sub-agent）
-SUB_AGENT_RE = re.compile(r"子\s?[Aa]gent(?![\w/-])")
-MAIN_AGENT_RE = re.compile(r"主\s?[Aa]gent(?![\w/-])")
-MULTI_AGENT_RE = re.compile(r"多\s?[Aa]gent(?![\w/-])")
-SUB_AGENT_HYPHEN_RE = re.compile(r"(?<![\w/-])[Ss]ub[-\s][Aa]gents?(?![\w/-])")
+# 「子/主 Agent」複合詞（Agent 前有中文字子/主/多，或連字號 sub-agent）
+SUB_AGENT_RE = re.compile(r"子\s?[Aa]gent(?![A-Za-z0-9_/-])")
+MAIN_AGENT_RE = re.compile(r"主\s?[Aa]gent(?![A-Za-z0-9_/-])")
+MULTI_AGENT_RE = re.compile(r"多\s?[Aa]gent(?![A-Za-z0-9_/-])")
+SUB_AGENT_HYPHEN_RE = re.compile(r"(?<![A-Za-z0-9_/-])[Ss]ub[-\s][Aa]gents?(?![A-Za-z0-9_/-])")
 
 # Harness 單獨出現時共用計數器鍵
 TERM_COUNTER_KEY = {"Harness": "Agent Harness"}

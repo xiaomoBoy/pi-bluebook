@@ -141,13 +141,14 @@ for (const filePath of htmlFiles) {
       }
       if (normalizedPath === 'about.html' || normalizedPath === 'zh-TW/about.html') {
         const expectedUrl = `https://pi.xiaomovps.com/${isTW ? 'zh-TW/' : ''}about`
+        const expectedAuthorName = isTW ? '小墨同學' : '小墨同学'
         const person = data['@graph']?.find((item) => item['@type'] === 'Person')
         const breadcrumb = data['@graph']?.find((item) => item['@type'] === 'BreadcrumbList')
         if (
           webPage?.url !== expectedUrl ||
           webPage?.mainEntity?.['@id'] !== `${expectedUrl}#person` ||
           person?.['@id'] !== `${expectedUrl}#person` ||
-          person?.name !== '小墨同学' ||
+          person?.name !== expectedAuthorName ||
           breadcrumb?.itemListElement?.at(-1)?.item !== expectedUrl ||
           !html.includes(`rel="canonical" href="${expectedUrl}"`) ||
           !html.includes(`property="og:type" content="profile"`)

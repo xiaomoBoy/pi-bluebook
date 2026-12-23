@@ -34,11 +34,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements-dev.txt
 
-      - name: Verify generated translations
-        run: |
-          python -m pip install -r requirements-dev.txt
-          npm run check:translations
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements-dev.txt
 
-      - name: Check content and build site
+      - name: Check translations, content and build site
         run: npm run docs:check

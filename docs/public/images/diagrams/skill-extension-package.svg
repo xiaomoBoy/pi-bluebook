@@ -2,7 +2,7 @@
 <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="skill-extension-title skill-extension-desc">
   <title id="skill-extension-title">Skill、Extension 和 Package 怎么选</title>
   <desc id="skill-extension-desc">先确认真实需求，只缺方法时使用 Skill，缺少运行能力时考虑 Extension，需要跨项目或给别人复用时再用 Package 分发。</desc>
-  <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="choice-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#65727d"/></marker><marker id="choice-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f90aa"/></marker><marker id="choice-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#276d89"/></marker></defs>
+  <defs><marker id="choice-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#65727d"/></marker><marker id="choice-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f90aa"/></marker><marker id="choice-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#276d89"/></marker></defs>
   <rect width="960" height="600" fill="#fbfaf6"/>
   <line x1="480" y1="96" x2="480" y2="132" stroke="#65727d" stroke-width="1.2" marker-end="url(#choice-arrow)"/>
   <path d="M360 196 H208 Q200 196 200 204 V280" fill="none" stroke="#4f90aa" stroke-width="1.2" marker-end="url(#choice-arrow-accent)"/>

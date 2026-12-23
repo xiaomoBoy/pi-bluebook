@@ -2,7 +2,7 @@
 <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="context-session-title context-session-desc">
     <title id="context-session-title">Session、Context 与 Compaction</title>
     <desc id="context-session-desc">Session 保存完整会话树，Pi 从选中路径、项目文件和压缩摘要组装当前 Context，再把本轮输入发送给模型。</desc>
-    <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style><marker id="context-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#65727d"/></marker><marker id="context-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f90aa"/></marker><marker id="context-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#276d89"/></marker></defs>
+    <defs><marker id="context-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#65727d"/></marker><marker id="context-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f90aa"/></marker><marker id="context-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#276d89"/></marker></defs>
     <rect width="960" height="600" fill="#fbfaf6"/>
     <line x1="200" y1="268" x2="280" y2="268" stroke="#65727d" stroke-width="1.2" marker-end="url(#context-arrow)"/>
     <line x1="480" y1="268" x2="560" y2="268" stroke="#4f90aa" stroke-width="1.2" marker-end="url(#context-arrow-accent)"/>

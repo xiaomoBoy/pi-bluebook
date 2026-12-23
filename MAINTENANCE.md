@@ -26,8 +26,11 @@
 
 ```bash
 npm ci
-python3 -m pip install -r requirements-dev.txt
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
 ```
+
+运行繁体转换或完整检查时，激活虚拟环境（`source .venv/bin/activate`）或将 `.venv/bin` 置于 `PATH` 前面，使 `python3` 指向已安装 `opencc` 的环境（`.venv/` 已在 `.gitignore` 中忽略）。
 
 编辑时使用热更新预览：
 

@@ -119,6 +119,10 @@
   background: var(--pi-blue-dark);
 }
 
+.dark .bluebook-button--primary {
+  color: #10171b !important;
+}
+
 .bluebook-edition {
   display: flex;
   flex-direction: column;

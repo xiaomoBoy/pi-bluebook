@@ -7,6 +7,20 @@ import { miniSearch } from '../docs/.vitepress/config/search.mjs'
 // Check the rendered IDs, including translated heading slugs. Source-file
 // existence alone cannot detect a link to a removed heading.
 const dist = path.resolve('docs/.vitepress/dist')
+const releaseSnapshot = JSON.parse(
+  fs.readFileSync(path.resolve('docs/.vitepress/data/pi-releases.json'), 'utf8')
+)
+// PiReleaseExplorer resolves any #release-v... hash dynamically on mount/hashchange
+// even when older releases fall below the initial pagination slice.
+const releaseIds = new Set(
+  releaseSnapshot.releases.map(
+    (entry) => `release-v${entry.version.replace(/[^a-z\d]+/gi, '-')}`
+  )
+)
+const releasePages = new Set([
+  path.join(dist, 'releases/index.html'),
+  path.join(dist, 'zh-TW/releases/index.html')
+])
 const pages = new Map()
 const errors = []
 const decodeHtml = (value) => value.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[\da-f]+);/gi, (entity) => {
@@ -42,10 +56,14 @@ for (const [file, page] of pages) {
       if (!url.hash) continue
       const target = path.join(dist, decodeURIComponent(url.pathname))
       const candidates = [target, `${target}.html`, path.join(target, 'index.html')]
-      const linkedPage = candidates.map((candidate) => pages.get(candidate)).find(Boolean)
+      const linkedFile = candidates.find((candidate) => pages.has(candidate))
+      const linkedPage = linkedFile ? pages.get(linkedFile) : null
+      const hashId = decodeURIComponent(url.hash.slice(1))
+      const isDynamicReleaseAnchor =
+        linkedFile && releasePages.has(linkedFile) && releaseIds.has(hashId)
       if (!linkedPage) {
         errors.push(`${relative}: missing anchor page ${href}`)
-      } else if (!linkedPage.ids.has(decodeURIComponent(url.hash.slice(1)))) {
+      } else if (!linkedPage.ids.has(hashId) && !isDynamicReleaseAnchor) {
         errors.push(`${relative}: missing anchor ${href}`)
       }
       anchors += 1

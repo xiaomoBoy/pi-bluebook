@@ -2,7 +2,7 @@
 <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="local-agent-model-title local-agent-model-desc">
     <title id="local-agent-model-title">本地 Agent 不等于本地模型</title>
     <desc id="local-agent-model-desc">Pi 可以在本地运行并连接云端模型，也可以通过本地路由连接在自己硬件上运行的模型，Agent 位置和推理位置需要分别判断。</desc>
-    <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+    <defs>
       <marker id="local-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#65727d"/></marker>
       <marker id="local-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f90aa"/></marker>
       <marker id="local-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#276d89"/></marker>

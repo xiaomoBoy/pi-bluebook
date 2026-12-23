@@ -2,7 +2,7 @@
 <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="prefix-cache-compaction-title prefix-cache-compaction-desc">
     <title id="prefix-cache-compaction-title">前缀缓存与压缩边界</title>
     <desc id="prefix-cache-compaction-desc">下一轮在相同输入前缀后追加消息，有机会复用提示缓存；压缩将旧历史换成摘要并保留近期消息，从改变处重建缓存。</desc>
-    <defs><style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap');</style>
+    <defs>
       <marker id="prefix-cache-compaction-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#65727d"/></marker>
       <marker id="prefix-cache-compaction-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f90aa"/></marker>
       <marker id="prefix-cache-compaction-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#276d89"/></marker>

@@ -14,6 +14,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGETS = [ROOT / "docs" / "zh-TW", ROOT / "docs" / "public" / "examples-tw"]
+EXTRA_FILES = [
+    ROOT / "README_zh-TW.md",
+    ROOT / "CONTRIBUTING_zh-TW.md",
+    ROOT / "LICENSE-CONTENT_zh-TW.md",
+    ROOT / "docs" / ".vitepress" / "config" / "navigation.zh-tw.mts",
+]
 
 # 違禁形 -> 應有形（訊息用）
 BANNED = {
@@ -73,20 +79,24 @@ PATTERN = re.compile(
 def main() -> int:
     errors: list[str] = []
     files = 0
+    scan_paths: list[Path] = []
     for base in TARGETS:
-        if not base.exists():
-            continue
-        for path in sorted(base.rglob("*.md")):
-            files += 1
-            for no, line in enumerate(
-                path.read_text(encoding="utf-8").splitlines(), start=1
-            ):
-                for m in PATTERN.finditer(line):
-                    word = m.group(0)
-                    errors.append(
-                        f"{path.relative_to(ROOT)}:{no}: 出現「{word}」"
-                        f"（應為「{BANNED[word]}」）"
-                    )
+        if base.exists():
+            scan_paths.extend(sorted(base.rglob("*.md")))
+    for extra in EXTRA_FILES:
+        if extra.exists():
+            scan_paths.append(extra)
+    for path in scan_paths:
+        files += 1
+        for no, line in enumerate(
+            path.read_text(encoding="utf-8").splitlines(), start=1
+        ):
+            for m in PATTERN.finditer(line):
+                word = m.group(0)
+                errors.append(
+                    f"{path.relative_to(ROOT)}:{no}: 出現「{word}」"
+                    f"（應為「{BANNED[word]}」）"
+                )
     if errors:
         print(f"繁中名詞回歸檢查失敗：{len(errors)} 處違禁形（共掃描 {files} 篇）：")
         print("\n".join(errors))

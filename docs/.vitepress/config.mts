@@ -219,12 +219,18 @@ export default defineConfig({
   description: localeContent.root.siteDescription,
   cleanUrls: true,
   srcExclude: ['public/**/*.md'],
+  markdown: {
+    image: {
+      lazyLoading: true
+    }
+  },
   sitemap: {
     hostname: siteUrl
   },
   lastUpdated: true,
   head: [
-    ['meta', { name: 'theme-color', content: '#f4f1e9' }],
+    ['meta', { name: 'theme-color', content: '#f4f1e9', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#111518', media: '(prefers-color-scheme: dark)' }],
     ['meta', { name: 'author', content: '小墨同学' }],
     ['meta', { name: 'robots', content: 'index, follow, max-image-preview:large' }],
     ['link', { rel: 'icon', href: '/brand-mark.svg', type: 'image/svg+xml' }],
@@ -371,7 +377,7 @@ export default defineConfig({
           inLanguage: locale.lang,
           author: {
             '@type': 'Person',
-            name: '小墨同学',
+            name: isTW ? '小墨同學' : '小墨同学',
             url: 'https://xiaomovps.com/'
           }
         }
@@ -391,7 +397,7 @@ export default defineConfig({
             ...(isAbout ? [{
               '@type': 'Person',
               '@id': `${canonicalUrl}#person`,
-              name: '小墨同学',
+              name: isTW ? '小墨同學' : '小墨同学',
               url: canonicalUrl,
               sameAs: ['https://xiaomovps.com/', 'https://x.com/xiaomovps', 'https://github.com/xiaomoBoy']
             }] : []),

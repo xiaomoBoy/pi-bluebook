@@ -73,6 +73,10 @@
     letter-spacing: 0.14em;
   }
 
+  html[lang="zh-Hant-TW"] .VPSidebar::before {
+    content: "學習目錄";
+  }
+
   .VPSidebar .curtain {
     display: none;
   }
