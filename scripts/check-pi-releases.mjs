@@ -26,7 +26,22 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.verifiedAt)) errors.push('verifiedAt is inv
 if (!/^[a-f\d]{64}$/.test(meta.sourceSha256)) errors.push('sourceSha256 is invalid')
 if (meta.releaseCount !== releases.length) errors.push('releaseCount does not match the data')
 if (meta.latestVersion !== releases[0]?.version) errors.push('latestVersion does not match')
+if (meta.latestVersion !== meta.packageVersion) {
+  errors.push(
+    `latestVersion (${meta.latestVersion}) does not match packageVersion (${meta.packageVersion})`
+  )
+}
 if (meta.oldestVersion !== releases.at(-1)?.version) errors.push('oldestVersion does not match')
+
+if (/^\d{4}-\d{2}-\d{2}$/.test(meta.verifiedAt)) {
+  const verifiedMs = Date.parse(`${meta.verifiedAt}T00:00:00Z`)
+  const ageDays = Math.floor((Date.now() - verifiedMs) / 86_400_000)
+  if (ageDays > 30) {
+    console.warn(
+      `Warning: Pi release snapshot verifiedAt (${meta.verifiedAt}) is ${ageDays} days old (> 30 days); consider running npm run sync:pi-releases`
+    )
+  }
+}
 
 const versions = new Set()
 for (const [index, release] of releases.entries()) {
@@ -56,7 +71,10 @@ const milestoneChecks = [
   ['0.35.0', /extensions system|unifies hooks/i],
   ['0.50.0', /Pi packages/i],
   ['0.79.0', /Project trust/i],
-  ['0.84.0', /AGENTS\.override\.md/i]
+  ['0.84.0', /AGENTS\.override\.md/i],
+  ['1.0.0', /Fullscreen by default|default TUI mode to fullscreen/i],
+  ['1.2.0', /Published configuration schemas|pi\.dev\/schemas/i],
+  ['1.11.0', /Decision and image models in models\.json|@ file completion inserts plain paths/i]
 ]
 
 for (const [version, pattern] of milestoneChecks) {
@@ -77,13 +95,42 @@ console.log(
 )
 
 function compareVersions(left, right) {
-  const parse = (version) => version.split(/[.+-]/).slice(0, 3).map(Number)
+  const parse = (version) => {
+    const withoutBuild = version.split('+', 1)[0]
+    const dashIndex = withoutBuild.indexOf('-')
+    const coreText = dashIndex === -1 ? withoutBuild : withoutBuild.slice(0, dashIndex)
+    const preText = dashIndex === -1 ? '' : withoutBuild.slice(dashIndex + 1)
+    return {
+      core: coreText.split('.').slice(0, 3).map(Number),
+      pre: preText ? preText.split('.') : []
+    }
+  }
+
   const a = parse(left)
   const b = parse(right)
   for (let index = 0; index < 3; index += 1) {
-    if (a[index] !== b[index]) return a[index] - b[index]
+    if (a.core[index] !== b.core[index]) return a.core[index] - b.core[index]
   }
-  return 0
+
+  if (!a.pre.length && !b.pre.length) return 0
+  if (!a.pre.length) return 1
+  if (!b.pre.length) return -1
+
+  const length = Math.min(a.pre.length, b.pre.length)
+  for (let index = 0; index < length; index += 1) {
+    const idA = a.pre[index]
+    const idB = b.pre[index]
+    if (idA === idB) continue
+
+    const numA = /^\d+$/.test(idA)
+    const numB = /^\d+$/.test(idB)
+    if (numA && numB) return Number(idA) - Number(idB)
+    if (numA) return -1
+    if (numB) return 1
+    return idA < idB ? -1 : 1
+  }
+
+  return a.pre.length - b.pre.length
 }
 
 function fail(message) {

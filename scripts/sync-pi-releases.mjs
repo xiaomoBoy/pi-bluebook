@@ -146,7 +146,7 @@ function parseSections(body) {
       continue
     }
 
-    const topLevelBullet = line.match(/^-\s+(.+)$/)
+    const topLevelBullet = line.match(/^[-*]\s+(.+)$/)
     if (topLevelBullet) {
       flushItem()
       currentItem = topLevelBullet[1]
@@ -251,14 +251,48 @@ function getTopics(text) {
   const source = text.toLowerCase()
   const definitions = {
     models: ['model', 'thinking', 'reasoning', 'anthropic', 'openai', 'claude', 'gpt-', 'gemini'],
-    providers: ['provider', 'oauth', 'api key', 'authentication', 'openrouter', 'copilot'],
+    providers: [
+      'provider',
+      'oauth',
+      'api key',
+      'authentication',
+      'openrouter',
+      'copilot',
+      'radius',
+      'subscription',
+      'google-ai-ultra',
+      'llama.cpp',
+      'pi auth',
+      'azure'
+    ],
     sessions: ['session', '/resume', 'branch', 'fork', '/tree', 'transcript'],
-    context: ['context', 'compaction', 'compact', 'prompt cache', 'token'],
+    context: [
+      'context',
+      'compaction',
+      'compact',
+      'prompt cache',
+      'token',
+      'cachewarming',
+      'cache warming',
+      'compaction banner'
+    ],
+    mcp: ['mcp', 'codemode', 'code mode'],
     extensions: ['extension', 'hook', 'custom tool', 'event handler'],
-    packages: ['package', 'skill', 'prompt template', 'theme'],
+    packages: ['package', 'skill', 'prompt template', 'theme', '$schema', 'schema'],
     safety: ['trust', 'permission', 'security', 'credential', 'redact'],
-    interface: ['tui', 'editor', 'footer', 'display', 'clipboard', 'markdown', 'image'],
-    sdk: ['sdk', 'rpc', 'cli', 'print mode', 'typescript'],
+    interface: [
+      'tui',
+      'editor',
+      'footer',
+      'display',
+      'clipboard',
+      'markdown',
+      'image',
+      'system theme',
+      'file://',
+      'fullscreen'
+    ],
+    sdk: ['sdk', 'rpc', 'cli', 'print mode', 'typescript', 'pi durable', 'durable', 'roam'],
     platforms: ['windows', 'wsl', 'macos', 'linux', 'terminal']
   }
 

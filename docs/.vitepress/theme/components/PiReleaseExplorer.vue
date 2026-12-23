@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
 import releaseData from '../../data/pi-releases.json'
 
@@ -53,12 +53,12 @@ const strings = {
     latestNote: '以官方 Coding Agent Changelog 与包版本为准',
     latestChanges: '这一版的重点',
     source: '查看官方原文',
-    milestoneTitle: '五个关键节点',
-    milestoneDeck: '从上下文、扩展生态到安全与 Harness 化，沿着代表性版本理解 Pi 的演进。',
+    milestoneTitle: '六个关键节点',
+    milestoneDeck: '从上下文、扩展生态、安全到 1.0 正式版与 1.11 持续演进，沿着代表性版本理解 Pi 的发展脉络。',
     explorerTitle: '检索全部版本',
     explorerDeck: '输入版本号或关键词，也可以按年份、变更类型与主题缩小范围。中文主题词会自动匹配官方英文记录。',
     searchLabel: '搜索版本记录',
-    searchPlaceholder: '例如：0.84、上下文、Extension、Windows…',
+    searchPlaceholder: '例如：1.11、MCP、Codemode、上下文…',
     typeLabel: '变更类型',
     topicLabel: '主题',
     yearLabel: '年份',
@@ -71,6 +71,7 @@ const strings = {
     providers: 'Provider',
     sessions: 'Session',
     context: '上下文',
+    mcp: 'MCP / Codemode',
     extensions: 'Extension',
     packages: 'Package',
     safety: '安全',
@@ -98,15 +99,15 @@ const strings = {
     ledgerLabel: '版本檔案概況',
     range: '記錄範圍',
     latest: '目前最新',
-    latestNote: '以官方 Coding Agent Changelog 與套件版本為準',
+    latestNote: '以官方 Coding Agent Changelog 與包版本為準',
     latestChanges: '這一版的重點',
     source: '檢視官方原文',
-    milestoneTitle: '五個關鍵節點',
-    milestoneDeck: '從上下文、擴充生態到安全與 Harness 化，沿著代表性版本理解 Pi 的演進。',
+    milestoneTitle: '六個關鍵節點',
+    milestoneDeck: '從上下文、擴充生態、安全到 1.0 正式版與 1.11 持續演進，沿著代表性版本理解 Pi 的發展脈絡。',
     explorerTitle: '檢索全部版本',
     explorerDeck: '輸入版本號或關鍵字，也可以按年份、變更類型與主題縮小範圍。中文主題詞會自動匹配官方英文記錄。',
     searchLabel: '搜尋版本記錄',
-    searchPlaceholder: '例如：0.84、上下文、Extension、Windows…',
+    searchPlaceholder: '例如：1.11、MCP、Codemode、上下文…',
     typeLabel: '變更類型',
     topicLabel: '主題',
     yearLabel: '年份',
@@ -119,12 +120,13 @@ const strings = {
     providers: 'Provider',
     sessions: 'Session',
     context: '上下文',
+    mcp: 'MCP / Codemode',
     extensions: 'Extension',
     packages: 'Package',
     safety: '安全',
     interface: '介面',
     sdk: 'SDK / CLI',
-    platforms: '平臺',
+    platforms: '平台',
     results: '條符合版本',
     empty: '沒有找到符合的版本。可以減少篩選條件，或改用官方英文關鍵字。',
     reset: '清除篩選',
@@ -172,15 +174,23 @@ const milestones = [
     labelCN: '安全与成本可见',
     labelTW: '安全與成本可見',
     textCN: 'Project Trust 与缓存命中率进入核心体验，项目输入不再默认全部信任。',
-    textTW: 'Project Trust 與快取命中率進入核心體驗，專案輸入不再預設全部信任。'
+    textTW: 'Project Trust 與快取命中率進入核心體驗，專案輸入不再預設全部信賴。'
   },
   {
-    family: '0.84',
-    version: 'v0.84',
-    labelCN: '走向 Agent Harness',
-    labelTW: '走向 Agent Harness',
-    textCN: '目录级上下文覆盖、远程 Session 与工具控制，让 Pi 更适合自由组合。',
-    textTW: '目錄級上下文覆蓋、遠端 Session 與工具控制，讓 Pi 更適合自由組合。'
+    family: '1.0',
+    version: 'v1.0',
+    labelCN: '正式版与 Codemode',
+    labelTW: '正式版與 Codemode',
+    textCN: '默认全屏界面、Codemode 精简与图像生成、Radius 登录与 MCP OAuth 加固落地。',
+    textTW: '預設全螢幕介面、Codemode 精簡與影像生成、Radius 登入與 MCP OAuth 加固落地。'
+  },
+  {
+    family: '1.11',
+    version: 'v1.11',
+    labelCN: '订阅、模型与渲染提速',
+    labelTW: '訂閱、模型與渲染提速',
+    textCN: '支持分类与图像模型声明、Radius 计费提示、纯路径 @ 补全与长对话渲染提速。',
+    textTW: '支援分類與影像模型宣告、Radius 計費提示、純路徑 @ 補全與長對話渲染提速。'
   }
 ]
 
@@ -191,6 +201,7 @@ const topicOptions = [
   'providers',
   'sessions',
   'context',
+  'mcp',
   'extensions',
   'packages',
   'safety',
@@ -215,12 +226,37 @@ const synonymMap: Record<string, string[]> = {
   登录: ['login', 'oauth', 'authentication'],
   登入: ['login', 'oauth', 'authentication'],
   安全: ['trust', 'permission', 'security', 'credential'],
-  缓存: ['cache'],
-  快取: ['cache'],
+  缓存: ['cache', 'cachewarming'],
+  快取: ['cache', 'cachewarming'],
   修复: ['fixed', 'fix'],
   修復: ['fixed', 'fix'],
   界面: ['tui', 'editor', 'footer', 'display'],
-  介面: ['tui', 'editor', 'footer', 'display']
+  介面: ['tui', 'editor', 'footer', 'display'],
+  mcp: ['mcp', 'codemode', 'code mode'],
+  codemode: ['codemode', 'code mode', 'models.classify', 'models.generateimages', 'api('],
+  durable: ['durable', 'pi durable'],
+  持久化: ['durable', 'pi durable', 'persist'],
+  断点恢复: ['durable', 'pi durable', 'resume', 'osc 7577'],
+  斷點恢復: ['durable', 'pi durable', 'resume', 'osc 7577'],
+  radius: ['radius', 'membership', '(sub)', '(payg)'],
+  roam: ['roam', 'remote'],
+  auth: ['auth', 'oauth', 'login', 'logout', 'credential', 'authentication'],
+  认证: ['auth', 'oauth', 'login', 'logout', 'credential', 'authentication'],
+  認證: ['auth', 'oauth', 'login', 'logout', 'credential', 'authentication'],
+  theme: ['theme', 'system theme'],
+  主题: ['theme', 'system theme'],
+  主題: ['theme', 'system theme'],
+  schema: ['schema', '$schema', 'pi-schema'],
+  skill: ['skill', 'skills'],
+  技能: ['skill', 'skills'],
+  package: ['package', 'packages'],
+  包: ['package', 'packages'],
+  subagent: ['subagent', 'appendusage'],
+  子代理: ['subagent', 'appendusage'],
+  订阅: ['subscription', 'google-ai-ultra', 'membership', 'radius', '(sub)'],
+  訂閱: ['subscription', 'google-ai-ultra', 'membership', 'radius', '(sub)'],
+  全屏: ['fullscreen', 'tuimode'],
+  全螢幕: ['fullscreen', 'tuimode']
 }
 
 const indexedReleases = snapshot.releases.map((release) => ({
@@ -277,19 +313,34 @@ watch([query, changeType, topic, year], () => {
   displayLimit.value = 18
 })
 
-onMounted(() => {
-  const hash = decodeURIComponent(window.location.hash.slice(1))
+function syncFromHash() {
+  let hash = ''
+  try {
+    hash = decodeURIComponent(window.location.hash.slice(1))
+  } catch {
+    hash = window.location.hash.slice(1)
+  }
   if (!hash.startsWith('release-v')) return
 
   const release = snapshot.releases.find((entry) => releaseId(entry.version) === hash)
   if (!release) return
 
+  resetFilters()
   query.value = release.version
   // VitePress already queued a scroll measured against the unfiltered list;
   // queue ours after it so the filtered layout wins.
   nextTick(() => requestAnimationFrame(() => {
     document.getElementById(hash)?.scrollIntoView({ block: 'start' })
   }))
+}
+
+onMounted(() => {
+  syncFromHash()
+  window.addEventListener('hashchange', syncFromHash)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('hashchange', syncFromHash)
 })
 
 function normalizeText(value: string) {

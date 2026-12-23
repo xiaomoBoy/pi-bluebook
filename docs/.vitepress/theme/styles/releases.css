@@ -190,7 +190,7 @@
 
 .release-milestone-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--pi-line);
   border-bottom: 1px solid var(--pi-line);
 }
@@ -200,8 +200,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 236px;
-  padding: 22px 18px 20px;
+  min-height: 214px;
+  padding: 22px 20px 20px;
   border: 0;
   border-left: 1px solid var(--pi-line);
   border-radius: 0;
@@ -212,8 +212,12 @@
   transition: background 160ms ease, transform 160ms ease;
 }
 
-.release-milestone-grid button:last-child {
+.release-milestone-grid button:nth-child(3n) {
   border-right: 1px solid var(--pi-line);
+}
+
+.release-milestone-grid button:nth-child(-n + 3) {
+  border-bottom: 1px solid var(--pi-line);
 }
 
 .release-milestone-grid button:hover {
@@ -559,15 +563,20 @@
   }
 
   .release-milestone-grid button {
-    min-height: 210px;
+    min-height: 204px;
+    border-right: 0;
     border-bottom: 1px solid var(--pi-line);
+  }
+
+  .release-milestone-grid button:nth-child(3n) {
+    border-right: 0;
   }
 
   .release-milestone-grid button:nth-child(2n) {
     border-right: 1px solid var(--pi-line);
   }
 
-  .release-milestone-grid button:last-child {
+  .release-milestone-grid button:nth-last-child(-n + 2) {
     border-bottom: 0;
   }
 }
@@ -620,7 +629,8 @@
 
   .release-milestone-grid button,
   .release-milestone-grid button:nth-child(2n),
-  .release-milestone-grid button:last-child {
+  .release-milestone-grid button:nth-child(3n),
+  .release-milestone-grid button:nth-last-child(-n + 2) {
     min-height: auto;
     border-right: 1px solid var(--pi-line);
     border-bottom: 1px solid var(--pi-line);
@@ -639,18 +649,35 @@
   }
 
   .release-record summary {
-    grid-template-columns: minmax(92px, 1fr) auto 20px;
-    gap: 10px;
-    min-height: 62px;
-    padding: 0 14px;
+    grid-template-columns: minmax(0, 1fr) auto 20px;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 2px;
+    min-height: 64px;
+    padding: 10px 14px;
+  }
+
+  .release-record__version {
+    grid-column: 1;
+    grid-row: 1;
   }
 
   .release-record__date {
-    display: none;
+    grid-column: 1;
+    grid-row: 2;
+    display: block;
+    font-size: 0.66rem;
   }
 
   .release-record__count {
+    grid-column: 2;
+    grid-row: 1 / span 2;
     text-align: right;
+  }
+
+  .release-record__toggle {
+    grid-column: 3;
+    grid-row: 1 / span 2;
   }
 
   .release-record__body {
