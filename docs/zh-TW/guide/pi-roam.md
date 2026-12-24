@@ -157,6 +157,30 @@ pi-roam status
 
 不要憑“網頁打不開了”做猜測，必須看到 `pi-roam status` 明確回報服務已停止，才算收尾完成。
 
+::: details 選做：不傳送訊息，驗證社群外掛程式是否生效
+
+終端機顯示外掛程式已載入，瀏覽器裡的快捷鍵也能用嗎？用社群外掛程式 [Conversation Toolkit](https://github.com/jerrywu001/pi-roam-plugins/tree/main/packages/conversation-nav) 暫存並取回一段草稿，就能驗證這一點。
+
+本例只在上述隔離環境中操作，要求 Pi 服務端能呼叫 npm。若已停機，先按第 2 步重啟服務。閱讀[官方外掛程式指南](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md)並檢查外掛程式原始碼後，在終端機執行以下命令。安裝時核對外掛程式名為 `wuchao.conversation-nav` 再確認。
+
+```bash
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit@0.1.0
+pi-roam plugin list --json
+```
+
+1. 在第二條命令的輸出裡找到 `wuchao.conversation-nav`，檢查 `state` 是否為 `loaded`。
+2. 開啟測試工作階段，在空輸入框裡輸入「練習草稿 42」，不要傳送。按 `Ctrl+S`（Mac 也用 Control），輸入框應清空並提示已暫存。
+3. 保持輸入框為空，再按一次 `Ctrl+S`。原文應回到輸入框，聊天記錄裡沒有新增訊息。若快捷鍵無效，先檢查外掛程式狀態，再點進工作階段輸入框重試。
+
+如果是為本次練習新裝的外掛程式，可清空測試草稿後在終端機移除它：
+
+```bash
+pi-roam plugin remove npm:@wc57242263/pi-roam-conversation-toolkit
+```
+
+再查一次外掛程式清單，確認該條目已消失。最後按上文第 4 步停機。本例核驗於 2026-12-24，使用 Pi Roam 1.11.0 和外掛程式 0.1.0。
+:::
+
 ### 常見卡點怎麼停下來
 
 | 現象 | 下一步 |

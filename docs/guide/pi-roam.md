@@ -157,6 +157,30 @@ pi-roam status
 
 不要凭“网页打不开了”做猜测，必须看到 `pi-roam status` 明确回报服务已停止，才算收尾完成。
 
+::: details 选做：不发送消息，验证社区插件是否生效
+
+终端显示插件已加载，浏览器里的快捷键也能用吗？用社区插件 [Conversation Toolkit](https://github.com/jerrywu001/pi-roam-plugins/tree/main/packages/conversation-nav) 暂存并取回一段草稿，就能验证这一点。
+
+本例只在上述隔离环境中操作，要求 Pi 服务端能调用 npm。若已停机，先按第 2 步重启服务。阅读[官方插件指南](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/writing-plugins.md)并检查插件源码后，在终端执行以下命令。安装时核对插件名为 `wuchao.conversation-nav` 再确认。
+
+```bash
+pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit@0.1.0
+pi-roam plugin list --json
+```
+
+1. 在第二条命令的输出里找到 `wuchao.conversation-nav`，检查 `state` 是否为 `loaded`。
+2. 打开测试会话，在空输入框里输入「练习草稿 42」，不要发送。按 `Ctrl+S`（Mac 也用 Control），输入框应清空并提示已暂存。
+3. 保持输入框为空，再按一次 `Ctrl+S`。原文应回到输入框，聊天记录里没有新增消息。若快捷键无效，先检查插件状态，再点进会话输入框重试。
+
+如果是为本次练习新装的插件，可清空测试草稿后在终端移除它：
+
+```bash
+pi-roam plugin remove npm:@wc57242263/pi-roam-conversation-toolkit
+```
+
+再查一次插件列表，确认该条目已消失。最后按上文第 4 步停机。本例核验于 2026-12-24，使用 Pi Roam 1.11.0 和插件 0.1.0。
+:::
+
 ### 常见卡点怎么停下来
 
 | 现象 | 下一步 |
